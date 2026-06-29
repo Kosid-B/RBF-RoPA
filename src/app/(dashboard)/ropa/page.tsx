@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = { title: 'RoPA | PDPA Manager' }
 
@@ -113,7 +114,9 @@ export default function RopaPage() {
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <button className="text-xs text-blue-600 hover:underline">ดูรายละเอียด →</button>
+                  <Link href={`/ropa/${encodeURIComponent(d.dept)}`} className="text-xs text-blue-600 hover:underline">
+                    ดูรายละเอียด →
+                  </Link>
                 </td>
               </tr>
             ))}
