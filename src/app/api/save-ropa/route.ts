@@ -30,15 +30,21 @@ export async function POST(req: NextRequest) {
       dpoApprovedAt: new Date().toISOString(),
     }
 
+    // Apps Script redirects POST → follow redirect manually
     const res = await fetch(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+      redirect: 'follow',
     })
 
-    if (!res.ok) throw new Error(`Sheets webhook error: ${res.status}`)
+    const text = await res.text()
+    let json: Record<string, unknown> = {}
+    try { json = JSON.parse(text) } catch { /* non-JSON response */ }
 
-    return NextResponse.json({ success: true, mode: 'live' })
+    if (!res.ok && !json.success) throw new Error(`Sheets webhook error: ${res.status}`)
+
+    return NextResponse.json({ success: true, mode: 'live', row: json.row })
   } catch (e) {
     console.error('save-ropa error:', e)
     return NextResponse.json({ error: 'save failed' }, { status: 500 })
