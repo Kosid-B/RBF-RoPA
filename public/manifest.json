@@ -1,0 +1,14 @@
+{
+  "name": "PDPA Manager — R&B Food Supply",
+  "short_name": "PDPA RBF",
+  "description": "ระบบจัดการข้อมูลส่วนบุคคล PDPA สำหรับ DPO",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "th",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
