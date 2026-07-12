@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { validateRightsRequest, calcRightsDeadline } from '@/lib/validate'
 
 export const maxDuration = 60
 
@@ -101,6 +102,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'requestType และ requesterName จำเป็น' }, { status: 400 })
     }
 
+    // Validate input
+    const inputValidation = validateRightsRequest({ requestType, requesterName, requesterContact, idType, requestDetail, requestDate })
+    const inputErrors = inputValidation.issues.filter(i => i.severity === 'error')
+    if (inputErrors.length > 0) {
+      return NextResponse.json({ error: inputErrors.map(e => e.message).join(', '), validation: inputValidation }, { status: 400 })
+    }
+
+    // คำนวณ deadline ที่ถูกต้อง
+    const deadline = calcRightsDeadline(requestDate ?? new Date().toISOString())
+
     const rightMap: Record<string, string> = {
       access: 'สิทธิเข้าถึง (ม.31)',
       correct: 'สิทธิแก้ไข (ม.36)',
@@ -182,6 +193,9 @@ export async function POST(req: NextRequest) {
       assess: assessResult,
       responseLetter: responseLetterResult,
       toolCallLog,
+      validation: inputValidation,
+      deadline: deadline.deadline,
+      daysLeft: deadline.daysLeft,
       requires_dpo_approval: true,
       deadline_days: 30,
       generated_by: 'claude-haiku-4-5',
