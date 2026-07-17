@@ -4,8 +4,8 @@
     {
       "name": "pdpa-pwa",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 3000
+      "runtimeArgs": ["run", "dev", "--", "-p", "3004"],
+      "port": 3004
     }
   ]
 }

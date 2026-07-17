@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Sarabun } from 'next/font/google'
+import { Providers } from './providers'
 import './globals.css'
 
 const sarabun = Sarabun({
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="th" className={`${sarabun.variable} h-full`}>
       <body className="min-h-full bg-gray-50 font-[family-name:var(--font-sarabun)]">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

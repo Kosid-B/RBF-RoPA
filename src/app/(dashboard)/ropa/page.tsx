@@ -1,48 +1,96 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
+'use client'
 
-export const metadata: Metadata = { title: 'RoPA | PDPA Manager' }
+import { useState, useEffect } from 'react'
+import { useSession } from 'next-auth/react'
+import Link from 'next/link'
+import { getAllDepts, getDeptLawful, countSensitive, ROPA_DB } from '@/lib/ropa-db'
+import AddActivityModal, { type NewActivity } from './AddActivityModal'
 
 const LAWFUL_COLOR: Record<string, string> = {
-  '(1)': 'bg-blue-50 text-blue-700',
-  '(3)': 'bg-green-50 text-green-700',
-  '(4)': 'bg-purple-50 text-purple-700',
-  '(5)': 'bg-amber-50 text-amber-700',
-  '(6)': 'bg-teal-50 text-teal-700',
+  'ม.24(1)': 'bg-blue-50 text-blue-700',
+  'ม.24(3)': 'bg-green-50 text-green-700',
+  'ม.24(4)': 'bg-purple-50 text-purple-700',
+  'ม.24(5)': 'bg-amber-50 text-amber-700',
+  'ม.24(6)': 'bg-teal-50 text-teal-700',
+  'ม.26':    'bg-red-50 text-red-700',
 }
 
-const DEPT_COUNTS = [
-  { dept: 'ความปลอดภัย', count: 32, lawful: '(6)' },
-  { dept: 'สิ่งแวดล้อม', count: 20, lawful: '(6)' },
-  { dept: 'บัญชี', count: 19, lawful: '(3)' },
-  { dept: 'IT', count: 17, lawful: '(5)' },
-  { dept: 'Organization development', count: 17, lawful: '(6)' },
-  { dept: 'แรงงานสัมพันธ์', count: 16, lawful: '(4)' },
-  { dept: 'เลขานุการบริษัท', count: 10, lawful: '(3)' },
-  { dept: 'QA', count: 10, lawful: '(6)' },
-  { dept: 'จัดซื้อ', count: 9, lawful: '(3)' },
-  { dept: 'ผลิต RB3', count: 9, lawful: '(3)' },
-  { dept: 'HR', count: 8, lawful: '(1)' },
-  { dept: 'R&D', count: 8, lawful: '(3)' },
-  { dept: 'ขนส่ง', count: 7, lawful: '(3)' },
-  { dept: 'คลังสินค้า', count: 7, lawful: '(3)' },
-  { dept: 'ควบคุมคุณภาพ', count: 7, lawful: '(6)' },
-  { dept: 'ผลิตขนมปัง', count: 7, lawful: '(3)' },
-  { dept: 'credit control', count: 6, lawful: '(3)' },
-  { dept: 'วางแผนการผลิต', count: 6, lawful: '(3)' },
-  { dept: 'RA', count: 5, lawful: '(6)' },
-  { dept: 'ขาย Modern Trade', count: 5, lawful: '(3)' },
-  { dept: 'ขาย Retail', count: 5, lawful: '(3)' },
-  { dept: 'ขายต่างประเทศ', count: 5, lawful: '(3)' },
-  { dept: 'ขายอุตสาหกรรม', count: 5, lawful: '(3)' },
-  { dept: 'ช่างซ่อมบำรุง', count: 5, lawful: '(3)' },
-  { dept: 'Micro Lab', count: 3, lawful: '(6)' },
-  { dept: 'Regulatory', count: 3, lawful: '(6)' },
-  { dept: 'ขาย Retail Online', count: 17, lawful: '(3)' },
-]
+const STATUS_STYLE: Record<string, string> = {
+  pending:  'bg-amber-50 text-amber-700 border-amber-200',
+  approved: 'bg-green-50 text-green-700 border-green-200',
+  rejected: 'bg-red-50 text-red-600 border-red-200',
+}
+const STATUS_LABEL: Record<string, string> = {
+  pending:  '⏳ รอ DPO รับรอง',
+  approved: '✅ DPO รับรองแล้ว',
+  rejected: '❌ DPO ไม่อนุมัติ',
+}
+
+const LS_KEY = 'rbf_ropa_new_activities'
 
 export default function RopaPage() {
-  const total = DEPT_COUNTS.reduce((s, d) => s + d.count, 0)
+  const { data: session } = useSession()
+  const isDpo = session?.user?.role === 'admin' || session?.user?.role === 'dpo'
+
+  const depts = getAllDepts()
+  const total = ROPA_DB.total
+  const totalSensitive = depts.reduce((s, d) => s + countSensitive(d), 0)
+
+  const [showModal, setShowModal] = useState(false)
+  const [activities, setActivities] = useState<NewActivity[]>([])
+  const [rejectTarget, setRejectTarget] = useState<string | null>(null)
+  const [rejectReason, setRejectReason] = useState('')
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LS_KEY)
+      if (raw) setActivities(JSON.parse(raw))
+    } catch {}
+  }, [])
+
+  function persist(updated: NewActivity[]) {
+    setActivities(updated)
+    try { localStorage.setItem(LS_KEY, JSON.stringify(updated)) } catch {}
+  }
+
+  function handleSave(act: NewActivity) {
+    persist([...activities, { ...act, _submittedBy: session?.user?.email ?? 'ไม่ระบุ' }])
+    setShowModal(false)
+  }
+
+  function approve(id: string) {
+    persist(activities.map((a) =>
+      a.id !== id ? a : {
+        ...a,
+        _status: 'approved',
+        _approvedBy: session?.user?.name ?? session?.user?.email ?? 'DPO',
+        _approvedAt: new Date().toISOString(),
+      }
+    ))
+  }
+
+  function openReject(id: string) { setRejectTarget(id); setRejectReason('') }
+
+  function confirmReject() {
+    if (!rejectTarget) return
+    persist(activities.map((a) =>
+      a.id !== rejectTarget ? a : {
+        ...a,
+        _status: 'rejected',
+        _rejectedBy: session?.user?.name ?? session?.user?.email ?? 'DPO',
+        _rejectedAt: new Date().toISOString(),
+        _rejectReason: rejectReason,
+      }
+    ))
+    setRejectTarget(null)
+  }
+
+  function remove(id: string) {
+    persist(activities.filter((a) => a.id !== id))
+  }
+
+  const pendingCount = activities.filter((a) => a._status === 'pending').length
+  const approvedCount = activities.filter((a) => a._status === 'approved').length
 
   return (
     <div className="p-6 max-w-5xl">
@@ -53,76 +101,237 @@ export default function RopaPage() {
           <p className="text-sm text-gray-500 mt-0.5">ตามมาตรา 39 พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</p>
         </div>
         <div className="flex gap-2">
+          <button
+            onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/public/ropa`) }}
+            className="px-3 py-2 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+            title="คัดลอกลิงก์สาธารณะ"
+          >
+            🔗 ลิงก์สาธารณะ
+          </button>
           <button className="px-3 py-2 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
             📥 Export Excel
           </button>
-          <button className="px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+          <button
+            onClick={() => setShowModal(true)}
+            className="px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          >
             + เพิ่มกิจกรรม
           </button>
         </div>
       </div>
 
+      {/* DPO pending banner */}
+      {pendingCount > 0 && (
+        <div className={`mb-5 px-4 py-3 rounded-xl border text-sm flex items-center justify-between ${isDpo ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-blue-50 border-blue-200 text-blue-800'}`}>
+          <span>
+            {isDpo
+              ? <>⚠️ มี <strong>{pendingCount} กิจกรรม</strong> รอการรับรองจาก DPO — กรุณาตรวจสอบด้านล่าง</>
+              : <>⏳ มี <strong>{pendingCount} กิจกรรม</strong> รอ DPO รับรอง — จะมีผลเมื่อได้รับการรับรองแล้ว</>}
+          </span>
+        </div>
+      )}
+
       {/* Stats */}
       <div className="grid grid-cols-4 gap-4 mb-6">
         {[
-          { label: 'กิจกรรมทั้งหมด', value: total, sub: '268 กิจกรรม' },
-          { label: 'แผนก/ฝ่าย', value: DEPT_COUNTS.length, sub: '27 หน่วยงาน' },
-          { label: 'อนุมัติแล้ว', value: 0, sub: 'รอ DPO อนุมัติ' },
-          { label: 'LIA Pending', value: 1, sub: 'CCTV — IT' },
+          { label: 'กิจกรรมทั้งหมด', value: (total + approvedCount).toLocaleString(), sub: approvedCount > 0 ? `รวม ${approvedCount} กิจกรรมที่รับรองแล้ว` : 'ตามไฟล์ RoPA 2568' },
+          { label: 'แผนก/ฝ่าย', value: depts.length, sub: 'หน่วยงาน' },
+          { label: 'ข้อมูลอ่อนไหว ม.26', value: totalSensitive, sub: 'กิจกรรมต้อง Explicit Consent' },
+          { label: 'รอ DPO รับรอง', value: pendingCount, sub: pendingCount > 0 ? 'กิจกรรมใหม่' : 'ไม่มีรายการค้าง' },
         ].map((s) => (
           <div key={s.label} className="bg-white rounded-xl border border-gray-100 p-4">
-            <p className="text-xs text-gray-400 font-medium">{s.label}</p>
+            <p className="text-xs text-gray-600 font-medium">{s.label}</p>
             <p className="text-2xl font-semibold text-gray-800 mt-1">{s.value}</p>
-            <p className="text-xs text-gray-400 mt-0.5">{s.sub}</p>
+            <p className="text-xs text-gray-500 mt-0.5">{s.sub}</p>
           </div>
         ))}
       </div>
+
+      {/* Activity approval table */}
+      {activities.length > 0 && (
+        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden mb-6">
+          <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between bg-gray-50">
+            <p className="text-sm font-semibold text-gray-800">กิจกรรมที่รอการรับรองจาก DPO</p>
+            <div className="flex items-center gap-3">
+              {isDpo && (
+                <span className="text-xs text-purple-700 font-medium bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
+                  🔐 โหมด DPO — สามารถรับรอง/ปฏิเสธได้
+                </span>
+              )}
+              <button
+                onClick={() => persist(activities.filter((a) => a._status !== 'rejected'))}
+                className="text-xs text-red-400 hover:text-red-600"
+              >
+                ลบที่ปฏิเสธแล้ว
+              </button>
+            </div>
+          </div>
+
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-xs text-gray-600 uppercase bg-gray-50 border-b border-gray-100">
+                <th className="text-left px-4 py-2.5 font-medium">แผนก</th>
+                <th className="text-left px-4 py-2.5 font-medium">กิจกรรม</th>
+                <th className="text-left px-4 py-2.5 font-medium">ฐานกฎหมาย</th>
+                <th className="text-center px-4 py-2.5 font-medium">ม.26</th>
+                <th className="text-center px-4 py-2.5 font-medium">สถานะ</th>
+                {isDpo && <th className="px-4 py-2.5 font-medium text-center">การรับรอง DPO</th>}
+                <th className="px-4 py-2.5" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {activities.map((act) => (
+                <tr key={act.id} className={`transition-colors ${act._status === 'approved' ? 'bg-green-50/30' : act._status === 'rejected' ? 'bg-red-50/30' : 'hover:bg-amber-50/30'}`}>
+                  <td className="px-4 py-3 text-gray-700">{act.dept}</td>
+                  <td className="px-4 py-3">
+                    <p className="font-medium text-gray-800">{act.activity}</p>
+                    {act._submittedBy && <p className="text-xs text-gray-500 mt-0.5">โดย {act._submittedBy}</p>}
+                    {act._status === 'rejected' && act._rejectReason && (
+                      <p className="text-xs text-red-500 mt-0.5">เหตุผล: {act._rejectReason}</p>
+                    )}
+                    {act._status === 'approved' && act._approvedBy && (
+                      <p className="text-xs text-green-600 mt-0.5">รับรองโดย {act._approvedBy}</p>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${LAWFUL_COLOR[act.lawSection] ?? 'bg-gray-100 text-gray-600'}`}>
+                      {act.lawSection}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {act.sensitive
+                      ? <span className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-600 font-medium">ม.26</span>
+                      : <span className="text-gray-400">—</span>}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <span className={`text-xs px-2 py-1 rounded-full border font-medium ${STATUS_STYLE[act._status]}`}>
+                      {STATUS_LABEL[act._status]}
+                    </span>
+                  </td>
+                  {isDpo && (
+                    <td className="px-4 py-3 text-center">
+                      {act._status === 'pending' ? (
+                        <div className="flex gap-2 justify-center">
+                          <button
+                            onClick={() => approve(act.id)}
+                            className="px-3 py-1 text-xs font-medium bg-green-600 text-white rounded-lg hover:bg-green-700"
+                          >
+                            ✓ รับรอง
+                          </button>
+                          <button
+                            onClick={() => openReject(act.id)}
+                            className="px-3 py-1 text-xs font-medium border border-red-200 text-red-600 rounded-lg hover:bg-red-50"
+                          >
+                            ✗ ปฏิเสธ
+                          </button>
+                        </div>
+                      ) : (
+                        <span className="text-xs text-gray-400">—</span>
+                      )}
+                    </td>
+                  )}
+                  <td className="px-4 py-3 text-right">
+                    <button onClick={() => remove(act.id)} className="text-xs text-gray-400 hover:text-red-500">ลบ</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {/* DPO signature note */}
+          {activities.some((a) => a._status === 'approved') && (
+            <div className="px-4 py-3 border-t border-gray-100 bg-green-50 text-xs text-green-700">
+              ✅ กิจกรรมที่ DPO รับรองแล้วถือว่ามีผลตามกฎหมาย — บันทึกไว้เพื่อการตรวจสอบตาม ม.39 พ.ร.บ. PDPA 2562
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Department table */}
       <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
           <p className="text-sm font-medium text-gray-700">แผนก/ฝ่าย — ภาพรวม</p>
-          <input
-            type="search"
-            placeholder="ค้นหาแผนก..."
-            className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 w-48 focus:outline-none focus:ring-1 focus:ring-blue-300"
-          />
+          <p className="text-xs text-gray-500">แหล่งข้อมูล: {ROPA_DB.sourceFile}</p>
         </div>
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-xs text-gray-400 uppercase bg-gray-50 border-b border-gray-100">
+            <tr className="text-xs text-gray-600 uppercase bg-gray-50 border-b border-gray-100">
               <th className="text-left px-4 py-2.5 font-medium">แผนก/ฝ่าย</th>
               <th className="text-center px-4 py-2.5 font-medium">กิจกรรม</th>
+              <th className="text-center px-4 py-2.5 font-medium">ม.26</th>
               <th className="text-left px-4 py-2.5 font-medium">ฐานกฎหมายหลัก</th>
-              <th className="text-center px-4 py-2.5 font-medium">สถานะ</th>
               <th className="px-4 py-2.5" />
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {DEPT_COUNTS.sort((a, b) => b.count - a.count).map((d) => (
-              <tr key={d.dept} className="hover:bg-gray-50 transition-colors">
-                <td className="px-4 py-3 font-medium text-gray-800">{d.dept}</td>
-                <td className="px-4 py-3 text-center text-gray-600">{d.count}</td>
-                <td className="px-4 py-3">
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${LAWFUL_COLOR[d.lawful] ?? 'bg-gray-100 text-gray-600'}`}>
-                    ม.24{d.lawful}
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-center">
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 font-medium">
-                    รอ DPO
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-right">
-                  <Link href={`/ropa/${encodeURIComponent(d.dept)}`} className="text-xs text-blue-600 hover:underline">
-                    ดูรายละเอียด →
-                  </Link>
-                </td>
-              </tr>
-            ))}
+            {depts.map((d) => {
+              const lawful = getDeptLawful(d)
+              const sens = countSensitive(d)
+              return (
+                <tr key={d.dept} className="hover:bg-gray-50 transition-colors">
+                  <td className="px-4 py-3 font-medium text-gray-800">{d.dept}</td>
+                  <td className="px-4 py-3 text-center text-gray-600">{d.count}</td>
+                  <td className="px-4 py-3 text-center">
+                    {sens > 0 ? (
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-600 font-medium">{sens}</span>
+                    ) : (
+                      <span className="text-gray-500">—</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${LAWFUL_COLOR[lawful] ?? 'bg-gray-100 text-gray-600'}`}>
+                      {lawful}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    <Link href={`/ropa/${encodeURIComponent(d.dept)}`} className="text-xs text-blue-600 hover:underline">
+                      ดูรายละเอียด →
+                    </Link>
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>
+
+      {/* Reject reason modal */}
+      {rejectTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+            <h3 className="text-base font-semibold text-gray-900 mb-1">ปฏิเสธกิจกรรม</h3>
+            <p className="text-sm text-gray-500 mb-4">กรุณาระบุเหตุผลเพื่อแจ้งผู้ยื่นขอ</p>
+            <textarea
+              value={rejectReason}
+              onChange={(e) => setRejectReason(e.target.value)}
+              rows={3}
+              placeholder="เช่น ฐานกฎหมายไม่ถูกต้อง, วัตถุประสงค์ไม่ชัดเจน, ต้องระบุระยะเวลาเก็บ..."
+              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-300"
+            />
+            <div className="flex gap-3 mt-4">
+              <button onClick={() => setRejectTarget(null)} className="px-4 py-2 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+                ยกเลิก
+              </button>
+              <button
+                onClick={confirmReject}
+                disabled={!rejectReason.trim()}
+                className="flex-1 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-40"
+              >
+                ✗ ยืนยันปฏิเสธ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add modal */}
+      {showModal && (
+        <AddActivityModal
+          depts={depts.map((d) => d.dept)}
+          onSave={handleSave}
+          onClose={() => setShowModal(false)}
+        />
+      )}
     </div>
   )
 }

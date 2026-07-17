@@ -169,7 +169,7 @@ export default function ScannerPage() {
             />
             <div className="text-5xl mb-4">📂</div>
             <p className="text-base font-semibold text-gray-700 mb-1">ลากไฟล์มาวางหรือคลิกเลือก</p>
-            <p className="text-sm text-gray-400 mb-5">อ่านข้อความโดยตรงจากไฟล์ดิจิทัล — ไม่ต้องถ่ายภาพ</p>
+            <p className="text-sm text-gray-600 mb-5">อ่านข้อความโดยตรงจากไฟล์ดิจิทัล — ไม่ต้องถ่ายภาพ</p>
             <div className="flex flex-wrap gap-2 justify-center">
               {SUPPORTED.map(s => (
                 <span key={s.ext} className="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full font-semibold">
@@ -186,7 +186,7 @@ export default function ScannerPage() {
                 <span className="text-2xl">{s.icon}</span>
                 <div>
                   <p className="text-sm font-semibold text-gray-700">.{s.ext.toLowerCase()}</p>
-                  <p className="text-xs text-gray-400">{s.desc}</p>
+                  <p className="text-xs text-gray-600">{s.desc}</p>
                 </div>
               </div>
             ))}
@@ -205,7 +205,7 @@ export default function ScannerPage() {
             <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce" style={{ animationDelay: '150ms' }} />
             <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce" style={{ animationDelay: '300ms' }} />
           </div>
-          <p className="text-xs text-gray-300 mt-5">ทุกขั้นตอนทำงานบนเครื่องของคุณ — ไม่ส่งไฟล์ออกไปไหน</p>
+          <p className="text-xs text-gray-500 mt-5">ทุกขั้นตอนทำงานบนเครื่องของคุณ — ไม่ส่งไฟล์ออกไปไหน</p>
         </div>
       )}
 
@@ -223,7 +223,7 @@ export default function ScannerPage() {
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-gray-800">{fileName}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-600">
                       {extract.fileType}
                       {extract.pages ? ` · ${extract.pages} หน้า` : ''}
                       {extract.sheets ? ` · ${extract.sheets.length} sheets` : ''}
@@ -235,7 +235,7 @@ export default function ScannerPage() {
                 {/* Text preview (before mask) */}
                 <div className="bg-gray-50 rounded-lg p-3 text-xs text-gray-500 font-mono max-h-24 overflow-y-auto whitespace-pre-wrap leading-relaxed">
                   {textPreview || '(ว่าง)'}
-                  {extract.text.length > 500 && <span className="text-gray-300"> ...และอีก {(extract.text.length - 500).toLocaleString()} อักขระ</span>}
+                  {extract.text.length > 500 && <span className="text-gray-500"> ...และอีก {(extract.text.length - 500).toLocaleString()} อักขระ</span>}
                 </div>
                 {extract.warning && (
                   <p className="text-xs text-amber-500 mt-2">⚠️ {extract.warning}</p>
@@ -254,7 +254,7 @@ export default function ScannerPage() {
               {piiFound.length === 0 ? (
                 <div className="px-4 py-6 text-center text-sm text-gray-400">
                   ไม่พบข้อมูลส่วนบุคคลในเอกสาร<br />
-                  <span className="text-xs text-gray-300">กรุณาตรวจสอบและกรอกข้อมูลด้วยตนเอง</span>
+                  <span className="text-xs text-gray-500">กรุณาตรวจสอบและกรอกข้อมูลด้วยตนเอง</span>
                 </div>
               ) : (
                 <div className="divide-y divide-gray-50">
@@ -263,7 +263,7 @@ export default function ScannerPage() {
                       <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: p.color, border: '2px solid rgba(0,0,0,0.1)' }} />
                       <div className="flex-1">
                         <p className="text-sm font-medium text-gray-800">{p.type}</p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-gray-600">
                           {p.law}{p.sensitive ? ' — ⚠️ อ่อนไหว ม.26' : ''} · พบ {p.count} รายการ · แทนด้วย <code className="bg-gray-100 px-1 rounded text-xs">{p.tag}</code>
                         </p>
                       </div>
@@ -283,7 +283,7 @@ export default function ScannerPage() {
               </div>
               <div className="px-4 py-3 text-xs text-gray-500 font-mono max-h-28 overflow-y-auto whitespace-pre-wrap leading-relaxed">
                 {masked.slice(0, 600) || '(ว่าง)'}
-                {masked.length > 600 && <span className="text-gray-300"> ...{(masked.length - 600).toLocaleString()} อักขระ</span>}
+                {masked.length > 600 && <span className="text-gray-500"> ...{(masked.length - 600).toLocaleString()} อักขระ</span>}
               </div>
             </div>
 
@@ -345,7 +345,7 @@ export default function ScannerPage() {
                     <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{t}</span>
                   ))}
                   {!merged.dataTypes?.length && !piiFound.length && (
-                    <span className="text-xs text-gray-300">ยังไม่ระบุ</span>
+                    <span className="text-xs text-gray-500">ยังไม่ระบุ</span>
                   )}
                 </div>
               </div>
