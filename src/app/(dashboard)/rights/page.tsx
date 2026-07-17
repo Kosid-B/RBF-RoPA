@@ -412,7 +412,7 @@ export default function RightsPage() {
             <span className={`text-xs px-1.5 py-0.5 rounded ${verify?.verified ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
               {verify?.verified ? '✓ ผ่าน' : '✗ ไม่ผ่าน'}
             </span>
-            {verify?.is_representative && <p className="text-xs text-purple-400 mt-1">📋 ผู้รับมอบอำนาจ</p>}
+            {!!verify?.is_representative && <p className="text-xs text-purple-400 mt-1">📋 ผู้รับมอบอำนาจ</p>}
           </div>
           <div className="bg-white/5 border border-white/10 rounded-lg p-3">
             <p className="text-xs text-gray-500 mb-1">ข้อมูลที่พบ (ข้อ 4)</p>
@@ -428,10 +428,10 @@ export default function RightsPage() {
             ) : (
               <div>
                 <span className="text-xs text-red-400">✗ ปฏิเสธ: {rejectionGround?.label}</span>
-                {assess?.can_partial_fulfill && <p className="text-xs text-amber-400 mt-0.5">⚠ ดำเนินการบางส่วนได้ (ตัดทอนข้อมูลที่กระทบก่อนส่ง)</p>}
+                {!!assess?.can_partial_fulfill && <p className="text-xs text-amber-400 mt-0.5">⚠ ดำเนินการบางส่วนได้ (ตัดทอนข้อมูลที่กระทบก่อนส่ง)</p>}
               </div>
             )}
-            {assess?.needs_extension && (
+            {!!assess?.needs_extension && (
               <p className="text-xs text-blue-400 mt-1">🕐 แนะนำขยายเวลา: {assess.extension_reason as string}</p>
             )}
           </div>
@@ -452,8 +452,8 @@ export default function RightsPage() {
           <div className="border-t border-white/10 pt-3 space-y-1">
             <p className="text-xs text-gray-500"><strong>สรุป:</strong> {letter?.action_summary as string}</p>
             <p className="text-xs text-gray-500"><strong>กำหนด:</strong> {letter?.completion_date as string}</p>
-            {letter?.extension_notice && <p className="text-xs text-blue-400"><strong>การขยายเวลา:</strong> {letter.extension_notice as string}</p>}
-            {letter?.audit_record_retention && <p className="text-xs text-gray-600"><strong>การบันทึก (ข้อ 12):</strong> {letter.audit_record_retention as string}</p>}
+            {!!letter?.extension_notice && <p className="text-xs text-blue-400"><strong>การขยายเวลา:</strong> {letter.extension_notice as string}</p>}
+            {!!letter?.audit_record_retention && <p className="text-xs text-gray-600"><strong>การบันทึก (ข้อ 12):</strong> {letter.audit_record_retention as string}</p>}
           </div>
         </div>
 
@@ -475,7 +475,7 @@ export default function RightsPage() {
             className="flex-1 py-2.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold rounded-lg text-sm">
             ✓ DPO อนุมัติ
           </button>
-          {assess?.can_partial_fulfill && (
+          {!!assess?.can_partial_fulfill && (
             <button onClick={() => approveAndSave('partial')}
               className="flex-1 py-2.5 bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold rounded-lg text-sm">
               ~ ดำเนินการบางส่วน
@@ -505,8 +505,8 @@ export default function RightsPage() {
         <div className="leading-relaxed mb-4 whitespace-pre-line">{letter?.body as string}</div>
         <p className="mb-1"><strong>สรุปการดำเนินการ:</strong> {letter?.action_summary as string}</p>
         <p className="mb-1"><strong>กำหนดแล้วเสร็จ:</strong> {letter?.completion_date as string}</p>
-        {letter?.fee_notice && <p className="mb-1"><strong>ค่าธรรมเนียม:</strong> {letter.fee_notice as string}</p>}
-        {letter?.audit_record_retention && <p className="mb-4 text-gray-600 text-xs">{letter.audit_record_retention as string}</p>}
+        {!!letter?.fee_notice && <p className="mb-1"><strong>ค่าธรรมเนียม:</strong> {letter.fee_notice as string}</p>}
+        {!!letter?.audit_record_retention && <p className="mb-4 text-gray-600 text-xs">{letter.audit_record_retention as string}</p>}
         <div className="mt-16 flex justify-between">
           <div className="text-center">
             <div className="border-b border-gray-400 w-48 mb-1" />
