@@ -2,6 +2,7 @@
 import { useState, useRef, useCallback, useId } from 'react'
 import { extractFileText, type ExtractResult } from '@/lib/extract-text'
 import { maskPii, type FoundPii } from '@/lib/mask-pii'
+import { CANONICAL_SUBJECTS, CANONICAL_DATA_TYPES, normaliseSubject } from '@/lib/ropa-db'
 
 interface AiResult {
   dept: string; activity: string; dataSubject: string; dataTypes: string[]
@@ -78,7 +79,7 @@ export default function ScannerPage() {
         setAiResult({
           dept:             String(e.dept ?? ''),
           activity:         String(e.activity ?? ''),
-          dataSubject:      String(e.data_subject ?? ''),
+          dataSubject:      normaliseSubject(String(e.data_subject ?? '')),
           dataTypes:        Array.isArray(e.data_types) ? e.data_types : [],
           lawfulBasis:      String(e.lawful_basis ?? ''),
           lawSection:       String(e.law_section ?? ''),
@@ -309,10 +310,10 @@ export default function ScannerPage() {
               )}
             </div>
             <div className="px-4 py-3 space-y-3 overflow-y-auto max-h-[500px]">
+              {/* text fields (ยกเว้น dataSubject และ dataTypes ซึ่งใช้ control แบบพิเศษ) */}
               {[
                 { key: 'dept',            label: 'แผนก/ฝ่าย' },
                 { key: 'activity',        label: 'ชื่อกิจกรรม' },
-                { key: 'dataSubject',     label: 'เจ้าของข้อมูล' },
                 { key: 'lawfulBasis',     label: 'ฐานกฎหมาย' },
                 { key: 'purpose',         label: 'วัตถุประสงค์' },
                 { key: 'retentionPeriod', label: 'ระยะเวลาเก็บ' },
@@ -337,16 +338,60 @@ export default function ScannerPage() {
                 </div>
               ))}
 
-              {/* Data types */}
+              {/* dataSubject — dropdown canonical */}
+              <div className="grid grid-cols-[110px_1fr] gap-2 items-start">
+                <label className="text-xs font-semibold text-gray-500 pt-2">เจ้าของข้อมูล</label>
+                <div className="relative">
+                  <select
+                    className={`w-full text-sm border rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-200 ${
+                      aiResult && !edited.dataSubject ? 'border-blue-200 bg-blue-50' : 'border-gray-200 bg-white'
+                    }`}
+                    value={String(edited.dataSubject ?? merged.dataSubject ?? '')}
+                    onChange={e => setEdited(prev => ({ ...prev, dataSubject: e.target.value }))}
+                  >
+                    <option value="">— เลือกประเภท —</option>
+                    {CANONICAL_SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                  {aiResult && !edited.dataSubject && (
+                    <span className="absolute right-7 top-2 text-[10px] bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded font-bold">AI</span>
+                  )}
+                </div>
+              </div>
+
+              {/* dataTypes — chip picker canonical */}
               <div className="grid grid-cols-[110px_1fr] gap-2 items-start">
                 <label className="text-xs font-semibold text-gray-500 pt-1">ประเภทข้อมูล</label>
-                <div className="flex flex-wrap gap-1">
-                  {(merged.dataTypes?.length ? merged.dataTypes : piiFound.map(p => p.type)).map((t, i) => (
-                    <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{t}</span>
-                  ))}
-                  {!merged.dataTypes?.length && !piiFound.length && (
-                    <span className="text-xs text-gray-500">ยังไม่ระบุ</span>
-                  )}
+                <div className="border border-gray-200 rounded-lg p-2 bg-white">
+                  <div className="flex flex-wrap gap-1 mb-1.5">
+                    {CANONICAL_DATA_TYPES.map(t => {
+                      const currentTypes: string[] = edited.dataTypes
+                        ? (edited.dataTypes as unknown as string[])
+                        : (merged.dataTypes ?? [])
+                      const active = currentTypes.includes(t)
+                      return (
+                        <button key={t} type="button"
+                          onClick={() => {
+                            const cur: string[] = edited.dataTypes
+                              ? (edited.dataTypes as unknown as string[])
+                              : [...(merged.dataTypes ?? [])]
+                            const next = active ? cur.filter(x => x !== t) : [...cur, t]
+                            setEdited(prev => ({ ...prev, dataTypes: next as unknown as string[] }))
+                          }}
+                          className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
+                            active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400'
+                          }`}
+                        >{t}</button>
+                      )
+                    })}
+                  </div>
+                  {(() => {
+                    const cur: string[] = edited.dataTypes
+                      ? (edited.dataTypes as unknown as string[])
+                      : (merged.dataTypes ?? [])
+                    return cur.length > 0 && (
+                      <p className="text-xs text-gray-400 border-t border-gray-100 pt-1">เลือก {cur.length} รายการ</p>
+                    )
+                  })()}
                 </div>
               </div>
 

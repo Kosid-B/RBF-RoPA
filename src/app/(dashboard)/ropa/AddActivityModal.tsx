@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { CANONICAL_SUBJECTS, CANONICAL_DATA_TYPES } from '@/lib/ropa-db'
 
 interface LawfulBasisResult {
   primary_basis: string
@@ -91,6 +92,15 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
   const [analyzing, setAnalyzing] = useState(false)
   const [analysisResult, setAnalysisResult] = useState<LawfulBasisResult | null>(null)
   const [analysisError, setAnalysisError] = useState('')
+
+  // dataTypes chip state (comma-separated in form.dataTypes)
+  const selectedTypes = form.dataTypes ? form.dataTypes.split(',').map(t => t.trim()).filter(Boolean) : []
+  function toggleType(t: string) {
+    const next = selectedTypes.includes(t)
+      ? selectedTypes.filter(x => x !== t)
+      : [...selectedTypes, t]
+    set('dataTypes', next.join(', '))
+  }
 
   async function analyzeLawfulBasis() {
     if (!form.activity.trim() || !form.purpose.trim()) {
@@ -283,14 +293,39 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
           <section>
             <p className="text-xs font-bold text-blue-700 uppercase tracking-wide mb-3 pb-1 border-b border-blue-100">ข้อมูลที่ประมวลผล — ม.39</p>
             <div className="space-y-3">
+              {/* dataSubject — dropdown จาก canonical list */}
               <div>
                 <label className={labelCls}>ประเภทเจ้าของข้อมูล <span className="text-red-500">*</span> <span className="text-gray-400 font-normal">(ม.39)</span></label>
-                <input value={form.dataSubject} onChange={(e) => set('dataSubject', e.target.value)} placeholder="เช่น พนักงาน, ผู้สมัครงาน, ลูกค้า" className={inputCls('dataSubject')} />
+                <select value={form.dataSubject} onChange={(e) => set('dataSubject', e.target.value)} className={inputCls('dataSubject')}>
+                  <option value="">— เลือกประเภทเจ้าของข้อมูล —</option>
+                  {CANONICAL_SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
                 {errors.dataSubject && <p className="text-xs text-red-500 mt-1">{errors.dataSubject}</p>}
               </div>
+
+              {/* dataTypes — chip multi-picker จาก canonical list */}
               <div>
                 <label className={labelCls}>ประเภทข้อมูลส่วนบุคคล <span className="text-red-500">*</span> <span className="text-gray-400 font-normal">(ม.39)</span></label>
-                <textarea value={form.dataTypes} onChange={(e) => set('dataTypes', e.target.value)} rows={2} placeholder="เช่น ชื่อ-นามสกุล, เลขบัตรประชาชน, ที่อยู่, เบอร์โทร, เงินเดือน" className={inputCls('dataTypes')} />
+                <div className={`rounded-lg border p-2.5 min-h-[80px] ${errors.dataTypes ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {CANONICAL_DATA_TYPES.map(t => (
+                      <button
+                        key={t} type="button"
+                        onClick={() => toggleType(t)}
+                        className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
+                          selectedTypes.includes(t)
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600'
+                        }`}
+                      >{t}</button>
+                    ))}
+                  </div>
+                  {selectedTypes.length > 0 && (
+                    <p className="text-xs text-gray-500 border-t border-gray-100 pt-1.5 mt-1">
+                      เลือก {selectedTypes.length} รายการ: {selectedTypes.join(', ')}
+                    </p>
+                  )}
+                </div>
                 {errors.dataTypes && <p className="text-xs text-red-500 mt-1">{errors.dataTypes}</p>}
               </div>
               <div>
