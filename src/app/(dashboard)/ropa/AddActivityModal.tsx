@@ -204,6 +204,12 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
         {/* Body */}
         <div className="overflow-y-auto px-6 py-4 space-y-5 flex-1">
 
+          {/* PDPA scope reminder */}
+          <div className="flex items-start gap-2 px-3 py-2.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700">
+            <span className="text-base leading-none mt-0.5">📋</span>
+            <span><strong>RoPA บันทึกเฉพาะกิจกรรมที่มีการจัดเก็บหรือประมวลผลข้อมูลส่วนบุคคล</strong> (ม.39) — ต้องระบุเจ้าของข้อมูลและประเภทข้อมูลให้ครบ</span>
+          </div>
+
           {/* ข้อมูลพื้นฐาน */}
           <section>
             <p className="text-xs font-bold text-blue-700 uppercase tracking-wide mb-3 pb-1 border-b border-blue-100">ข้อมูลพื้นฐาน</p>

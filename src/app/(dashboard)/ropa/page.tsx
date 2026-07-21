@@ -37,6 +37,7 @@ export default function RopaPage() {
   const totalSensitive = depts.reduce((s, d) => s + countSensitive(d), 0)
 
   const [showModal, setShowModal] = useState(false)
+  const [showGate, setShowGate] = useState(false)
   const [activities, setActivities] = useState<NewActivity[]>([])
   const [rejectTarget, setRejectTarget] = useState<string | null>(null)
   const [rejectReason, setRejectReason] = useState('')
@@ -112,7 +113,7 @@ export default function RopaPage() {
             📥 Export Excel
           </button>
           <button
-            onClick={() => setShowModal(true)}
+            onClick={() => setShowGate(true)}
             className="px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
             + เพิ่มกิจกรรม
@@ -318,6 +319,44 @@ export default function RopaPage() {
                 className="flex-1 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-40"
               >
                 ✗ ยืนยันปฏิเสธ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Gate dialog — ตรวจสอบก่อนเพิ่มใน RoPA */}
+      {showGate && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+            <div className="flex items-start gap-3 mb-4">
+              <span className="text-2xl">📋</span>
+              <div>
+                <h2 className="text-base font-semibold text-gray-900">ก่อนเพิ่มกิจกรรมใน RoPA</h2>
+                <p className="text-xs text-gray-500 mt-0.5">ตามมาตรา 39 พ.ร.บ. PDPA 2562</p>
+              </div>
+            </div>
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-5 text-sm text-blue-800">
+              <p className="font-medium mb-2">RoPA จัดทำเฉพาะกิจกรรมที่มีการ<strong>จัดเก็บหรือประมวลผลข้อมูลส่วนบุคคล</strong></p>
+              <ul className="space-y-1 text-xs list-disc ml-4">
+                <li>กิจกรรมต้องมีการเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูลส่วนบุคคล</li>
+                <li>ระบุประเภทเจ้าของข้อมูลและประเภทข้อมูลได้ชัดเจน</li>
+                <li>กิจกรรมที่ไม่แตะข้อมูลส่วนบุคคลไม่ต้องบันทึกใน RoPA</li>
+              </ul>
+            </div>
+            <p className="text-sm font-medium text-gray-700 mb-4">กิจกรรมที่จะเพิ่มมีการ<span className="text-blue-700">จัดเก็บหรือประมวลผลข้อมูลส่วนบุคคล</span>หรือไม่?</p>
+            <div className="flex gap-3">
+              <button
+                onClick={() => { setShowGate(false) }}
+                className="flex-1 py-2.5 text-sm border border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50"
+              >
+                ❌ ไม่มี — ไม่ต้องบันทึกใน RoPA
+              </button>
+              <button
+                onClick={() => { setShowGate(false); setShowModal(true) }}
+                className="flex-1 py-2.5 text-sm bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-medium"
+              >
+                ✅ มี — ดำเนินการต่อ
               </button>
             </div>
           </div>
