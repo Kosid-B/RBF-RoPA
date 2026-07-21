@@ -78,22 +78,63 @@ const TYPE_ALIAS = {
   'tel':                'เบอร์โทรศัพท์',
   'สุขภาพ':             'ข้อมูลสุขภาพ',
   'ข้อมูลการเจ็บป่วย':  'ข้อมูลสุขภาพ',
+  'ข้อมูลทางการแพทย์':  'ข้อมูลสุขภาพ',
   'จป.วิชาชีพ':         'ใบอนุญาต จป.วิชาชีพ',
+  'ใบอนุญาตทำงาน':      'เลขใบอนุญาตทำงาน',
+  'เลขที่ Work Permit': 'เลขใบอนุญาตทำงาน',
   'ID Line':            'ID LINE',
-  'ส่วนสูง':            'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
-  'น้ำหนัก':            'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
+  'ส่วนสูง':                       'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
+  'ความสูง':                       'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
+  'น้ำหนัก':                       'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
+  'ข้อมูลร่างกาย (ส่วนสูง':          'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
+  'ข้อมูลร่างกาย (ส่วนสูง, น้ำหนัก)': 'ข้อมูลร่างกาย (ส่วนสูง/น้ำหนัก)',
+  'น้ำหนัก)':                        null,
+  'ประสบการณ์ทำงาน':    'ประวัติการทำงาน',
+  'วุฒิการศึกษา':       'ประวัติการศึกษา',
+  'ข้อมูลการศึกษา':     'ประวัติการศึกษา',
+  'รหัสประจำตัวพนักงาน':'รหัสพนักงาน',
+  'ชื่อ-สกุล':          'ชื่อ-นามสกุล',
+  'เลขที่ประกันสังคม':  'เลขประกันสังคม',
+  'หมายเลขบัญชีธนาคาร': 'เลขบัญชีธนาคาร',
+  'เลขประจำตัวผู้เสียภาษีอากร': 'เลขประจำตัวผู้เสียภาษี',
 }
 
 // 'วัน' + 'เดือน' + 'ปีเกิด' usually appear together — collapse after split
 const BIRTH_PARTS = new Set(['วัน', 'เดือน', 'ปีเกิด', 'วันเดือนปีเกิด'])
 
+// Expand composite "1. ชื่อ-นามสกุล 2. ที่อยู่ 3. E-mail" → individual tokens
+function expandComposite(raw) {
+  const s = ws(raw)
+  if (/\d+\.\s/.test(s)) {
+    return s.split(/\d+\.\s+/).map(t => t.trim()).filter(Boolean)
+  }
+  return [s]
+}
+
+// Split on comma or slash, but NOT inside parentheses
+function splitTypes(s) {
+  const out = []
+  let cur = '', depth = 0
+  for (const ch of s) {
+    if (ch === '(') { depth++; cur += ch }
+    else if (ch === ')') { depth--; cur += ch }
+    else if ((ch === ',' || ch === '/') && depth === 0) {
+      if (cur.trim()) out.push(cur.trim())
+      cur = ''
+    } else { cur += ch }
+  }
+  if (cur.trim()) out.push(cur.trim())
+  return out
+}
+
 function cleanDataTypes(raw) {
   if (!raw) return raw
-  const tokens = ws(raw)
-    .split(/[,/\n]/)
+  const tokens = expandComposite(raw)
+    .flatMap(t => splitTypes(t))
     .map(t => t.trim())
     .filter(Boolean)
-    .map(t => TYPE_ALIAS[t] ?? t)
+    .map(t => { const v = TYPE_ALIAS[t]; return v === undefined ? t : v })
+    .filter(t => t !== null)
 
   // collapse วัน/เดือน/ปีเกิด → วันเดือนปีเกิด
   const hasBirth = tokens.some(t => BIRTH_PARTS.has(t))

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CANONICAL_SUBJECTS, CANONICAL_DATA_TYPES } from '@/lib/ropa-db'
+import { CANONICAL_SUBJECTS, CANONICAL_DATA_TYPES, getSuggestedDataTypes, isSensitiveDataType } from '@/lib/ropa-db'
 
 interface LawfulBasisResult {
   primary_basis: string
@@ -100,6 +100,24 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
       ? selectedTypes.filter(x => x !== t)
       : [...selectedTypes, t]
     set('dataTypes', next.join(', '))
+  }
+
+  // เมื่อเลือก dataSubject ให้ suggest dataTypes จาก mapping
+  function handleSubjectChange(subject: string) {
+    set('dataSubject', subject)
+    if (subject && form.dataTypes === '') {
+      const profile = getSuggestedDataTypes(subject)
+      if (profile.dataTypes.length > 0) {
+        // pre-select แค่ข้อมูลทั่วไปที่อยู่ใน CANONICAL_DATA_TYPES
+        const canonical = profile.dataTypes.filter(t => CANONICAL_DATA_TYPES.includes(t))
+        if (canonical.length > 0) set('dataTypes', canonical.join(', '))
+      }
+    }
+    // auto-check sensitive ถ้ามี sensitiveTypes
+    if (subject) {
+      const profile = getSuggestedDataTypes(subject)
+      if (profile.sensitiveTypes.length > 0) set('sensitive', true)
+    }
   }
 
   async function analyzeLawfulBasis() {
@@ -296,11 +314,16 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
               {/* dataSubject — dropdown จาก canonical list */}
               <div>
                 <label className={labelCls}>ประเภทเจ้าของข้อมูล <span className="text-red-500">*</span> <span className="text-gray-400 font-normal">(ม.39)</span></label>
-                <select value={form.dataSubject} onChange={(e) => set('dataSubject', e.target.value)} className={inputCls('dataSubject')}>
+                <select value={form.dataSubject} onChange={(e) => handleSubjectChange(e.target.value)} className={inputCls('dataSubject')}>
                   <option value="">— เลือกประเภทเจ้าของข้อมูล —</option>
                   {CANONICAL_SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
                 {errors.dataSubject && <p className="text-xs text-red-500 mt-1">{errors.dataSubject}</p>}
+                {form.dataSubject && getSuggestedDataTypes(form.dataSubject).sensitiveTypes.length > 0 && (
+                  <p className="text-xs text-red-600 mt-1">
+                    ⚠️ เจ้าของข้อมูลนี้มีข้อมูลอ่อนไหว: {getSuggestedDataTypes(form.dataSubject).sensitiveTypes.join(', ')}
+                  </p>
+                )}
               </div>
 
               {/* dataTypes — chip multi-picker จาก canonical list */}
@@ -314,7 +337,9 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
                         onClick={() => toggleType(t)}
                         className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
                           selectedTypes.includes(t)
-                            ? 'bg-blue-600 text-white border-blue-600'
+                            ? isSensitiveDataType(t)
+                              ? 'bg-red-500 text-white border-red-500'
+                              : 'bg-blue-600 text-white border-blue-600'
                             : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600'
                         }`}
                       >{t}</button>
