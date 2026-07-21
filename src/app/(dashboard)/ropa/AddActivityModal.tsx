@@ -95,28 +95,41 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
 
   // dataTypes chip state (comma-separated in form.dataTypes)
   const selectedTypes = form.dataTypes ? form.dataTypes.split(',').map(t => t.trim()).filter(Boolean) : []
+
+  // PDPA real-time checks
+  const profile = getSuggestedDataTypes(form.dataSubject)
+  const selectedSensitive = selectedTypes.filter(isSensitiveDataType)
+  const outOfScope = form.dataSubject
+    ? selectedTypes.filter(t => profile.dataTypes.length > 0 && !profile.dataTypes.includes(t))
+    : []
+  const needsM26 = selectedSensitive.length > 0
+  const m26Mismatch = needsM26 && form.lawSection !== 'ม.26'
+
   function toggleType(t: string) {
     const next = selectedTypes.includes(t)
       ? selectedTypes.filter(x => x !== t)
       : [...selectedTypes, t]
     set('dataTypes', next.join(', '))
+    // auto-force ม.26 ถ้าเลือก sensitive type
+    if (!selectedTypes.includes(t) && isSensitiveDataType(t)) {
+      setForm(f => ({ ...f, dataTypes: next.join(', '), sensitive: true, lawSection: 'ม.26' }))
+      setErrors(e => { const n = { ...e }; delete n.dataTypes; delete n.lawSection; return n })
+    }
   }
 
   // เมื่อเลือก dataSubject ให้ suggest dataTypes จาก mapping
   function handleSubjectChange(subject: string) {
     set('dataSubject', subject)
     if (subject && form.dataTypes === '') {
-      const profile = getSuggestedDataTypes(subject)
-      if (profile.dataTypes.length > 0) {
-        // pre-select แค่ข้อมูลทั่วไปที่อยู่ใน CANONICAL_DATA_TYPES
-        const canonical = profile.dataTypes.filter(t => CANONICAL_DATA_TYPES.includes(t))
+      const p = getSuggestedDataTypes(subject)
+      if (p.dataTypes.length > 0) {
+        const canonical = p.dataTypes.filter(t => CANONICAL_DATA_TYPES.includes(t))
         if (canonical.length > 0) set('dataTypes', canonical.join(', '))
       }
     }
-    // auto-check sensitive ถ้ามี sensitiveTypes
     if (subject) {
-      const profile = getSuggestedDataTypes(subject)
-      if (profile.sensitiveTypes.length > 0) set('sensitive', true)
+      const p = getSuggestedDataTypes(subject)
+      if (p.sensitiveTypes.length > 0) set('sensitive', true)
     }
   }
 
@@ -163,10 +176,15 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
     if (!form.dept) e.dept = 'กรุณาเลือกแผนก'
     if (!form.activity.trim()) e.activity = 'กรุณาระบุชื่อกิจกรรม'
     if (!form.purpose.trim()) e.purpose = 'กรุณาระบุวัตถุประสงค์ (ม.23(1))'
-    if (!form.dataSubject.trim()) e.dataSubject = 'กรุณาระบุประเภทเจ้าของข้อมูล (ม.39)'
-    if (!form.dataTypes.trim()) e.dataTypes = 'กรุณาระบุประเภทข้อมูล (ม.39)'
+    // ม.39 — ต้องระบุทั้ง dataSubject และ dataTypes
+    if (!form.dataSubject.trim()) e.dataSubject = 'กรุณาระบุประเภทเจ้าของข้อมูล (ม.39) — RoPA ต้องระบุเสมอ'
+    if (!form.dataTypes.trim()) e.dataTypes = 'กรุณาระบุประเภทข้อมูลส่วนบุคคล (ม.39) — กิจกรรมใน RoPA ต้องมีข้อมูลส่วนบุคคล'
     if (!form.retention.trim()) e.retention = 'กรุณาระบุระยะเวลาเก็บ (ม.39)'
-    if (!form.lawSection) e.lawSection = 'กรุณาเลือกฐานกฎหมาย (ม.24)'
+    // ม.26 — ถ้ามี sensitive type ต้องใช้ ม.26 เท่านั้น
+    if (needsM26 && form.lawSection !== 'ม.26')
+      e.lawSection = 'ข้อมูลอ่อนไหว (ม.26) ต้องใช้ฐานกฎหมาย ม.26 — Explicit Consent เท่านั้น'
+    else if (!form.lawSection)
+      e.lawSection = 'กรุณาเลือกฐานกฎหมาย (ม.24)'
     if (!form.lawfulBasis.trim()) e.lawfulBasis = 'กรุณาอธิบายฐานกฎหมาย'
     return e
   }
@@ -294,11 +312,24 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className={labelCls}>ฐานกฎหมาย <span className="text-red-500">*</span> <span className="text-gray-400 font-normal">(ม.24)</span></label>
-                  <select value={form.lawSection} onChange={(e) => set('lawSection', e.target.value)} className={inputCls('lawSection')}>
+                  <select
+                    value={form.lawSection}
+                    onChange={(e) => set('lawSection', e.target.value)}
+                    className={`${inputCls('lawSection')} ${m26Mismatch ? 'border-red-400 bg-red-50' : ''}`}
+                  >
                     <option value="">— เลือกมาตรา —</option>
-                    {LAW_SECTIONS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
+                    {LAW_SECTIONS.map((l) => (
+                      <option key={l.value} value={l.value} disabled={needsM26 && l.value !== 'ม.26'}>
+                        {l.label}{needsM26 && l.value !== 'ม.26' ? ' (ไม่ได้ — มีข้อมูลอ่อนไหว)' : ''}
+                      </option>
+                    ))}
                   </select>
-                  {errors.lawSection && <p className="text-xs text-red-500 mt-1">{errors.lawSection}</p>}
+                  {m26Mismatch && (
+                    <p className="text-xs text-red-600 mt-1 font-medium">
+                      🔴 ม.26 — กิจกรรมนี้มีข้อมูลอ่อนไหว ต้องใช้ฐาน ม.26 เท่านั้น
+                    </p>
+                  )}
+                  {errors.lawSection && !m26Mismatch && <p className="text-xs text-red-500 mt-1">{errors.lawSection}</p>}
                 </div>
                 <div>
                   <label className={labelCls}>อ้างอิงกฎหมาย/เอกสาร <span className="text-gray-400 font-normal">(lawDoc)</span></label>
@@ -334,22 +365,33 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
 
               {/* dataTypes — chip multi-picker จาก canonical list */}
               <div>
-                <label className={labelCls}>ประเภทข้อมูลส่วนบุคคล <span className="text-red-500">*</span> <span className="text-gray-400 font-normal">(ม.39)</span></label>
+                <label className={labelCls}>
+                  ประเภทข้อมูลส่วนบุคคล <span className="text-red-500">*</span>{' '}
+                  <span className="text-gray-400 font-normal">(ม.39) — เก็บเฉพาะที่จำเป็น ม.22</span>
+                </label>
                 <div className={`rounded-lg border p-2.5 min-h-[80px] ${errors.dataTypes ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}>
                   <div className="flex flex-wrap gap-1.5 mb-2">
-                    {CANONICAL_DATA_TYPES.map(t => (
-                      <button
-                        key={t} type="button"
-                        onClick={() => toggleType(t)}
-                        className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
-                          selectedTypes.includes(t)
-                            ? isSensitiveDataType(t)
-                              ? 'bg-red-500 text-white border-red-500'
-                              : 'bg-blue-600 text-white border-blue-600'
-                            : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600'
-                        }`}
-                      >{t}</button>
-                    ))}
+                    {CANONICAL_DATA_TYPES.map(t => {
+                      const selected = selectedTypes.includes(t)
+                      const sensitive = isSensitiveDataType(t)
+                      const isOutScope = form.dataSubject && profile.dataTypes.length > 0 && !profile.dataTypes.includes(t)
+                      return (
+                        <button
+                          key={t} type="button"
+                          onClick={() => toggleType(t)}
+                          title={isOutScope ? `⚠️ ข้อมูลนี้ไม่ปกติสำหรับ ${form.dataSubject}` : undefined}
+                          className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
+                            selected
+                              ? sensitive
+                                ? 'bg-red-500 text-white border-red-500'
+                                : 'bg-blue-600 text-white border-blue-600'
+                              : isOutScope
+                                ? 'bg-white text-amber-600 border-amber-300 hover:border-amber-500'
+                                : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600'
+                          }`}
+                        >{t}{isOutScope && !selected ? ' ⚠' : ''}</button>
+                      )
+                    })}
                   </div>
                   {selectedTypes.length > 0 && (
                     <p className="text-xs text-gray-500 border-t border-gray-100 pt-1.5 mt-1">
@@ -358,6 +400,18 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
                   )}
                 </div>
                 {errors.dataTypes && <p className="text-xs text-red-500 mt-1">{errors.dataTypes}</p>}
+                {/* ม.22 Data minimization warning */}
+                {outOfScope.length > 0 && (
+                  <div className="mt-1.5 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-700">
+                    ⚠️ <strong>ม.22 Data minimization</strong> — ข้อมูลต่อไปนี้ไม่อยู่ในขอบเขตปกติของ <strong>{form.dataSubject}</strong> กรุณายืนยันว่าจำเป็นต้องเก็บ: <span className="font-medium">{outOfScope.join(', ')}</span>
+                  </div>
+                )}
+                {/* ม.26 sensitive warning */}
+                {selectedSensitive.length > 0 && (
+                  <div className="mt-1.5 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">
+                    🔴 <strong>ม.26 ข้อมูลอ่อนไหว</strong> — ต้องใช้ฐานกฎหมาย <strong>ม.26 Explicit Consent</strong> และต้องมี Consent Form แยกต่างหาก
+                  </div>
+                )}
               </div>
               <div>
                 <label className={labelCls}>ระยะเวลาเก็บรักษา <span className="text-red-500">*</span> <span className="text-gray-400 font-normal">(ม.39)</span></label>
