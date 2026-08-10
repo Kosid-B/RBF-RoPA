@@ -107,6 +107,7 @@ export default function LiaPage() {
   const [items, setItems] = useState<Item[]>([])
   const [records, setRecords] = useState<Record<string, Record_>>({})
   const [canEdit, setCanEdit] = useState(false)
+  const [blocked, setBlocked] = useState<Record<string, number>>({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [dept, setDept] = useState('')
@@ -127,7 +128,10 @@ export default function LiaPage() {
   useEffect(() => {
     fetch('/api/lia')
       .then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.error); return d })
-      .then(d => { setItems(d.items); setRecords(d.records ?? {}); setCanEdit(d.canEdit); setLoading(false) })
+      .then(d => {
+        setItems(d.items); setRecords(d.records ?? {})
+        setBlocked(d.blocked ?? {}); setCanEdit(d.canEdit); setLoading(false)
+      })
       .catch(e => { setError(e.message); setLoading(false) })
   }, [])
 
@@ -242,6 +246,13 @@ export default function LiaPage() {
         </select>
       </div>
 
+      {Object.keys(blocked).length > 0 && (
+        <div className="sw-alert sw-alert-danger mb-4 text-[12px]">
+          มี {Object.keys(blocked).length} กิจกรรมที่ถูกระงับการประมวลผลจากคำคัดค้านตาม ม.32
+          ต้องตัดสินที่หน้าคำคัดค้านก่อน จึงจะอนุมัติให้ใช้ฐาน ม.24(5) ต่อได้
+        </div>
+      )}
+
       {overdueCount > 0 && (
         <div className="sw-alert sw-alert-warn mb-4 text-[12px]">
           มี {overdueCount} กิจกรรมที่อนุมัติไว้เกินหนึ่งปีแล้วยังไม่ได้ทบทวน —
@@ -282,6 +293,11 @@ export default function LiaPage() {
                     {i.activity}
                   </p>
                   <p className="text-[9.5px] mt-1" style={{ color: 'var(--text-faint)' }}>{i.dept}</p>
+                  {blocked[i.id] && (
+                    <p className="text-[9.5px] font-bold mt-1" style={{ color: 'var(--accent)' }}>
+                      ระงับตาม ม.32 — มีคำคัดค้าน {blocked[i.id]} ราย
+                    </p>
+                  )}
                   {reviewOverdue(records[i.id]) && (
                     <p className="text-[9.5px] font-bold mt-1" style={{ color: 'var(--accent)' }}>
                       เกินกำหนดทบทวนประจำปี
@@ -337,6 +353,15 @@ export default function LiaPage() {
           )}
 
           {/* ประเมินฐานกฎหมายด้วย AI จากวัตถุประสงค์ที่ผู้ใช้กำหนด */}
+          {blocked[openItem.id] && (
+            <div className="px-5 pt-4">
+              <div className="sw-alert sw-alert-danger text-[11px]">
+                กิจกรรมนี้ถูกระงับการประมวลผลตาม ม.32 จากคำคัดค้าน {blocked[openItem.id]} ราย
+                การประเมิน LIA ยังทำได้ แต่จะอนุมัติให้ประมวลผลต่อไม่ได้จนกว่าจะตัดสินคำคัดค้าน
+              </div>
+            </div>
+          )}
+
           <div className="px-5 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
             <div className="flex items-baseline justify-between mb-2">
               <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>

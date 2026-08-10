@@ -12,6 +12,7 @@ const nav = [
   { href: '/consent',        label: 'ความยินยอม',         tag: 'ม.19' },
   { href: '/breach',         label: 'Data Breach',        tag: 'ม.37' },
   { href: '/rights',         label: 'สิทธิเจ้าของข้อมูล', tag: 'ม.30' },
+  { href: '/objections',     label: 'คำคัดค้าน',          tag: 'ม.32' },
   { href: '/privacy-notice', label: 'Privacy Notice',     tag: 'ม.23' },
   { href: '/reports',        label: 'รายงาน',             tag: null },
   { href: '/lawbasis-review', label: 'ทบทวนฐานกฎหมาย',    tag: 'ม.24' },

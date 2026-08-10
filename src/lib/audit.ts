@@ -33,6 +33,8 @@ export type AuditAction =
   | 'article.generate'
   | 'article.approve'
   | 'article.reject'
+  | 'objection.create'
+  | 'objection.decide'
   | 'export.download'
 
 export interface AuditEntry {
@@ -94,6 +96,8 @@ export const ACTION_LABEL: Record<AuditAction, string> = {
   'lawbasis.review':  'ทบทวนฐานกฎหมาย',
   'lia.stage_change': 'เปลี่ยนสถานะ LIA',
   'lia.ai_assess':    'ประเมิน LIA ด้วย AI',
+  'objection.create': 'รับคำคัดค้าน ม.32',
+  'objection.decide': 'ตัดสินคำคัดค้าน ม.32',
   'lia.approve':      'อนุมัติ LIA',
   'compliance.check': 'ตรวจการปฏิบัติตามกฎหมาย',
   'roster.import':    'นำเข้าทะเบียนพนักงาน',

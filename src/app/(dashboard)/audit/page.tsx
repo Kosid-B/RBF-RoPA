@@ -10,6 +10,8 @@ const ACTION_LABEL: Record<string, string> = {
   'lawbasis.review':  'ทบทวนฐานกฎหมาย',
   'lia.stage_change': 'เปลี่ยนสถานะ LIA',
   'lia.ai_assess':    'ประเมิน LIA ด้วย AI',
+  'objection.create': 'รับคำคัดค้าน ม.32',
+  'objection.decide': 'ตัดสินคำคัดค้าน ม.32',
   'lia.approve':      'อนุมัติ LIA',
   'export.download':  'ส่งออกข้อมูล',
 }
@@ -21,6 +23,8 @@ const ACTION_COLOR: Record<string, string> = {
   'lawbasis.review':  '#6b21a8',
   'lia.stage_change': '#0f766e',
   'lia.ai_assess':    '#7c3aed',
+  'objection.create': '#cc1e1e',
+  'objection.decide': '#1d4ed8',
   'lia.approve':      '#166534',
   'export.download':  '#5a5a5a',
 }

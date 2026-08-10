@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { getLiaRecords, setLiaRecord, LIA_STAGES, type LiaStage } from '@/lib/lia-store'
 import { audit, maskIp } from '@/lib/audit'
+import { blockedActivities } from '@/lib/objection-store'
 import items from '@/data/lia-items.json'
 
 export const dynamic = 'force-dynamic'
@@ -22,7 +23,14 @@ export async function GET() {
     return NextResponse.json({ error: 'กรุณาเข้าสู่ระบบ' }, { status: 401 })
   }
   const records = await getLiaRecords()
-  return NextResponse.json({ items, records, canEdit: ['admin', 'dpo', 'dept_head'].includes(role(s) ?? '') })
+  return NextResponse.json({
+    items,
+    records,
+    // กิจกรรมที่ถูกระงับตาม ม.32 ต้องแสดงให้เห็นในทะเบียน LIA
+    // เพราะการอนุมัติ LIA ไม่ทำให้การประมวลผลที่ถูกคัดค้านกลับมาทำได้
+    blocked: await blockedActivities(),
+    canEdit: ['admin', 'dpo', 'dept_head'].includes(role(s) ?? ''),
+  })
 }
 
 export async function POST(req: Request) {
@@ -43,11 +51,36 @@ export async function POST(req: Request) {
     reviewDue?: string
   }
 
-  if (!body.id || !items.some(i => i.id === body.id)) {
+  const item = items.find(i => i.id === body.id)
+  if (!body.id || !item) {
     return NextResponse.json({ error: 'ไม่พบกิจกรรมนี้ในรายการ LIA' }, { status: 404 })
+  }
+
+  /**
+   * บังคับขอบเขตข้อมูลที่ชั้นเข้าถึงแทน Row Level Security
+   * หัวหน้าแผนกแก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง เพื่อจำกัดสิทธิเท่าที่จำเป็น
+   * ตามข้อ 4(6)(ก) ของประกาศ คคส. พ.ศ. 2565 ที่กำหนดหลักสิทธิขั้นต่ำ
+   */
+  if (role(s) === 'dept_head') {
+    const own = (s.user as { dept?: string } | undefined)?.dept ?? ''
+    if (!own || own !== item.dept) {
+      return NextResponse.json(
+        { error: 'หัวหน้าแผนกแก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง' }, { status: 403 })
+    }
   }
   if (body.stage && !LIA_STAGES.includes(body.stage)) {
     return NextResponse.json({ error: 'สถานะไม่ถูกต้อง' }, { status: 400 })
+  }
+
+  // กิจกรรมที่มีคำคัดค้านค้างอยู่ ยังอนุมัติให้ประมวลผลต่อไม่ได้
+  // ต้องตัดสินคำคัดค้านที่หน้าคำคัดค้านก่อน มิฉะนั้นจะขัดกับ ม.32
+  if (body.stage === 'active') {
+    const blocked = await blockedActivities()
+    if (blocked[body.id]) {
+      return NextResponse.json(
+        { error: 'กิจกรรมนี้มีคำคัดค้านตาม ม.32 ที่ยังไม่ได้ตัดสิน จึงยังอนุมัติให้ใช้ฐาน ม.24(5) ไม่ได้' },
+        { status: 409 })
+    }
   }
 
   // การเลื่อนเข้าสถานะอนุมัติต้องมีมาตรการคุ้มครองและช่องทางคัดค้านครบก่อน

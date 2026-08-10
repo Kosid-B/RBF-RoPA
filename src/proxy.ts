@@ -21,6 +21,6 @@ export const config = {
     // ยืนยันตัวตนด้วยทะเบียนพนักงานและโทเคนของตัวเอง ส่วนที่ต้องเป็น DPO ตรวจสิทธิ์ในตัว route เอง
     // ต้องปิดท้ายแต่ละชื่อด้วย (?:$|/) มิฉะนั้นจะกลายเป็นการยกเว้นแบบขึ้นต้นด้วย
     // ซึ่งจะทำให้ /awareness-report หลุดออกไปพร้อมกับ /awareness โดยไม่ตั้งใจ
-    '/((?!login(?:$|/)|register(?:$|/)|public(?:$|/)|awareness(?:$|/)|api/auth(?:$|/)|api/awareness(?:$|/)|api/articles(?:$|/)|_next(?:$|/)|.*\\.).+)',
+    '/((?!login(?:$|/)|register(?:$|/)|public(?:$|/)|awareness(?:$|/)|api/auth(?:$|/)|api/awareness(?:$|/)|api/objections(?:$|/)|objection(?:$|/)|api/articles(?:$|/)|_next(?:$|/)|.*\\.).+)',
   ],
 }

@@ -304,6 +304,14 @@ export default function LandingPage() {
           <p style={{ fontSize: '0.6875rem', color: 'var(--text-faint)', marginTop: '12px' }}>
             ติดต่อ DPO เพื่อใช้สิทธิ: <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>dpo@rbsupply.co.th</span>
           </p>
+          <a href="/objection"
+            style={{
+              display: 'inline-block', marginTop: '10px', padding: '8px 14px',
+              fontSize: '0.75rem', fontWeight: 700,
+              border: '1px solid var(--border-mid)', color: 'var(--text)',
+            }}>
+            คัดค้านการประมวลผลข้อมูลของฉัน (ม.32) →
+          </a>
         </div>
 
         {/* ── Bottom nav ─────────────────────────────────────────── */}
