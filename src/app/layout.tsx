@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Sarabun } from 'next/font/google'
+import { Kanit } from 'next/font/google'
 import { Providers } from './providers'
 import './globals.css'
 
-const sarabun = Sarabun({
-  weight: ['300', '400', '500', '700'],
+const kanit = Kanit({
+  weight: ['300', '400', '500', '600', '700'],
   subsets: ['thai', 'latin'],
-  variable: '--font-sarabun',
+  variable: '--font-kanit',
 })
 
 export const metadata: Metadata = {
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#2563eb',
+  themeColor: '#cc1e1e',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`${sarabun.variable} h-full`}>
-      <body className="min-h-full bg-gray-50 font-[family-name:var(--font-sarabun)]">
+    <html lang="th" className={`${kanit.variable} h-full`}>
+      <body className="min-h-full font-[family-name:var(--font-kanit)]">
         <Providers>{children}</Providers>
       </body>
     </html>

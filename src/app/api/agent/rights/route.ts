@@ -113,7 +113,7 @@ const tools: Anthropic.Tool[] = [
   },
 ]
 
-const SYSTEM_PROMPT = `คุณเป็น Rights Agent สำหรับ R&B Food Supply Co., Ltd. (RBF)
+const SYSTEM_PROMPT = `คุณเป็น Rights Agent สำหรับ R&B Food Supply Public Company Limited (RBF)
 ดำเนินการตาม พ.ร.บ. PDPA 2562 ม.30–36 และประกาศ PDPC 16 ก.ค. 2569
 
 ข้อกำหนดใหม่จากประกาศ 16 ก.ค. 2569:
@@ -126,7 +126,7 @@ const SYSTEM_PROMPT = `คุณเป็น Rights Agent สำหรับ R&B
 - ข้อ 12: บันทึกคำขอและการดำเนินการ ≥ 2 ปี
 
 ดำเนินการตามลำดับ: verify_identity → locate_data_in_ropa → assess_feasibility → draft_response_letter
-DPO: โฆษิต แก้วเต่า | dpo@rbfood.co.th`
+DPO: โฆษิต แก้วเต่า | dpo@rbsupply.co.th`
 
 export async function POST(req: NextRequest) {
   try {

@@ -1,16 +1,28 @@
 'use client'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession, signOut } from 'next-auth/react'
 
 const nav = [
-  { href: '/ropa',           label: 'RoPA',              icon: '📋' },
-  { href: '/scanner',        label: 'OCR Scanner',       icon: '🔍' },
-  { href: '/consent',        label: 'ความยินยอม',         icon: '✅' },
-  { href: '/breach',         label: 'Data Breach',        icon: '🚨' },
-  { href: '/rights',         label: 'สิทธิเจ้าของข้อมูล', icon: '👤' },
-  { href: '/privacy-notice', label: 'Privacy Notice',     icon: '📄' },
-  { href: '/reports',        label: 'รายงาน',             icon: '📊' },
+  { href: '/ropa',           label: 'RoPA',              tag: 'ม.39' },
+  { href: '/scanner',        label: 'OCR Scanner',       tag: null },
+  { href: '/assess',         label: 'ประเมินจากเอกสาร',  tag: 'AI' },
+  { href: '/compliance-check', label: 'ตรวจการปฏิบัติตาม กม.', tag: 'AI' },
+  { href: '/consent',        label: 'ความยินยอม',         tag: 'ม.19' },
+  { href: '/breach',         label: 'Data Breach',        tag: 'ม.37' },
+  { href: '/rights',         label: 'สิทธิเจ้าของข้อมูล', tag: 'ม.30' },
+  { href: '/privacy-notice', label: 'Privacy Notice',     tag: 'ม.23' },
+  { href: '/reports',        label: 'รายงาน',             tag: null },
+  { href: '/lawbasis-review', label: 'ทบทวนฐานกฎหมาย',    tag: 'ม.24' },
+  { href: '/lia',            label: 'ทะเบียน LIA',        tag: 'ม.24(5)' },
+  { href: '/articles',       label: 'บทความให้ความรู้',   tag: 'AI' },
+  { href: '/awareness-report', label: 'รายงานการรับทราบ', tag: 'ม.23' },
+  { href: '/audit',          label: 'Audit Trail',         tag: 'ม.37' },
+  { href: '/risks',          label: 'ทะเบียนความเสี่ยง',   tag: '27005' },
+  { href: '/isms',           label: 'มาตรการ ISMS (SoA)',  tag: '27001' },
+  { href: '/legal',          label: 'ทะเบียนกฎหมาย',      tag: null },
+  { href: '/help',           label: 'คู่มือการใช้งาน',    tag: null },
 ]
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -19,49 +31,77 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const user = session?.user as { name?: string; email?: string; role?: string; dept?: string } | undefined
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#07080f]">
+    <div className="flex h-screen overflow-hidden" style={{ background: 'var(--bg)' }}>
       {/* Sidebar */}
-      <aside className="w-56 bg-[#0d0f1a] border-r border-white/8 flex flex-col shrink-0">
-        <div className="px-4 py-5 border-b border-white/8">
-          <div className="flex items-center gap-2 mb-1">
-            <div className="w-6 h-6 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-md flex items-center justify-center text-white text-xs font-bold">R</div>
-            <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">R&B Food Supply</p>
-          </div>
-          <p className="text-sm font-bold text-white mt-0.5">PDPA Manager</p>
+      <aside
+        className="w-52 flex flex-col shrink-0"
+        style={{ borderRight: '1px solid var(--border)', background: 'var(--bg)' }}
+      >
+        {/* Logo */}
+        <div className="px-5 py-5 shrink-0" style={{ borderBottom: '1px solid var(--border)' }}>
+          <Image
+            src="/rbf-logo.png"
+            alt="R&B Food Supply"
+            width={120}
+            height={48}
+            className="mb-2"
+            style={{ objectFit: 'contain', objectPosition: 'left' }}
+          />
+          <p className="text-[13px] font-bold mt-0.5" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>
+            PDPA Manager
+          </p>
         </div>
 
-        <nav className="flex-1 p-3 space-y-0.5">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
-                path.startsWith(item.href)
-                  ? 'bg-cyan-500/10 text-cyan-400 font-medium'
-                  : 'text-gray-500 hover:bg-white/5 hover:text-gray-300'
-              }`}
-            >
-              <span>{item.icon}</span>
-              {item.label}
-            </Link>
-          ))}
+        {/* Nav */}
+        {/* min-h-0 จำเป็นกับ flex item เพราะค่าตั้งต้น min-height:auto ทำให้เมนูดันความสูงจนล้นแทนที่จะเลื่อน */}
+        <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-px">
+          {nav.map((item) => {
+            const active = path.startsWith(item.href)
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex items-center justify-between px-3 py-2 rounded text-[13px] transition-colors"
+                style={{
+                  color: active ? 'var(--text)' : 'var(--text-muted)',
+                  background: active ? 'var(--bg-subtle)' : 'transparent',
+                  fontWeight: active ? 600 : 400,
+                  borderLeft: active ? '2px solid var(--accent)' : '2px solid transparent',
+                }}
+              >
+                <span>{item.label}</span>
+                {item.tag && (
+                  <span className="text-[10px] font-mono" style={{ color: active ? 'var(--accent)' : 'var(--text-faint)' }}>
+                    {item.tag}
+                  </span>
+                )}
+              </Link>
+            )
+          })}
         </nav>
 
-        <div className="p-4 border-t border-white/8 space-y-1">
-          <p className="text-xs text-gray-300 font-medium">{user?.name ?? '—'}</p>
-          <p className="text-xs text-gray-500">{user?.role === 'admin' ? 'Admin / DPO' : (user?.role ?? 'DPO')}</p>
-          <p className="text-xs text-gray-600 truncate">{user?.email}</p>
+        {/* User */}
+        <div className="px-5 py-4 shrink-0" style={{ borderTop: '1px solid var(--border)' }}>
+          <p className="text-[12px] font-semibold truncate" style={{ color: 'var(--text)' }}>
+            {user?.name ?? '—'}
+          </p>
+          <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            {user?.role === 'admin' ? 'Admin / DPO' : (user?.role ?? 'DPO')}
+          </p>
           <button
             onClick={() => signOut({ callbackUrl: '/login' })}
-            className="mt-2 w-full text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 py-1.5 rounded-lg transition-colors text-left px-2"
+            className="mt-3 text-[11px] tracking-wide transition-colors hover:opacity-60"
+            style={{ color: 'var(--text-faint)' }}
           >
-            ออกจากระบบ
+            ออกจากระบบ →
           </button>
         </div>
       </aside>
 
       {/* Main */}
-      <main className="flex-1 overflow-y-auto bg-[#07080f]">{children}</main>
+      <main className="flex-1 overflow-y-auto" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+        {children}
+      </main>
     </div>
   )
 }

@@ -3,11 +3,12 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
-import { getAllDepts, getDeptLawful, countSensitive, ROPA_DB } from '@/lib/ropa-db'
+import type { DeptSummaryItem, RopaSummary } from '@/app/api/ropa/summary/route'
 import AddActivityModal, { type NewActivity } from './AddActivityModal'
 
 const LAWFUL_COLOR: Record<string, string> = {
   'ม.24(1)': 'bg-blue-50 text-blue-700',
+  'ม.24(2)': 'bg-rose-50 text-rose-700',
   'ม.24(3)': 'bg-green-50 text-green-700',
   'ม.24(4)': 'bg-purple-50 text-purple-700',
   'ม.24(5)': 'bg-amber-50 text-amber-700',
@@ -32,9 +33,14 @@ export default function RopaPage() {
   const { data: session } = useSession()
   const isDpo = session?.user?.role === 'admin' || session?.user?.role === 'dpo'
 
-  const depts = getAllDepts()
-  const total = ROPA_DB.total
-  const totalSensitive = depts.reduce((s, d) => s + countSensitive(d), 0)
+  const [summary, setSummary] = useState<RopaSummary | null>(null)
+  const depts: DeptSummaryItem[] = summary?.depts ?? []
+  const total = summary?.total ?? 0
+  const totalSensitive = depts.reduce((s, d) => s + d.sensitiveCount, 0)
+
+  useEffect(() => {
+    fetch('/api/ropa/summary').then((r) => r.json()).then(setSummary).catch(() => {})
+  }, [])
 
   const [showModal, setShowModal] = useState(false)
   const [showGate, setShowGate] = useState(false)
@@ -98,13 +104,14 @@ export default function RopaPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">บันทึกกิจกรรมการประมวลผล (RoPA)</h1>
-          <p className="text-sm text-gray-500 mt-0.5">ตามมาตรา 39 พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</p>
+          <h1 className="text-xl font-semibold" style={{ color: 'var(--text)', letterSpacing: '-0.03em' }}>บันทึกกิจกรรมการประมวลผล (RoPA)</h1>
+          <p className="text-sm mt-0.5" style={{ color: 'var(--text-muted)' }}>ตามมาตรา 39 พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/public/ropa`) }}
-            className="px-3 py-2 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+            className="px-3 py-2 text-sm rounded hover:bg-gray-50 transition-colors"
+            style={{ border: '1px solid var(--border)', color: 'var(--text-muted)' }}
             title="คัดลอกลิงก์สาธารณะ"
           >
             🔗 ลิงก์สาธารณะ
@@ -114,7 +121,8 @@ export default function RopaPage() {
           </button>
           <button
             onClick={() => setShowGate(true)}
-            className="px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="px-3 py-2 text-sm rounded font-medium transition-colors"
+            style={{ background: 'var(--text)', color: 'var(--bg)' }}
           >
             + เพิ่มกิจกรรม
           </button>
@@ -252,7 +260,7 @@ export default function RopaPage() {
       <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
           <p className="text-sm font-medium text-gray-700">แผนก/ฝ่าย — ภาพรวม</p>
-          <p className="text-xs text-gray-500">แหล่งข้อมูล: {ROPA_DB.sourceFile}</p>
+          <p className="text-xs text-gray-500">RoPA 2568 — {summary?.total ?? 0} กิจกรรม</p>
         </div>
         <table className="w-full text-sm">
           <thead>
@@ -265,23 +273,20 @@ export default function RopaPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {depts.map((d) => {
-              const lawful = getDeptLawful(d)
-              const sens = countSensitive(d)
-              return (
+            {depts.map((d) => (
                 <tr key={d.dept} className="hover:bg-gray-50 transition-colors">
                   <td className="px-4 py-3 font-medium text-gray-800">{d.dept}</td>
                   <td className="px-4 py-3 text-center text-gray-600">{d.count}</td>
                   <td className="px-4 py-3 text-center">
-                    {sens > 0 ? (
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-600 font-medium">{sens}</span>
+                    {d.sensitiveCount > 0 ? (
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-600 font-medium">{d.sensitiveCount}</span>
                     ) : (
                       <span className="text-gray-500">—</span>
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${LAWFUL_COLOR[lawful] ?? 'bg-gray-100 text-gray-600'}`}>
-                      {lawful}
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${LAWFUL_COLOR[d.mainLawful] ?? 'bg-gray-100 text-gray-600'}`}>
+                      {d.mainLawful}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
@@ -290,8 +295,7 @@ export default function RopaPage() {
                     </Link>
                   </td>
                 </tr>
-              )
-            })}
+            ))}
           </tbody>
         </table>
       </div>

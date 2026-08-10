@@ -6,16 +6,16 @@ import type { RopaActivity } from '@/lib/ropa-db'
 
 export const metadata: Metadata = { title: 'รายละเอียด RoPA | R&B Food Supply' }
 
-const LAWFUL_COLOR: Record<string, string> = {
-  'ม.24(1)': 'bg-blue-50 text-blue-700 border-blue-200',
-  'ม.24(3)': 'bg-green-50 text-green-700 border-green-200',
-  'ม.24(4)': 'bg-purple-50 text-purple-700 border-purple-200',
-  'ม.24(5)': 'bg-amber-50 text-amber-700 border-amber-200',
-  'ม.24(6)': 'bg-teal-50 text-teal-700 border-teal-200',
-  'ม.26':    'bg-red-50 text-red-700 border-red-200',
+const LAW_COLOR: Record<string, { color: string; borderColor: string }> = {
+  'ม.24(1)': { color: '#1d4ed8', borderColor: '#1d4ed8' },
+  'ม.24(2)': { color: '#b91c1c', borderColor: '#b91c1c' },
+  'ม.24(3)': { color: '#166534', borderColor: '#166534' },
+  'ม.24(4)': { color: '#6b21a8', borderColor: '#6b21a8' },
+  'ม.24(5)': { color: '#92400e', borderColor: '#92400e' },
+  'ม.24(6)': { color: '#0f766e', borderColor: '#0f766e' },
+  'ม.26':    { color: '#cc1e1e', borderColor: '#cc1e1e' },
 }
 
-// Fields hidden from public view (security risk / internal only)
 function toPublicActivity(act: RopaActivity) {
   return {
     id: act.id,
@@ -28,118 +28,177 @@ function toPublicActivity(act: RopaActivity) {
     lawfulBasis: act.lawfulBasis,
     lawSection: act.lawSection,
     sensitive: act.sensitive,
-    // hidden: storageLocation, securityMeasures, sensitiveData, dataSource, docRef
   }
+}
+
+function FieldRow({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <div style={{ borderTop: '1px solid var(--border)', paddingTop: '10px', marginTop: '10px' }}>
+      <p className="text-[10px] font-bold tracking-[0.08em] uppercase mb-1" style={{ color: 'var(--text-faint)' }}>
+        {label}
+      </p>
+      <p className={`text-[12px] ${mono ? 'font-mono' : ''}`} style={{ color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        {value}
+      </p>
+    </div>
+  )
 }
 
 export default async function PublicRopaDetailPage({ params }: { params: Promise<{ dept: string }> }) {
   const { dept: deptSlug } = await params
   const deptName = decodeURIComponent(deptSlug)
   const data = getDept(deptName)
-
   if (!data) notFound()
 
   const publicActivities = data.activities.map(toPublicActivity)
 
   return (
     <div>
-      {/* Breadcrumb */}
-      <Link href="/public/ropa" className="text-sm text-blue-600 hover:underline flex items-center gap-1 mb-4">
-        ← กลับรายการแผนก
+
+      {/* ── Back link ──────────────────────────────────────── */}
+      <Link
+        href="/public/ropa"
+        className="inline-flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase mb-8"
+        style={{ color: 'var(--text-faint)' }}
+      >
+        ← กลับ
       </Link>
 
-      {/* Header */}
-      <div className="mb-5">
-        <div className="flex items-center gap-3 mb-1">
-          <h1 className="text-xl font-bold text-gray-900">แผนก{data.dept}</h1>
-          <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full border border-gray-200">
+      {/* ── Page header ────────────────────────────────────── */}
+      <div className="mb-10">
+        <p className="text-[10px] font-bold tracking-[0.14em] uppercase mb-3" style={{ color: 'var(--text-faint)' }}>
+          มาตรา 39 · บันทึกกิจกรรมการประมวลผล
+        </p>
+        <div className="flex items-baseline gap-4 mb-2">
+          <h1
+            className="font-bold"
+            style={{ fontSize: '1.875rem', letterSpacing: '-0.035em', lineHeight: 1.1, color: 'var(--text)' }}
+          >
+            {data.dept}
+          </h1>
+          <span
+            className="text-[11px] font-bold tracking-[0.06em] uppercase px-2.5 py-1"
+            style={{ border: '1px solid var(--border)', color: 'var(--text-faint)' }}
+          >
             {data.count} กิจกรรม
           </span>
         </div>
-        <p className="text-sm text-gray-600">บันทึกกิจกรรมการประมวลผลข้อมูลส่วนบุคคล ตาม ม.39 พ.ร.บ. PDPA 2562</p>
+        <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>
+          บันทึกกิจกรรมการประมวลผลข้อมูลส่วนบุคคล ตาม ม.39 พ.ร.บ. PDPA 2562
+        </p>
       </div>
 
-      {/* Masked fields notice */}
-      <div className="mb-5 px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl text-xs text-amber-700">
-        ℹ️ ข้อมูลบางส่วน เช่น สถานที่จัดเก็บและมาตรการความปลอดภัย ไม่แสดงในหน้าสาธารณะเพื่อความปลอดภัย
-        หากต้องการข้อมูลเพิ่มเติมติดต่อ DPO: support@b-tctraining.com
+      {/* ── Privacy notice ─────────────────────────────────── */}
+      <div
+        className="px-4 py-3 mb-8 text-[11px]"
+        style={{ borderLeft: '2px solid var(--border-mid)', color: 'var(--text-faint)' }}
+      >
+        ข้อมูลบางส่วน เช่น สถานที่จัดเก็บและมาตรการความปลอดภัย ไม่แสดงในหน้าสาธารณะ ·
+        ติดต่อ DPO: support@b-tctraining.com
       </div>
 
-      {/* Activity list */}
-      <div className="space-y-3">
-        {publicActivities.map((act) => (
-          <div
-            key={act.id}
-            className={`bg-white rounded-xl border p-4 ${act.sensitive ? 'border-red-200' : 'border-gray-100'}`}
-          >
-            {/* Card header */}
-            <div className="flex items-start justify-between gap-4 mb-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-0.5 rounded">{act.id}</span>
-                <h3 className="text-sm font-semibold text-gray-800">{act.activity || '(ไม่ระบุชื่อกิจกรรม)'}</h3>
-                {act.sensitive && (
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 font-medium">
-                    ม.26 ข้อมูลอ่อนไหว
+      {/* ── Activity cards ─────────────────────────────────── */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: 'var(--border)' }}>
+        {publicActivities.map((act) => {
+          const lawStyle = LAW_COLOR[act.lawSection ?? ''] ?? { color: 'var(--text-muted)', borderColor: 'var(--border)' }
+          return (
+            <div
+              key={act.id}
+              className="px-6 py-5"
+              style={{
+                background: 'var(--bg)',
+                borderLeft: act.sensitive ? '3px solid var(--accent)' : '3px solid transparent',
+              }}
+            >
+              {/* Card top row */}
+              <div className="flex items-start justify-between gap-6 mb-1">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <span className="text-[10px] font-mono" style={{ color: 'var(--text-faint)' }}>
+                    {act.id}
+                  </span>
+                  <h3
+                    className="font-semibold"
+                    style={{ fontSize: '0.875rem', letterSpacing: '-0.01em', color: 'var(--text)' }}
+                  >
+                    {act.activity || '(ไม่ระบุชื่อกิจกรรม)'}
+                  </h3>
+                  {act.sensitive && (
+                    <span
+                      className="text-[9px] font-bold tracking-[0.08em] uppercase px-2 py-0.5"
+                      style={{ border: '1px solid var(--accent)', color: 'var(--accent)' }}
+                    >
+                      ม.26 ข้อมูลอ่อนไหว
+                    </span>
+                  )}
+                </div>
+                {act.lawSection && (
+                  <span
+                    className="shrink-0 text-[10px] font-bold tracking-[0.06em] uppercase px-2 py-1"
+                    style={{ border: '1px solid', ...lawStyle }}
+                  >
+                    {act.lawSection}
                   </span>
                 )}
               </div>
-              {act.lawSection && (
-                <span className={`text-xs px-2 py-0.5 rounded-full border font-medium whitespace-nowrap ${LAWFUL_COLOR[act.lawSection] ?? 'bg-gray-100 text-gray-600 border-gray-200'}`}>
-                  {act.lawSection}
-                </span>
-              )}
-            </div>
 
-            {/* Detail grid */}
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-              {act.dataSubject && (
-                <div>
-                  <p className="text-xs text-gray-600 font-medium">เจ้าของข้อมูล</p>
-                  <p className="text-gray-700">{act.dataSubject}</p>
-                </div>
-              )}
-              {act.retention && (
-                <div>
-                  <p className="text-xs text-gray-600 font-medium">ระยะเวลาเก็บ</p>
-                  <p className="text-gray-700">{act.retention}</p>
-                </div>
-              )}
-              {act.purpose && (
-                <div className="col-span-2">
-                  <p className="text-xs text-gray-600 font-medium">วัตถุประสงค์</p>
-                  <p className="text-gray-700">{act.purpose}</p>
-                </div>
-              )}
-              {act.dataTypes && (
-                <div className="col-span-2">
-                  <p className="text-xs text-gray-600 font-medium mb-1">ประเภทข้อมูล</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {act.dataTypes.split(/[,/\n]/).map((t) => t.trim()).filter(Boolean).map((t) => (
-                      <span key={t} className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">{t}</span>
-                    ))}
+              {/* Detail fields */}
+              <div className="grid grid-cols-2 gap-x-8 mt-2">
+                {act.dataSubject && (
+                  <FieldRow label="เจ้าของข้อมูล" value={act.dataSubject} />
+                )}
+                {act.retention && (
+                  <FieldRow label="ระยะเวลาเก็บ" value={act.retention} mono />
+                )}
+                {act.purpose && (
+                  <div className="col-span-2" style={{ borderTop: '1px solid var(--border)', paddingTop: '10px', marginTop: '10px' }}>
+                    <p className="text-[10px] font-bold tracking-[0.08em] uppercase mb-1" style={{ color: 'var(--text-faint)' }}>
+                      วัตถุประสงค์
+                    </p>
+                    <p className="text-[12px]" style={{ color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                      {act.purpose}
+                    </p>
                   </div>
-                </div>
-              )}
-              {act.recipients && (
-                <div className="col-span-2">
-                  <p className="text-xs text-gray-600 font-medium">ผู้รับข้อมูล</p>
-                  <p className="text-gray-600 text-xs">{act.recipients}</p>
-                </div>
-              )}
-              {act.lawfulBasis && (
-                <div className="col-span-2">
-                  <p className="text-xs text-gray-600 font-medium">ฐานกฎหมาย</p>
-                  <p className="text-gray-600 text-xs">{act.lawfulBasis}</p>
-                </div>
-              )}
+                )}
+                {act.dataTypes && (
+                  <div className="col-span-2" style={{ borderTop: '1px solid var(--border)', paddingTop: '10px', marginTop: '10px' }}>
+                    <p className="text-[10px] font-bold tracking-[0.08em] uppercase mb-2" style={{ color: 'var(--text-faint)' }}>
+                      ประเภทข้อมูล
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {act.dataTypes.split(/[,/\n]/).map(t => t.trim()).filter(Boolean).map(t => (
+                        <span
+                          key={t}
+                          className="text-[10px] px-2 py-0.5"
+                          style={{ border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {act.recipients && (
+                  <div className="col-span-2" style={{ borderTop: '1px solid var(--border)', paddingTop: '10px', marginTop: '10px' }}>
+                    <p className="text-[10px] font-bold tracking-[0.08em] uppercase mb-1" style={{ color: 'var(--text-faint)' }}>
+                      ผู้รับข้อมูล
+                    </p>
+                    <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>{act.recipients}</p>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
 
-      <p className="text-xs text-gray-500 mt-6 text-center">
+      {/* ── Footer note ────────────────────────────────────── */}
+      <p
+        className="text-[11px] text-center mt-8"
+        style={{ color: 'var(--text-faint)' }}
+      >
         อนุมัติโดย DPO: โฆษิต แก้วเต่า · อ้างอิง ม.39 พ.ร.บ. PDPA 2562
       </p>
+
     </div>
   )
 }

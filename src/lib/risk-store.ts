@@ -1,0 +1,125 @@
+import 'server-only'
+import { getRedisClient } from './user-store'
+
+/**
+ * ทะเบียนความเสี่ยงตาม ISO/IEC 27005 ประกอบข้อ 6.1.2 และ 6.1.3 ของ ISO/IEC 27001:2022
+ *
+ * เกณฑ์ความเสี่ยง (risk criteria) ที่องค์กรกำหนด
+ *   โอกาสเกิด (likelihood) และผลกระทบ (impact) ให้คะแนน 1 ถึง 5
+ *   ระดับความเสี่ยง = โอกาสเกิด × ผลกระทบ
+ *     1–4   ต่ำ        ยอมรับได้โดยไม่ต้องจัดการเพิ่ม
+ *     5–9   ปานกลาง   จัดการตามความเหมาะสม
+ *     10–14 สูง        ต้องมีแผนจัดการและกำหนดเวลา
+ *     15–25 สูงมาก     ต้องจัดการทันทีและรายงานผู้บริหาร
+ *
+ * Key: isms:risks — hash { <id>: RiskRecord(JSON) }
+ */
+
+const KEY = 'isms:risks'
+
+export const TREATMENTS = ['modify', 'retain', 'avoid', 'share'] as const
+export type Treatment = typeof TREATMENTS[number]
+
+export const TREATMENT_LABEL: Record<Treatment, string> = {
+  modify: 'ลดความเสี่ยง (Modify)',
+  retain: 'ยอมรับความเสี่ยง (Retain)',
+  avoid:  'หลีกเลี่ยง (Avoid)',
+  share:  'ถ่ายโอน (Share)',
+}
+
+export type RiskLevel = 'low' | 'medium' | 'high' | 'critical'
+
+export const LEVEL_LABEL: Record<RiskLevel, string> = {
+  low: 'ต่ำ', medium: 'ปานกลาง', high: 'สูง', critical: 'สูงมาก',
+}
+export const LEVEL_COLOR: Record<RiskLevel, string> = {
+  low: '#166534', medium: '#92400e', high: '#cc1e1e', critical: '#7f1d1d',
+}
+
+export function levelOf(score: number): RiskLevel {
+  if (score >= 15) return 'critical'
+  if (score >= 10) return 'high'
+  if (score >= 5) return 'medium'
+  return 'low'
+}
+
+export const STATUSES = ['open', 'in_progress', 'treated', 'accepted'] as const
+export type RiskStatus = typeof STATUSES[number]
+
+export const STATUS_LABEL: Record<RiskStatus, string> = {
+  open: 'ยังไม่เริ่ม',
+  in_progress: 'กำลังดำเนินการ',
+  treated: 'จัดการแล้ว',
+  accepted: 'ยอมรับความเสี่ยงคงเหลือ',
+}
+
+export interface RiskRecord {
+  id: string
+  likelihood: number
+  impact: number
+  treatment: Treatment
+  plan: string
+  residualLikelihood: number
+  residualImpact: number
+  owner: string
+  dueDate: string
+  status: RiskStatus
+  /** เจ้าของความเสี่ยงอนุมัติความเสี่ยงคงเหลือแล้วหรือยัง — ข้อ 6.1.3 (ฉ) */
+  acceptedBy: string
+  acceptedAt: string | null
+  by: string
+  at: string
+}
+
+export async function getRisks(): Promise<Record<string, RiskRecord>> {
+  const redis = getRedisClient()
+  if (!redis) return {}
+  try {
+    const raw = await redis.hgetall(KEY)
+    const out: Record<string, RiskRecord> = {}
+    for (const [k, v] of Object.entries(raw ?? {})) {
+      try { out[k] = JSON.parse(v as string) } catch { /* ข้ามรายการที่เสีย */ }
+    }
+    return out
+  } catch (e) {
+    console.error('[risk-store] get', (e as Error).message)
+    return {}
+  }
+}
+
+const clamp = (n: number, d: number) => {
+  const v = Math.round(Number(n))
+  return Number.isFinite(v) && v >= 1 && v <= 5 ? v : d
+}
+
+export async function setRisk(
+  id: string,
+  patch: Partial<Omit<RiskRecord, 'id' | 'by' | 'at'>>,
+  by: string,
+  defaults: Pick<RiskRecord, 'likelihood' | 'impact' | 'treatment' | 'plan' | 'residualLikelihood' | 'residualImpact' | 'owner' | 'dueDate'>,
+): Promise<RiskRecord | null> {
+  const redis = getRedisClient()
+  if (!redis) return null
+  const cur = (await getRisks())[id]
+  const base = cur ?? { ...defaults, status: 'open' as RiskStatus, acceptedBy: '', acceptedAt: null }
+
+  const accepting = patch.status === 'accepted'
+  const rec: RiskRecord = {
+    id,
+    likelihood: clamp(patch.likelihood ?? base.likelihood, base.likelihood),
+    impact: clamp(patch.impact ?? base.impact, base.impact),
+    treatment: patch.treatment ?? base.treatment,
+    plan: patch.plan ?? base.plan,
+    residualLikelihood: clamp(patch.residualLikelihood ?? base.residualLikelihood, base.residualLikelihood),
+    residualImpact: clamp(patch.residualImpact ?? base.residualImpact, base.residualImpact),
+    owner: patch.owner ?? base.owner,
+    dueDate: patch.dueDate ?? base.dueDate,
+    status: patch.status ?? base.status,
+    acceptedBy: accepting ? by : (patch.status ? '' : base.acceptedBy),
+    acceptedAt: accepting ? new Date().toISOString() : (patch.status ? null : base.acceptedAt),
+    by,
+    at: new Date().toISOString(),
+  }
+  await redis.hset(KEY, { [id]: JSON.stringify(rec) })
+  return rec
+}

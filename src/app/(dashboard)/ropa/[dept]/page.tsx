@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: 'รายละเอียด RoPA 
 
 const LAWFUL_COLOR: Record<string, string> = {
   'ม.24(1)': 'bg-blue-50 text-blue-700 border-blue-200',
+  'ม.24(2)': 'bg-rose-50 text-rose-700 border-rose-200',
   'ม.24(3)': 'bg-green-50 text-green-700 border-green-200',
   'ม.24(4)': 'bg-purple-50 text-purple-700 border-purple-200',
   'ม.24(5)': 'bg-amber-50 text-amber-700 border-amber-200',
@@ -26,15 +27,15 @@ export default async function RopaDetailPage({ params }: { params: Promise<{ dep
   return (
     <div className="p-6 max-w-5xl">
       {/* Breadcrumb */}
-      <Link href="/ropa" className="text-sm text-blue-600 hover:underline flex items-center gap-1 mb-4">
+      <Link href="/ropa" className="text-sm text-cyan-400 hover:text-cyan-300 flex items-center gap-1 mb-4">
         ← กลับ RoPA
       </Link>
 
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">แผนก{data.dept}</h1>
-          <p className="text-sm text-gray-600 mt-0.5">
+          <h1 className="text-xl font-semibold text-white">แผนก{data.dept}</h1>
+          <p className="text-sm text-gray-400 mt-0.5">
             {data.count} กิจกรรม
             {sensCount > 0 && ` · ${sensCount} กิจกรรมมีข้อมูลอ่อนไหว (ม.26)`}
           </p>
@@ -113,7 +114,7 @@ export default async function RopaDetailPage({ params }: { params: Promise<{ dep
         ))}
       </div>
 
-      <p className="text-xs text-gray-500 mt-6 text-center">
+      <p className="text-xs text-gray-500 mt-6 text-center" style={{ color: '#64748b' }}>
         อนุมัติโดย DPO: โฆษิต แก้วเต่า · อ้างอิง ม.39 พ.ร.บ. PDPA 2562
       </p>
     </div>

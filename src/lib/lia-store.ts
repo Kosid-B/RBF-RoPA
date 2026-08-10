@@ -1,0 +1,88 @@
+import 'server-only'
+import { getRedisClient } from './user-store'
+
+/**
+ * ทะเบียนการประเมินประโยชน์โดยชอบด้วยกฎหมาย (LIA) ตาม ม.24(5)
+ * Key: lia:records — hash { [activityId]: LiaRecord(JSON) }
+ *
+ * วงจรการทำงานแบบ Kanban ห้าสถานะ ตามลำดับการทดสอบสามขั้นของ LIA
+ *   backlog    รอเริ่มดำเนินการ
+ *   mapping    ทดสอบวัตถุประสงค์และความจำเป็น (Purpose & Necessity Test)
+ *   safeguard  ออกแบบและติดตั้งมาตรการคุ้มครอง (Balancing Test)
+ *   review     DPO ตรวจเอกสารและมาตรการ
+ *   active     อนุมัติแล้ว ใช้ฐาน ม.24(5) ได้
+ */
+
+export const LIA_STAGES = ['backlog', 'mapping', 'safeguard', 'review', 'active'] as const
+export type LiaStage = typeof LIA_STAGES[number]
+
+export const STAGE_LABEL: Record<LiaStage, string> = {
+  backlog:   'รอดำเนินการ',
+  mapping:   'ทดสอบวัตถุประสงค์และความจำเป็น',
+  safeguard: 'ติดตั้งมาตรการคุ้มครอง',
+  review:    'DPO ตรวจสอบ',
+  active:    'อนุมัติแล้ว',
+}
+
+export const STAGE_HINT: Record<LiaStage, string> = {
+  backlog:   'ยังไม่เริ่มประเมิน กิจกรรมนี้ใช้ฐาน ม.24(5) โดยยังไม่มีเอกสารรองรับ',
+  mapping:   'ระบุประโยชน์ที่อ้าง ผู้ได้ประโยชน์ และพิสูจน์ว่าไม่มีวิธีอื่นที่กระทบน้อยกว่า',
+  safeguard: 'กำหนดมาตรการลดผลกระทบ เช่น จำกัดสิทธิเข้าถึง เข้ารหัส แจ้งเจ้าของข้อมูล ช่องทางคัดค้าน ม.32',
+  review:    'DPO ตรวจความครบถ้วนของการทดสอบสามขั้นและมาตรการที่ติดตั้งจริง',
+  active:    'ผ่านการอนุมัติ ต้องทบทวนใหม่ทุกปีหรือเมื่อกิจกรรมเปลี่ยนแปลงอย่างมีนัยสำคัญ',
+}
+
+export interface LiaRecord {
+  id: string
+  stage: LiaStage
+  /** มาตรการคุ้มครองที่ติดตั้งจริง — ใช้ประกอบ Balancing Test */
+  safeguards: string[]
+  /** ช่องทางที่เจ้าของข้อมูลใช้สิทธิคัดค้านตาม ม.32 */
+  objectionChannel: string
+  note: string
+  by: string
+  at: string
+  /** กำหนดทบทวนครั้งถัดไป — LIA ต้องทบทวนตามสถานะเทคโนโลยีที่เปลี่ยนไป */
+  reviewDue: string
+}
+
+const KEY = 'lia:records'
+
+export async function getLiaRecords(): Promise<Record<string, LiaRecord>> {
+  const redis = getRedisClient()
+  if (!redis) return {}
+  try {
+    const raw = await redis.hgetall(KEY)
+    const out: Record<string, LiaRecord> = {}
+    for (const [k, v] of Object.entries(raw ?? {})) {
+      try { out[k] = JSON.parse(v as string) } catch { /* ข้ามรายการที่เสีย */ }
+    }
+    return out
+  } catch (e) {
+    console.error('[lia-store] get', (e as Error).message)
+    return {}
+  }
+}
+
+export async function setLiaRecord(
+  id: string,
+  patch: Partial<Omit<LiaRecord, 'id' | 'by' | 'at'>>,
+  by: string,
+): Promise<LiaRecord | null> {
+  const redis = getRedisClient()
+  if (!redis) return null
+
+  const existing = (await getLiaRecords())[id]
+  const record: LiaRecord = {
+    id,
+    stage: patch.stage ?? existing?.stage ?? 'backlog',
+    safeguards: patch.safeguards ?? existing?.safeguards ?? [],
+    objectionChannel: patch.objectionChannel ?? existing?.objectionChannel ?? '',
+    note: patch.note ?? existing?.note ?? '',
+    reviewDue: patch.reviewDue ?? existing?.reviewDue ?? '',
+    by,
+    at: new Date().toISOString(),
+  }
+  await redis.hset(KEY, { [id]: JSON.stringify(record) })
+  return record
+}

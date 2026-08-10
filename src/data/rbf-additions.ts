@@ -21,8 +21,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ม.26',
     sensitive: true,
-    sensitiveData: 'ข้อมูลชีวภาพ (Biometric) — ลายนิ้วมือ',
-    dataSource: 'เก็บโดยตรงจากพนักงานผ่านเครื่องสแกน',
+    sensitiveType: 'ข้อมูลชีวภาพ (Biometric) — ลายนิ้วมือ',
     storageLocation: 'เซิร์ฟเวอร์ระบบ Access Control ในโรงงาน',
   },
   // ─── HR: ผลตรวจสุขภาพประจำปี ──────────────────────────────────────────────
@@ -41,8 +40,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'พ.ร.บ. ความปลอดภัย อาชีวอนามัยและสภาพแวดล้อมในการทำงาน พ.ศ. 2554 / ประกาศ อย. GMP',
     sensitive: true,
-    sensitiveData: 'ข้อมูลสุขภาพ (Health Data)',
-    dataSource: 'โรงพยาบาล / คลินิกอาชีวอนามัย',
+    sensitiveType: 'ข้อมูลสุขภาพ (Health Data)',
     storageLocation: 'แฟ้มสุขภาพพนักงาน ฝ่าย HR (เอกสาร + ระบบดิจิทัล)',
   },
   // ─── HR: ผลตรวจสารเสพติด ─────────────────────────────────────────────────
@@ -61,8 +59,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ม.26 / นโยบายความปลอดภัยบริษัท',
     sensitive: true,
-    sensitiveData: 'ข้อมูลสุขภาพ (Health Data) — ผลตรวจสารเสพติด',
-    dataSource: 'ตรวจโดยห้องแล็บ/คลินิกที่ได้รับมอบหมาย',
+    sensitiveType: 'ข้อมูลสุขภาพ (Health Data) — ผลตรวจสารเสพติด',
     storageLocation: 'แฟ้มส่วนตัวพนักงาน ฝ่าย HR (ล็อก)',
   },
   // ─── ขนส่ง: GPS คนขับรถ ──────────────────────────────────────────────────
@@ -81,8 +78,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.24(5)',
     lawDoc: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ม.24(5)',
     sensitive: false,
-    sensitiveData: '',
-    dataSource: 'อุปกรณ์ GPS ติดตั้งในรถ',
+    sensitiveType: '',
     storageLocation: 'Cloud Server ระบบ GPS Fleet',
   },
   // ─── ขนส่ง: ผลตรวจสุขภาพคนขับ ──────────────────────────────────────────
@@ -101,8 +97,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'พ.ร.บ. รถยนต์ พ.ศ. 2522 / ประกาศกรมขนส่งทางบก',
     sensitive: true,
-    sensitiveData: 'ข้อมูลสุขภาพ (Health Data) — สายตา ความดัน',
-    dataSource: 'โรงพยาบาล / คลินิกที่ได้รับอนุญาต',
+    sensitiveType: 'ข้อมูลสุขภาพ (Health Data) — สายตา ความดัน',
     storageLocation: 'แฟ้มเอกสาร ฝ่ายขนส่ง',
   },
   // ─── ขนส่ง: กล้อง Dashcam ────────────────────────────────────────────────
@@ -121,8 +116,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ม.26 (Biometric)',
     sensitive: true,
-    sensitiveData: 'ข้อมูลชีวภาพ (Biometric) — ภาพใบหน้า',
-    dataSource: 'กล้อง Dashcam ในรถ',
+    sensitiveType: 'ข้อมูลชีวภาพ (Biometric) — ภาพใบหน้า',
     storageLocation: 'SD Card ในรถ / Cloud backup ฝ่ายขนส่ง',
   },
   // ─── ความปลอดภัย: CCTV คลังสินค้า ──────────────────────────────────────
@@ -141,8 +135,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.24(5)',
     lawDoc: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 / แนวปฏิบัติ CCTV ของ PDPC',
     sensitive: false,
-    sensitiveData: '',
-    dataSource: 'กล้อง CCTV ที่ติดตั้งในสถานที่ (มีป้ายแจ้ง)',
+    sensitiveType: '',
     storageLocation: 'DVR/NVR ห้อง Security',
   },
   // ─── ควบคุมคุณภาพ: ผลตรวจแบคทีเรีย ──────────────────────────────────────
@@ -161,8 +154,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'ประกาศกระทรวงสาธารณสุข GMP / พ.ร.บ. อาหาร พ.ศ. 2522',
     sensitive: true,
-    sensitiveData: 'ข้อมูลสุขภาพ (Health Data) — ผลการตรวจแบคทีเรีย',
-    dataSource: 'ห้องแล็บ QC ในโรงงาน',
+    sensitiveType: 'ข้อมูลสุขภาพ (Health Data) — ผลการตรวจแบคทีเรีย',
     storageLocation: 'ระบบ QC Digital + แฟ้มเอกสาร QC',
   },
   // ─── ควบคุมคุณภาพ: บันทึก PPE ───────────────────────────────────────────
@@ -181,8 +173,7 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ม.26 / ประกาศ GMP',
     sensitive: true,
-    sensitiveData: 'ข้อมูลชีวภาพ (Biometric) — ภาพใบหน้า',
-    dataSource: 'กล้องถ่ายภาพ / กล้อง CCTV สายการผลิต',
+    sensitiveType: 'ข้อมูลชีวภาพ (Biometric) — ภาพใบหน้า',
     storageLocation: 'ระบบ QC / NAS Server โรงงาน',
   },
   // ─── บัญชี: การอายัดเงินเดือน ───────────────────────────────────────────
@@ -201,8 +192,8 @@ export const RBF_ADDITIONS: RopaActivity[] = [
     lawSection: 'ม.26',
     lawDoc: 'ประมวลกฎหมายวิธีพิจารณาความแพ่ง / พ.ร.บ. PDPA ม.26',
     sensitive: true,
-    sensitiveData: 'ข้อมูลคดีความ/ประวัติอาชญากรรม (Criminal Record)',
-    dataSource: 'คำสั่งศาล / หนังสือราชการ',
+    sensitiveType: 'ข้อมูลคดีความ/ประวัติอาชญากรรม (Criminal Record)',
     storageLocation: 'แฟ้มเอกสารฝ่ายบัญชี (ล็อก)',
   },
 ]
+

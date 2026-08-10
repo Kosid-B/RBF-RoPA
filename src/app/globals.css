@@ -1,51 +1,222 @@
 @import "tailwindcss";
 
+/* ── Swiss / Minimal Design System ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette */
+  --bg:          #ffffff;
+  --bg-subtle:   #f8f8f8;
+  --bg-muted:    #f2f2f2;
+  --border:      #e4e4e4;
+  --border-mid:  #d0d0d0;
+  --text:        #111111;
+  --text-muted:  #5a5a5a;
+  --text-faint:  #a0a0a0;
+  --accent:      #cc1e1e;   /* Swiss red */
+  --accent-bg:   #fdf2f2;
+  --accent-hover:#b01818;
+
+  /* Info / Status (light-safe) */
+  --info-bg:     #eff6ff;
+  --info-border: #bfdbfe;
+  --info-text:   #1d4ed8;
+  --warn-bg:     #fffbeb;
+  --warn-border: #fde68a;
+  --warn-text:   #92400e;
+  --success-bg:  #f0fdf4;
+  --success-border: #bbf7d0;
+  --success-text: #166534;
+
+  /* Grid */
+  --gap:    24px;
+  --gap-sm: 16px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground:  var(--text);
+  --font-sans: var(--font-kanit);
+  --font-mono: 'Courier New', Courier, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-kanit), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-@media print {
-  /* ซ่อน sidebar, header, nav และ UI chrome ทั้งหมด */
-  aside,
-  nav,
-  header,
-  [data-print-hide],
-  .print\:hidden {
-    display: none !important;
-  }
+/* ── Swiss Typography Scale ─────────────────────────────────────────────────
+   Typography IS the design. Tight tracking, sharp weight contrast, no fluff.
+   ─────────────────────────────────────────────────────────────────────────── */
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text);
+}
+h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text);
+}
+h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
 
-  /* ขยาย main content ให้เต็มหน้ากระดาษ */
-  body,
-  html {
+/* Label / eyebrow: uppercase monospaced metadata */
+.label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ── Swiss utility classes ──────────────────────────────────────────────────
+   Use these instead of re-inventing per-component.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Hairline separator */
+.sw-rule { border-top: 1px solid var(--border); }
+
+/* Stat card — the Swiss tile */
+.sw-tile {
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.sw-tile-value {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sw-tile-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 8px;
+}
+.sw-tile-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Table */
+.sw-table { width: 100%; border-collapse: collapse; }
+.sw-table th {
+  text-align: left;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.sw-table td {
+  padding: 12px 16px;
+  font-size: 0.8125rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.sw-table tbody tr:hover { background: var(--bg-subtle); }
+.sw-table tbody tr:last-child td { border-bottom: none; }
+
+/* Badge — inline type indicator */
+.sw-badge {
+  display: inline-block;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.sw-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.sw-btn-primary { background: var(--text); color: var(--bg); }
+.sw-btn-primary:hover { opacity: 0.8; }
+.sw-btn-danger  { background: var(--accent); color: #fff; }
+.sw-btn-danger:hover { background: var(--accent-hover); }
+.sw-btn-ghost   { background: transparent; color: var(--text-muted); border-color: var(--border); }
+.sw-btn-ghost:hover { background: var(--bg-subtle); color: var(--text); }
+
+/* Alert banners */
+.sw-alert {
+  padding: 12px 16px;
+  font-size: 0.8125rem;
+  border-left: 2px solid currentColor;
+}
+.sw-alert-info    { background: var(--info-bg);    color: var(--info-text);    border-color: var(--info-text); }
+.sw-alert-warn    { background: var(--warn-bg);    color: var(--warn-text);    border-color: var(--warn-text); }
+.sw-alert-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-text); }
+.sw-alert-danger  { background: var(--accent-bg);  color: var(--accent);       border-color: var(--accent); }
+
+/* Input */
+.sw-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.8125rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.sw-input:focus { border-color: var(--text); }
+.sw-input::placeholder { color: var(--text-faint); }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Print (A4 PDF) ─────────────────────────────────────────────────────── */
+@media print {
+  aside, nav, header,
+  [data-print-hide],
+  .print\:hidden { display: none !important; }
+
+  body, html {
     background: #ffffff !important;
     color: #000000 !important;
   }
 
-  /* Layout: ซ่อน flex sidebar, ให้ main เต็มพื้นที่ */
-  .flex.h-screen {
-    display: block !important;
-  }
+  .flex.h-screen { display: block !important; }
 
   main {
     overflow: visible !important;
@@ -53,21 +224,12 @@ body {
     padding: 0 !important;
   }
 
-  /* แสดง print-only content */
   .hidden.print\:block,
-  .print\:block {
-    display: block !important;
-  }
+  .print\:block { display: block !important; }
 
-  /* ป้องกันหน้าขาดกลางส่วนสำคัญ */
-  h1, h2, h3, p {
-    orphans: 3;
-    widows: 3;
-  }
+  h1, h2, h3, p { orphans: 3; widows: 3; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #d0d0d0 !important; padding: 6px 10px !important; }
 
-  /* Page margins */
-  @page {
-    margin: 20mm 18mm;
-    size: A4 portrait;
-  }
+  @page { margin: 20mm 18mm; size: A4 portrait; }
 }

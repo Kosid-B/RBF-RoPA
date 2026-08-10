@@ -28,7 +28,7 @@ const tool: Anthropic.Tool = {
       section_2_obligation:    { type: 'string', description: 'ข้อบังคับและผลกระทบ ม.23(2)' },
       section_3_data_retention:{ type: 'string', description: 'ประเภทข้อมูลและระยะเวลา ม.23(3)' },
       section_4_recipients:    { type: 'string', description: 'ผู้รับข้อมูล ม.23(4)' },
-      section_5_rights:        { type: 'string', description: 'สิทธิเจ้าของข้อมูล ม.30-36' },
+      section_5_rights:        { type: 'string', description: 'สิทธิเจ้าของข้อมูล ม.23 ได้รับแจ้ง · ม.30 เข้าถึง · ม.31 โอนย้าย · ม.32 คัดค้าน · ม.33 ลบ · ม.34 ระงับ · ม.35 แก้ไข · ม.73 ร้องเรียน' },
       section_6_security:      { type: 'string', description: 'มาตรการรักษาความปลอดภัย ม.37' },
       effective_date: { type: 'string' },
       version: { type: 'string' },
@@ -42,18 +42,37 @@ const tool: Anthropic.Tool = {
   },
 }
 
-const SYSTEM_PROMPT = `คุณเป็น Privacy Notice AI สำหรับ R&B Food Supply Co., Ltd. (RBF)
+const SYSTEM_PROMPT = `คุณเป็น Privacy Notice AI สำหรับ R&B Food Supply Public Company Limited (RBF)
 ข้อมูลองค์กร:
 - ผู้ควบคุมข้อมูล: บริษัท อาร์แอนด์บี ฟู้ด ซัพพลาย จำกัด (มหาชน)
-- ที่อยู่: 77/1 หมู่ 6 ตำบลบางปลา อำเภอบางพลี จังหวัดสมุทรปราการ 10540
-- เบอร์ติดต่อ: 02-xxx-xxxx | DPO: โฆษิต แก้วเต่า | support@b-tctraining.com
+- ที่อยู่: เลขที่ 9 ซอยโพธิ์แก้ว 3 แยก 17 แขวงคลองจั่น เขตบางกะปิ กรุงเทพมหานคร 10240
+- เบอร์ติดต่อ: 02-xxx-xxxx | DPO: โฆษิต แก้วเต่า | dpo@rbsupply.co.th
 
-กฎ: ใช้เครื่องมือ compile_privacy_notice เพื่อส่งผล — ครอบคลุม ม.23(1)-(5) ภาษาเข้าใจง่าย อ้างมาตราชัดเจน`
+กฎ: ใช้เครื่องมือ compile_privacy_notice เพื่อส่งผล — ครอบคลุม ม.23(1)-(5) ภาษาเข้าใจง่าย อ้างมาตราชัดเจน
+
+เลขมาตราสิทธิของเจ้าของข้อมูลที่ถูกต้อง ห้ามคลาดเคลื่อน:
+ม.23 สิทธิได้รับแจ้ง · ม.30 สิทธิเข้าถึงและขอรับสำเนา · ม.31 สิทธิโอนย้าย
+ม.32 สิทธิคัดค้าน · ม.33 สิทธิขอให้ลบ · ม.34 สิทธิขอให้ระงับ · ม.35 สิทธิขอให้แก้ไข
+ม.73 สิทธิร้องเรียนต่อคณะกรรมการ
+ความยินยอมอยู่ที่ ม.19 ไม่ใช่ ม.24(1) และบริษัทเอกชนใช้ฐาน ม.24(4) ไม่ได้
+
+เขียนแต่ละส่วนให้กระชับ ส่วนละไม่เกิน 6 บรรทัด เพื่อให้ผลลัพธ์ครบทุกฟิลด์ภายในโควตาที่กำหนด`
 
 export async function POST(req: NextRequest) {
   try {
-    const { dept, activities, dataTypes, lawfulBasis } = await req.json()
+    let { dept, activities, dataTypes, lawfulBasis } = await req.json()
     if (!dept) return NextResponse.json({ error: 'dept required' }, { status: 400 })
+
+    // Compute activities/dataTypes server-side when caller only provides dept name
+    if (!activities || !dataTypes) {
+      const { getDept, getDeptLawful } = await import('@/lib/ropa-db')
+      const deptData = getDept(dept)
+      if (deptData) {
+        activities = activities ?? [...new Set(deptData.activities.slice(0, 20).map((a) => a.activity).filter(Boolean))].join(', ')
+        dataTypes  = dataTypes  ?? [...new Set(deptData.activities.flatMap((a) => a.dataTypes.split(/[,/\n]/).map((t: string) => t.trim())).filter(Boolean))].slice(0, 15).join(', ')
+        lawfulBasis = lawfulBasis ?? getDeptLawful(deptData)
+      }
+    }
 
     // Validate input ก่อนส่ง AI
     const inputValidation = validatePrivacyNoticeInput({ dept, activities, dataTypes, lawfulBasis })
@@ -62,31 +81,58 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: inputErrors.map(e => e.message).join(', '), validation: inputValidation }, { status: 400 })
     }
 
-    const resp = await client.messages.create({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 3000,
-      system: SYSTEM_PROMPT,
-      tools: [tool],
-      tool_choice: { type: 'tool', name: 'compile_privacy_notice' },
-      messages: [{
-        role: 'user',
-        content: `สร้าง Privacy Notice สำหรับแผนก: ${dept}
+    const userPrompt = `สร้าง Privacy Notice สำหรับแผนก: ${dept}
 กิจกรรมหลัก: ${activities ?? ''}
 ประเภทข้อมูล: ${dataTypes ?? ''}
-ฐานกฎหมาย: ${lawfulBasis ?? 'ม.24'}`,
-      }],
-    })
+ฐานกฎหมาย: ${lawfulBasis ?? 'ม.24'}`
 
-    const toolBlock = resp.content.find((b) => b.type === 'tool_use')
-    if (!toolBlock || toolBlock.type !== 'tool_use') {
+    /**
+     * เรียกโมเดลพร้อมตรวจการถูกตัดกลางคัน
+     * หาก max_tokens หมดก่อนปิด tool call ผลลัพธ์จะขาดฟิลด์ท้าย ๆ
+     * ซึ่งเดิมถูกรายงานผิดเป็น "Privacy Notice ไม่ครบตาม ม.23"
+     * ทั้งที่เป็นข้อจำกัดของโควตา ไม่ใช่ความบกพร่องของเนื้อหา
+     */
+    async function generate(maxTokens: number) {
+      const resp = await client.messages.create({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: maxTokens,
+        system: SYSTEM_PROMPT,
+        tools: [tool],
+        tool_choice: { type: 'tool', name: 'compile_privacy_notice' },
+        messages: [{ role: 'user', content: userPrompt }],
+      })
+      const block = resp.content.find((b) => b.type === 'tool_use')
+      return { resp, block: block?.type === 'tool_use' ? block : null }
+    }
+
+    let { resp, block: toolBlock } = await generate(8000)
+
+    // ลองซ้ำหนึ่งครั้งด้วยโควตาที่สูงขึ้น เมื่อผลลัพธ์ถูกตัดกลางคัน
+    if (resp.stop_reason === 'max_tokens') {
+      console.warn('[privacy-notice] ผลลัพธ์ถูกตัดกลางคัน ลองใหม่ด้วยโควตาที่สูงขึ้น', { dept })
+      ;({ resp, block: toolBlock } = await generate(16000))
+    }
+
+    if (!toolBlock) {
       return NextResponse.json({ error: 'AI ไม่สามารถสร้าง Privacy Notice ได้ กรุณาลองใหม่' }, { status: 500 })
+    }
+
+    if (resp.stop_reason === 'max_tokens') {
+      return NextResponse.json({
+        error: 'เนื้อหาที่ระบบสร้างยาวเกินโควตาจึงถูกตัดกลางคัน กรุณากดสร้างใหม่อีกครั้ง',
+        reason: 'max_tokens',
+      }, { status: 502 })
     }
 
     // Validate output ก่อน return
     const outputValidation = validatePrivacyNoticeOutput(toolBlock.input as Record<string, unknown>)
     if (!outputValidation.valid) {
       return NextResponse.json({
-        error: `Privacy Notice ไม่ครบตาม ม.23: ${outputValidation.summary}`,
+        // summary มีข้อความ "ไม่ครบตาม ม.23" อยู่แล้ว จึงไม่เติมซ้ำ
+        error: outputValidation.summary,
+        missing: outputValidation.issues
+          .filter(i => i.severity === 'error')
+          .map(i => i.message),
         validation: outputValidation,
       }, { status: 500 })
     }

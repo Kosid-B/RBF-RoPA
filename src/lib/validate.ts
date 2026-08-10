@@ -31,7 +31,7 @@ const ROPA_REQUIRED: (keyof RopaActivity)[] = [
 ]
 
 const ROPA_RECOMMENDED: (keyof RopaActivity)[] = [
-  'securityMeasures', 'storageLocation', 'dataSource',
+  'securityMeasures', 'storageLocation',
 ]
 
 const VALID_LAWFUL_BASIS_PATTERNS = [
@@ -75,12 +75,12 @@ export function validateRopaActivity(activity: Partial<RopaActivity>): Validatio
     })
   }
 
-  // Sensitive data: ถ้า sensitive=true ต้องมี sensitiveData
-  if (activity.sensitive && !activity.sensitiveData) {
+  // Sensitive data: ถ้า sensitive=true ต้องมี sensitiveType
+  if (activity.sensitive && !activity.sensitiveType) {
     issues.push({
-      field: 'sensitiveData',
-      message: 'กิจกรรมที่ sensitive=true ต้องระบุประเภทข้อมูลอ่อนไหวใน sensitiveData',
-      severity: 'error',
+      field: 'sensitiveType',
+      message: 'กิจกรรมที่ sensitive=true ต้องระบุประเภทข้อมูลอ่อนไหวใน sensitiveType',
+      severity: 'warning',
     })
   }
 
@@ -261,7 +261,7 @@ const SECTION_LABELS: Record<string, string> = {
   section_2_obligation: 'ม.23(2) ข้อบังคับและผลกระทบ',
   section_3_data_retention: 'ม.23(3) ประเภทข้อมูลและระยะเวลา',
   section_4_recipients: 'ม.23(4) ผู้รับข้อมูล',
-  section_5_rights: 'ม.30–36 สิทธิเจ้าของข้อมูล',
+  section_5_rights: 'ม.23, 30–35, 73 สิทธิเจ้าของข้อมูล',
   section_6_security: 'ม.37 มาตรการรักษาความปลอดภัย',
   effective_date: 'วันที่มีผล',
   version: 'เวอร์ชัน',
@@ -358,7 +358,7 @@ export interface DeptComplianceScore {
   lawfulBasisCoverage: number // % กิจกรรมที่มีฐานกฎหมาย
   retentionCoverage: number  // % กิจกรรมที่มีระยะเก็บรักษา
   securityCoverage: number   // % กิจกรรมที่มีมาตรการความปลอดภัย
-  sensitiveHandled: boolean  // ข้อมูลอ่อนไหวมี sensitiveData ครบ
+  sensitiveHandled: boolean  // ข้อมูลอ่อนไหวมี sensitiveType ครบ
   overallScore: number       // คะแนนรวม 0–100
   grade: 'A' | 'B' | 'C' | 'D' | 'F'
   issues: string[]
@@ -378,7 +378,7 @@ export function scoreDeptCompliance(dept: { dept: string; activities: RopaActivi
   const withBasis = acts.filter(a => !!a.lawfulBasis).length
   const withRetention = acts.filter(a => !!a.retention).length
   const withSecurity = acts.filter(a => !!a.securityMeasures).length
-  const sensitiveOk = acts.filter(a => a.sensitive).every(a => !!a.sensitiveData)
+  const sensitiveOk = acts.filter(a => a.sensitive).every(a => !!a.sensitiveType)
 
   const lawfulBasisCoverage = Math.round((withBasis / total) * 100)
   const retentionCoverage = Math.round((withRetention / total) * 100)
@@ -406,7 +406,7 @@ export function scoreDeptCompliance(dept: { dept: string; activities: RopaActivi
   if (lawfulBasisCoverage < 100) issues.push(`ฐานกฎหมายครบ ${lawfulBasisCoverage}% (${total - withBasis} กิจกรรมขาด)`)
   if (retentionCoverage < 100) issues.push(`ระยะเก็บรักษาครบ ${retentionCoverage}% (${total - withRetention} กิจกรรมขาด)`)
   if (securityCoverage < 80) issues.push(`มาตรการรักษาความปลอดภัยครบ ${securityCoverage}%`)
-  if (!sensitiveOk) issues.push('ข้อมูลอ่อนไหวบางรายการไม่ระบุ sensitiveData')
+  if (!sensitiveOk) issues.push('ข้อมูลอ่อนไหวบางรายการไม่ระบุ sensitiveType')
 
   return {
     dept: dept.dept, totalActivities: total,
@@ -453,3 +453,4 @@ export function scoreOrganizationCompliance(
     criticalDepts: scores.filter(d => d.grade === 'D' || d.grade === 'F').map(d => d.dept),
   }
 }
+

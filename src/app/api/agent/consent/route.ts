@@ -47,7 +47,7 @@ const tools: Anthropic.Tool[] = [
   },
 ]
 
-const SYSTEM_PROMPT = `คุณเป็น Consent Agent สำหรับ R&B Food Supply Co., Ltd. (RBF)
+const SYSTEM_PROMPT = `คุณเป็น Consent Agent สำหรับ R&B Food Supply Public Company Limited (RBF)
 หน้าที่: ตรวจสอบและร่างความยินยอมตาม พ.ร.บ. PDPA 2562 ม.19 และประกาศ PDPC ฉบับใหม่ (16 ก.ค. 2569)
 
 ข้อกำหนดใหม่จากประกาศ 16 ก.ค. 2569:
@@ -59,7 +59,7 @@ const SYSTEM_PROMPT = `คุณเป็น Consent Agent สำหรับ R&
 
 องค์กร:
 - ผู้ควบคุมข้อมูล: บริษัท อาร์แอนด์บี ฟู้ด ซัพพลาย จำกัด (มหาชน)
-- DPO: โฆษิต แก้วเต่า | dpo@rbfood.co.th | 02-xxx-xxxx
+- DPO: โฆษิต แก้วเต่า | dpo@rbsupply.co.th | 02-xxx-xxxx
 
 กฎ: ใช้เครื่องมือตามลำดับ → validate_consent_requirements → draft_consent_form`
 

@@ -16,5 +16,8 @@
   ],
   "rewrites": [
     { "source": "/agent/ropa", "destination": "/api/agent/ropa" }
+  ],
+  "crons": [
+    { "path": "/api/articles/generate", "schedule": "0 2 * * 1" }
   ]
 }

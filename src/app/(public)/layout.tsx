@@ -1,27 +1,56 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#07080f] text-white">
-      <header className="border-b border-white/8 sticky top-0 z-10 bg-[#07080f]/90 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center text-white text-sm font-bold">R</div>
-            <div>
-              <p className="text-sm font-bold text-white">R&B Food Supply</p>
-              <p className="text-xs text-gray-500">ข้อมูลความโปร่งใสด้านคุ้มครองข้อมูลส่วนบุคคล</p>
+    <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+
+      {/* ── Header ─────────────────────────────────────────── */}
+      <header style={{ borderBottom: '1px solid var(--border)' }}>
+        <div className="max-w-4xl mx-auto px-8 py-4 flex items-center justify-between">
+          <Link href="/public/ropa" className="flex items-center gap-4">
+            <Image
+              src="/rbf-logo.png"
+              alt="R&B Food Supply"
+              width={96}
+              height={36}
+              style={{ objectFit: 'contain', objectPosition: 'left' }}
+            />
+            <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '16px' }}>
+              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase" style={{ color: 'var(--text-faint)' }}>
+                ความโปร่งใสด้านข้อมูลส่วนบุคคล
+              </p>
             </div>
-          </div>
-          <span className="text-xs px-3 py-1 bg-white/5 text-gray-400 rounded-full border border-white/10 font-medium">
-            🔒 อ่านอย่างเดียว
+          </Link>
+
+          <span
+            className="text-[10px] font-bold tracking-[0.1em] uppercase px-3 py-1.5"
+            style={{ border: '1px solid var(--border)', color: 'var(--text-faint)' }}
+          >
+            อ่านอย่างเดียว
           </span>
         </div>
       </header>
-      <main className="max-w-5xl mx-auto px-6 py-6">{children}</main>
-      <footer className="border-t border-white/8 mt-12">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between text-xs text-gray-600">
-          <span>บริษัท อาร์แอนด์บี ฟู้ด ซัพพลาย จำกัด · DPO: โฆษิต แก้วเต่า</span>
-          <span>พ.ร.บ. PDPA 2562</span>
+
+      {/* ── Content ────────────────────────────────────────── */}
+      <main className="max-w-4xl mx-auto px-8 py-12">
+        {children}
+      </main>
+
+      {/* ── Footer ─────────────────────────────────────────── */}
+      <footer style={{ borderTop: '1px solid var(--border)', marginTop: '80px' }}>
+        <div className="max-w-4xl mx-auto px-8 py-5 flex items-center justify-between">
+          <p className="text-[11px]" style={{ color: 'var(--text-faint)' }}>
+            บริษัท อาร์แอนด์บี ฟู้ด ซัพพลาย จำกัด (มหาชน)
+            <span style={{ margin: '0 8px', color: 'var(--border)' }}>|</span>
+            DPO: โฆษิต แก้วเต่า · support@b-tctraining.com
+          </p>
+          <p className="text-[11px] font-mono" style={{ color: 'var(--text-faint)' }}>
+            พ.ร.บ. PDPA 2562
+          </p>
         </div>
       </footer>
+
     </div>
   )
 }

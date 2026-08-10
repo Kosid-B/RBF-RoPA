@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { CANONICAL_SUBJECTS, CANONICAL_DATA_TYPES, getSuggestedDataTypes, isSensitiveDataType } from '@/lib/ropa-db'
+import { CANONICAL_SUBJECTS, CANONICAL_DATA_TYPES, getSuggestedDataTypes, isSensitiveDataType } from '@/lib/ropa-lookup'
+import { LAW_BASIS, SELECTABLE_BASES } from '@/lib/law-basis'
 
 interface LawfulBasisResult {
   primary_basis: string
@@ -52,14 +53,12 @@ export interface NewActivity {
   _rejectReason?: string
 }
 
-const LAW_SECTIONS = [
-  { value: 'ม.24(1)', label: 'ม.24(1) — ความยินยอม (Consent)' },
-  { value: 'ม.24(3)', label: 'ม.24(3) — สัญญา (Contract)' },
-  { value: 'ม.24(4)', label: 'ม.24(4) — ประโยชน์สำคัญต่อชีวิต' },
-  { value: 'ม.24(5)', label: 'ม.24(5) — ประโยชน์โดยชอบด้วยกฎหมาย (LIA)' },
-  { value: 'ม.24(6)', label: 'ม.24(6) — พันธกรณีสาธารณะ' },
-  { value: 'ม.26',   label: 'ม.26 — ข้อมูลอ่อนไหว (Explicit Consent)' },
-]
+// ตัวเลือกฐานกฎหมาย — อ้างอิง src/lib/law-basis.ts เพียงแหล่งเดียว
+// ไม่มี ม.24(4) เพราะเป็นฐานสำหรับภารกิจรัฐ บริษัทเอกชนใช้ไม่ได้
+const LAW_SECTIONS = SELECTABLE_BASES.map(s => ({
+  value: s,
+  label: `${s} — ${LAW_BASIS[s].label}`,
+}))
 
 const empty = (): Omit<NewActivity, 'id' | '_new' | '_status' | '_submittedBy' | '_submittedAt' | '_approvedBy' | '_approvedAt' | '_rejectedBy' | '_rejectedAt' | '_rejectReason'> => ({
   dept: '',
@@ -157,7 +156,8 @@ export default function AddActivityModal({ depts, onSave, onClose }: Props) {
       if (!json.success) throw new Error(json.error)
       setAnalysisResult(json as LawfulBasisResult)
       // Auto-fill lawSection and lawfulBasis
-      set('lawSection', json.primary_basis === 'Consent' ? 'ม.24(1)' : json.primary_basis)
+      // ความยินยอมอยู่ที่ ม.19 ไม่ใช่ ม.24(1) ซึ่งเป็นฐานวิจัย/สถิติ
+      set('lawSection', json.primary_basis === 'Consent' ? 'ม.19' : json.primary_basis)
       set('lawfulBasis', json.lawful_basis_text)
     } catch (e) {
       setAnalysisError(String(e))

@@ -1,0 +1,129 @@
+import 'server-only'
+import { createHmac, timingSafeEqual } from 'crypto'
+import { getRedisClient } from './user-store'
+
+/**
+ * ทะเบียนพนักงานสำหรับยืนยันตัวตนก่อนอ่านประกาศความเป็นส่วนตัว
+ *
+ * หลักเก็บเท่าที่จำเป็นตาม ม.22 — ระบบไม่เก็บอีเมลหรือเบอร์โทรศัพท์ในรูปแบบที่อ่านได้
+ * เก็บเฉพาะค่าแฮชของตัวระบุ พร้อมชื่อและแผนกเท่าที่จำเป็นต่อการรายงานผลให้ DPO
+ * ตัวระบุที่ผู้ใช้กรอกเข้ามาจะถูกแฮชแล้วนำไปเทียบ ไม่ถูกบันทึกลงที่ใดเลย
+ *
+ * Key: employees — hash { <idHash>: { name, dept } }
+ */
+
+const KEY = 'employees'
+
+function secret(): string {
+  return process.env.NEXTAUTH_SECRET ?? 'rbf-pdpa-fallback-secret'
+}
+
+/** ทำให้ตัวระบุอยู่ในรูปแบบเดียวกันก่อนแฮช */
+export function normaliseIdentifier(raw: string): { kind: 'email' | 'phone' | null; value: string } {
+  const s = raw.trim().toLowerCase()
+  if (!s) return { kind: null, value: '' }
+
+  if (s.includes('@')) {
+    return { kind: 'email', value: s }
+  }
+
+  // เบอร์โทรศัพท์ — ตัดอักขระที่ไม่ใช่ตัวเลข แล้วแปลงรูปแบบสากลเป็นรูปแบบในประเทศ
+  let digits = s.replace(/\D/g, '')
+  if (digits.startsWith('66') && digits.length >= 11) digits = '0' + digits.slice(2)
+  if (digits.length < 9 || digits.length > 10) return { kind: null, value: '' }
+  return { kind: 'phone', value: digits }
+}
+
+export function hashIdentifier(normalised: string): string {
+  return createHmac('sha256', secret()).update(normalised).digest('hex').slice(0, 32)
+}
+
+export interface EmployeeRecord {
+  name: string
+  dept: string
+}
+
+export async function findEmployee(rawIdentifier: string): Promise<
+  { ok: true; idHash: string; employee: EmployeeRecord } | { ok: false; reason: 'format' | 'not_found' | 'unavailable' }
+> {
+  const { kind, value } = normaliseIdentifier(rawIdentifier)
+  if (!kind) return { ok: false, reason: 'format' }
+
+  const redis = getRedisClient()
+  if (!redis) return { ok: false, reason: 'unavailable' }
+
+  const idHash = hashIdentifier(value)
+  try {
+    const raw = await redis.hget(KEY, idHash)
+    if (!raw) return { ok: false, reason: 'not_found' }
+    return { ok: true, idHash, employee: JSON.parse(raw) as EmployeeRecord }
+  } catch (e) {
+    console.error('[employee-store] find', (e as Error).message)
+    return { ok: false, reason: 'unavailable' }
+  }
+}
+
+export interface RosterRow {
+  identifier: string
+  name: string
+  dept: string
+}
+
+/** นำเข้าทะเบียนพนักงาน — เก็บเฉพาะค่าแฮช ไม่เก็บตัวระบุที่อ่านได้ */
+export async function importRoster(rows: RosterRow[]): Promise<{ added: number; invalid: string[] }> {
+  const redis = getRedisClient()
+  if (!redis) return { added: 0, invalid: ['ระบบจัดเก็บยังไม่พร้อมใช้งาน'] }
+
+  const payload: Record<string, string> = {}
+  const invalid: string[] = []
+
+  for (const r of rows) {
+    const { kind, value } = normaliseIdentifier(r.identifier ?? '')
+    if (!kind) { invalid.push(r.identifier ?? '(ว่าง)'); continue }
+    payload[hashIdentifier(value)] = JSON.stringify({
+      name: (r.name ?? '').trim() || 'ไม่ระบุชื่อ',
+      dept: (r.dept ?? '').trim() || 'ไม่ระบุแผนก',
+    })
+  }
+
+  const added = Object.keys(payload).length
+  if (added) await redis.hset(KEY, payload)
+  return { added, invalid }
+}
+
+export async function rosterSize(): Promise<number> {
+  const redis = getRedisClient()
+  if (!redis) return 0
+  try { return await redis.hlen(KEY) } catch { return 0 }
+}
+
+export async function clearRoster(): Promise<void> {
+  const redis = getRedisClient()
+  if (redis) await redis.del(KEY)
+}
+
+// ── โทเคนชั่วคราวสำหรับการอ่านหนึ่งรอบ ────────────────────────────
+// ไม่ใช้คุกกี้เซสชัน เพราะหน้านี้เป็นหน้าสาธารณะและต้องการเก็บข้อมูลให้น้อยที่สุด
+
+const TOKEN_TTL_MS = 2 * 60 * 60 * 1000 // 2 ชั่วโมง
+
+export function issueToken(idHash: string): string {
+  const exp = Date.now() + TOKEN_TTL_MS
+  const body = `${idHash}.${exp}`
+  const sig = createHmac('sha256', secret()).update(body).digest('hex').slice(0, 32)
+  return `${body}.${sig}`
+}
+
+export function verifyToken(token: string): string | null {
+  const parts = token.split('.')
+  if (parts.length !== 3) return null
+  const [idHash, expStr, sig] = parts
+  const expected = createHmac('sha256', secret()).update(`${idHash}.${expStr}`).digest('hex').slice(0, 32)
+  try {
+    if (!timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null
+  } catch {
+    return null
+  }
+  if (Number(expStr) < Date.now()) return null
+  return idHash
+}

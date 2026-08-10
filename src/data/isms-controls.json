@@ -1,0 +1,746 @@
+[
+  {
+    "code": "5.1",
+    "title": "นโยบายความมั่นคงปลอดภัยสารสนเทศ",
+    "category": "organizational",
+    "t0028": "4(2), 4(7)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีนโยบายความเป็นส่วนตัวและประกาศตาม ม.23 เผยแพร่แล้ว แต่ยังไม่มีนโยบายความมั่นคงปลอดภัยสารสนเทศฉบับที่ผู้บริหารลงนาม"
+  },
+  {
+    "code": "5.2",
+    "title": "บทบาทและความรับผิดชอบด้านความมั่นคงปลอดภัย",
+    "category": "organizational",
+    "t0028": "4(2)",
+    "defaultStatus": "implemented",
+    "defaultNote": "แต่งตั้ง DPO แล้ว และระบบกำหนดบทบาท admin / dpo / dept_head / viewer ในชั้น API"
+  },
+  {
+    "code": "5.3",
+    "title": "การแบ่งแยกหน้าที่",
+    "category": "organizational",
+    "t0028": "4(2)",
+    "defaultStatus": "implemented",
+    "defaultNote": "ผู้ร่างบทความ (AI) แยกจากผู้อนุมัติ (DPO) และการอนุมัติ LIA ทำได้เฉพาะ DPO/admin หัวหน้าแผนกเลื่อนได้ถึงขั้นตรวจเท่านั้น"
+  },
+  {
+    "code": "5.4",
+    "title": "ความรับผิดชอบของผู้บริหาร",
+    "category": "organizational",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "เสนอเรื่องต่อคณะกรรมการบริษัทแล้วตามบันทึก DPO 2569/001 รอมติอนุมัติ"
+  },
+  {
+    "code": "5.5",
+    "title": "การติดต่อกับหน่วยงานกำกับ",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีขั้นตอนติดต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลเป็นลายลักษณ์อักษร"
+  },
+  {
+    "code": "5.6",
+    "title": "การติดต่อกับกลุ่มผู้เชี่ยวชาญ",
+    "category": "organizational",
+    "t0028": "",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้กำหนดช่องทาง"
+  },
+  {
+    "code": "5.7",
+    "title": "ข่าวกรองภัยคุกคาม (Threat intelligence)",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีกระบวนการติดตามภัยคุกคามอย่างเป็นระบบ"
+  },
+  {
+    "code": "5.8",
+    "title": "ความมั่นคงปลอดภัยในการบริหารโครงการ",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "partial",
+    "defaultNote": "ระบบออกแบบตามหลักคุ้มครองข้อมูลตั้งแต่การออกแบบ แต่ยังไม่มีเกณฑ์บังคับสำหรับทุกโครงการ"
+  },
+  {
+    "code": "5.9",
+    "title": "บัญชีทรัพย์สินสารสนเทศ",
+    "category": "organizational",
+    "t0028": "4(3), 4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีทะเบียน RoPA 303 กิจกรรมระบุสถานที่จัดเก็บแล้ว แต่ยังไม่มีบัญชีทรัพย์สินฮาร์ดแวร์และซอฟต์แวร์"
+  },
+  {
+    "code": "5.10",
+    "title": "การใช้ทรัพย์สินสารสนเทศอย่างเหมาะสม",
+    "category": "organizational",
+    "t0028": "4(6)(ค)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีระเบียบการใช้ทรัพย์สินที่พนักงานรับทราบเป็นลายลักษณ์อักษร"
+  },
+  {
+    "code": "5.11",
+    "title": "การคืนทรัพย์สิน",
+    "category": "organizational",
+    "t0028": "4(6)(ค)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้กำหนดขั้นตอนคืนทรัพย์สินเมื่อพ้นสภาพ"
+  },
+  {
+    "code": "5.12",
+    "title": "การจัดชั้นความลับของสารสนเทศ",
+    "category": "organizational",
+    "t0028": "4(1), 4(4)",
+    "defaultStatus": "partial",
+    "defaultNote": "RoPA แยกข้อมูลอ่อนไหวตาม ม.26 แล้ว 19 กิจกรรม แต่ยังไม่มีเกณฑ์จัดชั้นความลับทั่วทั้งองค์กร"
+  },
+  {
+    "code": "5.13",
+    "title": "การติดป้ายกำกับสารสนเทศ",
+    "category": "organizational",
+    "t0028": "4(1)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีการติดป้ายชั้นความลับบนเอกสาร"
+  },
+  {
+    "code": "5.14",
+    "title": "การส่งผ่านสารสนเทศ",
+    "category": "organizational",
+    "t0028": "4(1), 4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "ระบบใช้ HTTPS ทั้งหมด แต่ยังไม่มีระเบียบการส่งไฟล์ข้อมูลส่วนบุคคลผ่านแชตและอีเมล"
+  },
+  {
+    "code": "5.15",
+    "title": "การควบคุมการเข้าถึง",
+    "category": "organizational",
+    "t0028": "4(6)(ก)",
+    "defaultStatus": "implemented",
+    "defaultNote": "บังคับยืนยันตัวตนที่ชั้น middleware และตรวจสิทธิ์ตามบทบาทซ้ำในทุก API ที่เข้าถึงข้อมูลส่วนบุคคล"
+  },
+  {
+    "code": "5.16",
+    "title": "การบริหารจัดการอัตลักษณ์",
+    "category": "organizational",
+    "t0028": "4(6)(ก), 4(6)(ข)",
+    "defaultStatus": "implemented",
+    "defaultNote": "พนักงานลงทะเบียนด้วยอีเมลบริษัทเท่านั้น จำกัด 3 โดเมน และ DPO จัดการบัญชีผ่าน API จัดการผู้ใช้"
+  },
+  {
+    "code": "5.17",
+    "title": "ข้อมูลสำหรับพิสูจน์ตัวตน",
+    "category": "organizational",
+    "t0028": "4(6)(ก), 4(6)(ข)",
+    "defaultStatus": "implemented",
+    "defaultNote": "รหัสผ่านเข้ารหัสด้วย bcrypt ระดับความยาก 10 ไม่จัดเก็บรหัสผ่านในรูปแบบที่อ่านได้"
+  },
+  {
+    "code": "5.18",
+    "title": "สิทธิการเข้าถึง",
+    "category": "organizational",
+    "t0028": "4(6)(ข)",
+    "defaultStatus": "partial",
+    "defaultNote": "กำหนดและปรับสิทธิ์ได้ผ่าน API แต่ยังไม่มีรอบการทบทวนสิทธิ์ตามกำหนดเวลา"
+  },
+  {
+    "code": "5.19",
+    "title": "ความมั่นคงปลอดภัยในความสัมพันธ์กับผู้ส่งมอบ",
+    "category": "organizational",
+    "t0028": "ข้อ 6",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีเกณฑ์ประเมินความมั่นคงปลอดภัยของผู้ส่งมอบ"
+  },
+  {
+    "code": "5.20",
+    "title": "ข้อกำหนดด้านความมั่นคงในสัญญากับผู้ส่งมอบ",
+    "category": "organizational",
+    "t0028": "ข้อ 6",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีข้อตกลงประมวลผลข้อมูล (DPA) กับผู้ให้บริการ เช่น Vercel, Redis Cloud, Anthropic"
+  },
+  {
+    "code": "5.21",
+    "title": "ความมั่นคงปลอดภัยในห่วงโซ่อุปทาน ICT",
+    "category": "organizational",
+    "t0028": "ข้อ 6",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้ประเมินห่วงโซ่ผู้ให้บริการ"
+  },
+  {
+    "code": "5.22",
+    "title": "การเฝ้าติดตามและทบทวนบริการของผู้ส่งมอบ",
+    "category": "organizational",
+    "t0028": "ข้อ 6",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีรอบการทบทวน"
+  },
+  {
+    "code": "5.23",
+    "title": "ความมั่นคงปลอดภัยของการใช้บริการคลาวด์",
+    "category": "organizational",
+    "t0028": "ข้อ 6, 4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "ระบุผู้ให้บริการคลาวด์ที่ใช้แล้ว (Vercel ภูมิภาค sin1, Redis Cloud) แต่ยังไม่มี DPA และยังไม่ได้ประเมินมาตรา 28"
+  },
+  {
+    "code": "5.24",
+    "title": "การวางแผนและเตรียมการจัดการเหตุการณ์",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีหน้าจัดการเหตุละเมิดข้อมูลในระบบ แต่ยังไม่มีแผนเผชิญเหตุที่ผู้บริหารอนุมัติ"
+  },
+  {
+    "code": "5.25",
+    "title": "การประเมินและตัดสินใจต่อเหตุการณ์",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีเกณฑ์จำแนกระดับความรุนแรงของเหตุการณ์"
+  },
+  {
+    "code": "5.26",
+    "title": "การเผชิญเหตุการณ์ความมั่นคงปลอดภัย",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีขั้นตอนเผชิญเหตุและทีมรับผิดชอบ"
+  },
+  {
+    "code": "5.27",
+    "title": "การเรียนรู้จากเหตุการณ์",
+    "category": "organizational",
+    "t0028": "4(3), ข้อ 5",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีกระบวนการทบทวนหลังเกิดเหตุ"
+  },
+  {
+    "code": "5.28",
+    "title": "การเก็บรวบรวมหลักฐาน",
+    "category": "organizational",
+    "t0028": "4(6)(ง)",
+    "defaultStatus": "partial",
+    "defaultNote": "มี Audit Trail บันทึกผู้กระทำและเวลา แต่ยังไม่มีขั้นตอนรักษาหลักฐานตามหลักนิติวิทยาศาสตร์"
+  },
+  {
+    "code": "5.29",
+    "title": "ความมั่นคงปลอดภัยระหว่างเกิดการหยุดชะงัก",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีแผนความต่อเนื่องทางธุรกิจสำหรับระบบนี้"
+  },
+  {
+    "code": "5.30",
+    "title": "ความพร้อมของ ICT เพื่อความต่อเนื่องทางธุรกิจ",
+    "category": "organizational",
+    "t0028": "4(3)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้กำหนด RTO/RPO และยังไม่ได้ทดสอบการกู้คืน"
+  },
+  {
+    "code": "5.31",
+    "title": "ข้อกำหนดตามกฎหมายและสัญญา",
+    "category": "organizational",
+    "t0028": "4(4), ข้อ 7",
+    "defaultStatus": "implemented",
+    "defaultNote": "มีทะเบียนกฎหมายในระบบ และมีเครื่องมือตรวจการปฏิบัติตาม พ.ร.บ. 14 ข้อกำหนดพร้อมยกหลักฐานจากเอกสาร"
+  },
+  {
+    "code": "5.32",
+    "title": "สิทธิในทรัพย์สินทางปัญญา",
+    "category": "organizational",
+    "t0028": "",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีการตรวจสอบสิทธิ์ซอฟต์แวร์ที่ใช้"
+  },
+  {
+    "code": "5.33",
+    "title": "การป้องกันบันทึกข้อมูล",
+    "category": "organizational",
+    "t0028": "4(1), 4(4)",
+    "defaultStatus": "partial",
+    "defaultNote": "บันทึกในระบบมีการควบคุมการเข้าถึง แต่เอกสารกระดาษยังไม่มีมาตรการที่ตรวจสอบได้"
+  },
+  {
+    "code": "5.34",
+    "title": "ความเป็นส่วนตัวและการคุ้มครองข้อมูลส่วนบุคคล",
+    "category": "organizational",
+    "t0028": "ทุกข้อ",
+    "defaultStatus": "implemented",
+    "defaultNote": "ระบบ PDPA Manager ครอบคลุม RoPA ม.39, ประกาศ ม.23, สิทธิเจ้าของข้อมูล ม.30–35, LIA ม.24(5) 107 รายการ และการรับทราบรายบุคคล"
+  },
+  {
+    "code": "5.35",
+    "title": "การทบทวนความมั่นคงปลอดภัยโดยอิสระ",
+    "category": "organizational",
+    "t0028": "ข้อ 5",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีการตรวจประเมินภายในหรือโดยบุคคลภายนอก"
+  },
+  {
+    "code": "5.36",
+    "title": "การปฏิบัติตามนโยบายและมาตรฐาน",
+    "category": "organizational",
+    "t0028": "ข้อ 5",
+    "defaultStatus": "partial",
+    "defaultNote": "มีเครื่องมือตรวจการปฏิบัติตามกฎหมายในระบบ แต่ยังไม่ครอบคลุมการตรวจตามนโยบายภายใน"
+  },
+  {
+    "code": "5.37",
+    "title": "ขั้นตอนปฏิบัติงานที่จัดทำเป็นเอกสาร",
+    "category": "organizational",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีคู่มือการใช้งานในระบบ แต่ยังไม่มีขั้นตอนปฏิบัติงานด้านความมั่นคงปลอดภัย"
+  },
+  {
+    "code": "6.1",
+    "title": "การคัดกรองก่อนจ้างงาน",
+    "category": "people",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "ฝ่ายบุคคลมีกระบวนการอยู่แล้ว แต่ยังไม่ได้ระบุเกณฑ์ด้านความมั่นคงปลอดภัยสำหรับตำแหน่งที่เข้าถึงข้อมูลส่วนบุคคล"
+  },
+  {
+    "code": "6.2",
+    "title": "เงื่อนไขการจ้างงาน",
+    "category": "people",
+    "t0028": "4(6)(ค)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีข้อกำหนดหน้าที่ด้านความมั่นคงปลอดภัยในสัญญาจ้าง"
+  },
+  {
+    "code": "6.3",
+    "title": "ความตระหนักรู้ การศึกษา และการฝึกอบรม",
+    "category": "people",
+    "t0028": "4(7)",
+    "defaultStatus": "implemented",
+    "defaultNote": "ระบบสร้างบทความให้ความรู้อัตโนมัติทุกสัปดาห์ ผ่านการอนุมัติของ DPO และวัดการมีส่วนร่วมด้วยคะแนน 1–5 พร้อมบันทึกการรับทราบประกาศรายบุคคล"
+  },
+  {
+    "code": "6.4",
+    "title": "กระบวนการทางวินัย",
+    "category": "people",
+    "t0028": "4(6)(ค)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้เชื่อมโยงการฝ่าฝืนมาตรการกับระเบียบวินัย"
+  },
+  {
+    "code": "6.5",
+    "title": "ความรับผิดชอบหลังพ้นสภาพหรือเปลี่ยนงาน",
+    "category": "people",
+    "t0028": "4(6)(ข)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีขั้นตอนถอนสิทธิ์อัตโนมัติเมื่อพ้นสภาพ"
+  },
+  {
+    "code": "6.6",
+    "title": "ข้อตกลงรักษาความลับ",
+    "category": "people",
+    "t0028": "4(6)(ค), ข้อ 6",
+    "defaultStatus": "partial",
+    "defaultNote": "มีข้อตกลงกับพนักงานบางส่วน แต่ยังไม่ครอบคลุมผู้รับจ้างภายนอก"
+  },
+  {
+    "code": "6.7",
+    "title": "การทำงานระยะไกล",
+    "category": "people",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "RoPA ระบุกิจกรรมการเข้าถึงระยะไกลของฝ่าย IT แล้ว แต่ยังไม่มีระเบียบรองรับ"
+  },
+  {
+    "code": "6.8",
+    "title": "การรายงานเหตุการณ์ความมั่นคงปลอดภัย",
+    "category": "people",
+    "t0028": "4(3)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีช่องทางแจ้ง DPO แต่ยังไม่ได้สื่อสารให้พนักงานทราบทั่วถึง"
+  },
+  {
+    "code": "7.1",
+    "title": "เขตหวงห้ามทางกายภาพ",
+    "category": "physical",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "RoPA ระบุห้องเก็บเอกสารที่มีการควบคุมการเข้าถึงแล้วบางแผนก"
+  },
+  {
+    "code": "7.2",
+    "title": "การเข้าออกทางกายภาพ",
+    "category": "physical",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีการควบคุมการเข้าออกอาคาร แต่ยังไม่มีบันทึกที่ตรวจย้อนหลังได้ทุกจุด"
+  },
+  {
+    "code": "7.3",
+    "title": "ความมั่นคงปลอดภัยของสำนักงานและห้อง",
+    "category": "physical",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "ห้องฝ่ายบุคคลมีระบบควบคุมการเข้าถึงตามที่ระบุใน RoPA"
+  },
+  {
+    "code": "7.4",
+    "title": "การเฝ้าระวังทางกายภาพ",
+    "category": "physical",
+    "t0028": "4(3)",
+    "defaultStatus": "implemented",
+    "defaultNote": "มีระบบกล้องวงจรปิดซึ่งบันทึกเป็นกิจกรรมใน RoPA และใช้ฐาน ม.24(5) พร้อมต้องจัดทำ LIA"
+  },
+  {
+    "code": "7.5",
+    "title": "การป้องกันภัยคุกคามทางกายภาพและสิ่งแวดล้อม",
+    "category": "physical",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีการตรวจสอบระบบไฟฟ้าและอาคารประจำปีตามที่ระบุใน RoPA"
+  },
+  {
+    "code": "7.6",
+    "title": "การทำงานในพื้นที่หวงห้าม",
+    "category": "physical",
+    "t0028": "4(2)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีระเบียบเฉพาะ"
+  },
+  {
+    "code": "7.7",
+    "title": "โต๊ะสะอาดและหน้าจอสะอาด",
+    "category": "physical",
+    "t0028": "4(6)(ค)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีนโยบาย clear desk / clear screen"
+  },
+  {
+    "code": "7.8",
+    "title": "การจัดวางและป้องกันอุปกรณ์",
+    "category": "physical",
+    "t0028": "4(2)",
+    "defaultStatus": "partial",
+    "defaultNote": "อุปกรณ์อยู่ในพื้นที่ควบคุม แต่ยังไม่มีเกณฑ์เป็นลายลักษณ์อักษร"
+  },
+  {
+    "code": "7.9",
+    "title": "ความมั่นคงปลอดภัยของทรัพย์สินนอกสถานที่",
+    "category": "physical",
+    "t0028": "4(5)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีมาตรการสำหรับอุปกรณ์ที่นำออกนอกสถานที่"
+  },
+  {
+    "code": "7.10",
+    "title": "สื่อบันทึกข้อมูล (Storage media)",
+    "category": "physical",
+    "t0028": "4(1), 4(5)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีทะเบียนสื่อบันทึกและมาตรการควบคุมตาม ISO/IEC 27040"
+  },
+  {
+    "code": "7.11",
+    "title": "ระบบสาธารณูปโภคสนับสนุน",
+    "category": "physical",
+    "t0028": "4(3)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีการตรวจสอบระบบไฟฟ้าประจำปี"
+  },
+  {
+    "code": "7.12",
+    "title": "ความมั่นคงปลอดภัยของการเดินสาย",
+    "category": "physical",
+    "t0028": "4(5)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้ประเมิน"
+  },
+  {
+    "code": "7.13",
+    "title": "การบำรุงรักษาอุปกรณ์",
+    "category": "physical",
+    "t0028": "4(3)",
+    "defaultStatus": "implemented",
+    "defaultNote": "มีกิจกรรมตรวจสอบและบำรุงรักษาอุปกรณ์ประจำปีในทะเบียน RoPA หลายรายการ"
+  },
+  {
+    "code": "7.14",
+    "title": "การกำจัดหรือนำอุปกรณ์กลับมาใช้ใหม่อย่างปลอดภัย",
+    "category": "physical",
+    "t0028": "4(1)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีขั้นตอนล้างข้อมูลสื่อระดับ Clear / Purge / Destruct ตาม ISO/IEC 27040 และยังไม่มีใบรับรองการทำลาย"
+  },
+  {
+    "code": "8.1",
+    "title": "อุปกรณ์ปลายทางของผู้ใช้",
+    "category": "technological",
+    "t0028": "4(5), 4(6)(ค)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีมาตรการควบคุมเครื่องปลายทางของพนักงาน"
+  },
+  {
+    "code": "8.2",
+    "title": "สิทธิการเข้าถึงระดับสูง",
+    "category": "technological",
+    "t0028": "4(6)(ข)",
+    "defaultStatus": "implemented",
+    "defaultNote": "บทบาท admin แยกจากผู้ใช้ทั่วไป การอนุมัติ LIA และการจัดการผู้ใช้จำกัดเฉพาะ admin/dpo และบันทึกทุกครั้งใน Audit Trail"
+  },
+  {
+    "code": "8.3",
+    "title": "การจำกัดการเข้าถึงสารสนเทศ",
+    "category": "technological",
+    "t0028": "4(6)(ก)",
+    "defaultStatus": "implemented",
+    "defaultNote": "รายงานที่มีข้อมูลรายบุคคลเข้าถึงได้เฉพาะ DPO/admin ทดสอบยืนยันแล้วว่าผู้ไม่ยืนยันตัวตนถูกปฏิเสธทุกเส้นทาง"
+  },
+  {
+    "code": "8.4",
+    "title": "การเข้าถึงซอร์สโค้ด",
+    "category": "technological",
+    "t0028": "4(6)(ก)",
+    "defaultStatus": "implemented",
+    "defaultNote": "ซอร์สโค้ดอยู่ใน repository ส่วนตัวบน GitHub จำกัดผู้เข้าถึง"
+  },
+  {
+    "code": "8.5",
+    "title": "การพิสูจน์ตัวตนอย่างปลอดภัย",
+    "category": "technological",
+    "t0028": "4(6)(ก)",
+    "defaultStatus": "partial",
+    "defaultNote": "ใช้รหัสผ่านเข้ารหัส bcrypt และเซสชันหมดอายุ 8 ชั่วโมง แต่ยังไม่มีการยืนยันตัวตนหลายปัจจัย"
+  },
+  {
+    "code": "8.6",
+    "title": "การบริหารขีดความสามารถ",
+    "category": "technological",
+    "t0028": "4(4)",
+    "defaultStatus": "partial",
+    "defaultNote": "ใช้บริการที่ปรับขนาดอัตโนมัติ แต่ยังไม่ได้กำหนดเกณฑ์เฝ้าระวัง"
+  },
+  {
+    "code": "8.7",
+    "title": "การป้องกันโปรแกรมไม่ประสงค์ดี",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้กำหนดมาตรการป้องกันมัลแวร์ที่ตรวจสอบได้"
+  },
+  {
+    "code": "8.8",
+    "title": "การจัดการช่องโหว่ทางเทคนิค",
+    "category": "technological",
+    "t0028": "4(3)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีการตรวจสอบ dependency ตอนติดตั้ง แต่ยังไม่มีรอบการแก้ไขช่องโหว่ที่กำหนดเวลา"
+  },
+  {
+    "code": "8.9",
+    "title": "การบริหารการตั้งค่า",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "การตั้งค่าอยู่ในไฟล์ที่ควบคุมเวอร์ชัน แต่ยังไม่มีมาตรฐานการตั้งค่าที่อนุมัติแล้ว"
+  },
+  {
+    "code": "8.10",
+    "title": "การลบสารสนเทศ",
+    "category": "technological",
+    "t0028": "4(1)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีฟังก์ชันลบผู้ใช้และกำหนดระยะเวลาเก็บใน RoPA แต่ยังไม่มีการลบอัตโนมัติเมื่อครบกำหนด"
+  },
+  {
+    "code": "8.11",
+    "title": "การอำพรางข้อมูล (Data masking)",
+    "category": "technological",
+    "t0028": "4(1), 4(4)",
+    "defaultStatus": "implemented",
+    "defaultNote": "อีเมลและเบอร์โทรของพนักงานถูกแปลงเป็นค่าอ้างอิงที่ย้อนกลับไม่ได้ และหมายเลขไอพีใน Audit Trail ถูกตัดท่อนสุดท้ายออก"
+  },
+  {
+    "code": "8.12",
+    "title": "การป้องกันข้อมูลรั่วไหล",
+    "category": "technological",
+    "t0028": "4(1)",
+    "defaultStatus": "partial",
+    "defaultNote": "จำกัดสิทธิ์และไม่เรียกทรัพยากรจากโดเมนภายนอกในหน้าสาธารณะ แต่ยังไม่มีเครื่องมือ DLP"
+  },
+  {
+    "code": "8.13",
+    "title": "การสำรองข้อมูล",
+    "category": "technological",
+    "t0028": "4(4)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้กำหนดรอบสำรองข้อมูลและยังไม่ได้ทดสอบกู้คืน"
+  },
+  {
+    "code": "8.14",
+    "title": "ความซ้ำซ้อนของระบบประมวลผล",
+    "category": "technological",
+    "t0028": "4(4)",
+    "defaultStatus": "partial",
+    "defaultNote": "ใช้แพลตฟอร์มที่มีความซ้ำซ้อนในตัว แต่ยังไม่ได้กำหนดข้อตกลงระดับบริการ"
+  },
+  {
+    "code": "8.15",
+    "title": "การบันทึกเหตุการณ์ (Logging)",
+    "category": "technological",
+    "t0028": "4(6)(ง)",
+    "defaultStatus": "implemented",
+    "defaultNote": "Audit Trail บันทึกการลงทะเบียน เปลี่ยนสิทธิ์ ลบบัญชี ประเมินเอกสาร ทบทวนฐานกฎหมาย เปลี่ยนสถานะ LIA และการอนุมัติบทความ พร้อมผู้กระทำและเวลา จำกัด 5,000 รายการ"
+  },
+  {
+    "code": "8.16",
+    "title": "กิจกรรมการเฝ้าติดตาม",
+    "category": "technological",
+    "t0028": "4(3), 4(6)(ง)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีหน้าดู Audit Trail สำหรับ DPO แต่ยังไม่มีการแจ้งเตือนอัตโนมัติเมื่อพบความผิดปกติ"
+  },
+  {
+    "code": "8.17",
+    "title": "การซิงโครไนซ์นาฬิกา",
+    "category": "technological",
+    "t0028": "4(6)(ง)",
+    "defaultStatus": "implemented",
+    "defaultNote": "บันทึกเวลาทั้งหมดใช้รูปแบบ ISO 8601 จากนาฬิกาของแพลตฟอร์มซึ่งซิงโครไนซ์อัตโนมัติ"
+  },
+  {
+    "code": "8.18",
+    "title": "การใช้โปรแกรมอรรถประโยชน์ระดับสูง",
+    "category": "technological",
+    "t0028": "4(6)(ข)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้ควบคุม"
+  },
+  {
+    "code": "8.19",
+    "title": "การติดตั้งซอฟต์แวร์บนระบบปฏิบัติการ",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "การนำขึ้นใช้งานผ่านกระบวนการ build ที่ควบคุม แต่ยังไม่มีระเบียบสำหรับเครื่องผู้ใช้"
+  },
+  {
+    "code": "8.20",
+    "title": "ความมั่นคงปลอดภัยของเครือข่าย",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "บังคับ HTTPS ทั้งระบบและตั้งค่าส่วนหัวความปลอดภัยสำหรับ API แล้ว"
+  },
+  {
+    "code": "8.21",
+    "title": "ความมั่นคงปลอดภัยของบริการเครือข่าย",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "ใช้บริการที่มีการป้องกันในตัว แต่ยังไม่ได้ระบุข้อกำหนดในสัญญา"
+  },
+  {
+    "code": "8.22",
+    "title": "การแบ่งแยกเครือข่าย",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "na",
+    "defaultNote": "ระบบเป็นสถาปัตยกรรมไร้เซิร์ฟเวอร์บนแพลตฟอร์มสาธารณะ ไม่มีเครือข่ายภายในที่องค์กรบริหารเอง จึงไม่นำมาใช้"
+  },
+  {
+    "code": "8.23",
+    "title": "การกรองเว็บ",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่มีมาตรการกรองเว็บสำหรับเครื่องผู้ใช้"
+  },
+  {
+    "code": "8.24",
+    "title": "การใช้การเข้ารหัส",
+    "category": "technological",
+    "t0028": "4(1), 4(4)",
+    "defaultStatus": "partial",
+    "defaultNote": "เข้ารหัสขณะรับส่งด้วย HTTPS ทั้งหมด รหัสผ่านใช้ bcrypt และตัวระบุใช้ HMAC-SHA256 แต่ยังไม่มีนโยบายการบริหารกุญแจตาม ISO/IEC 11770"
+  },
+  {
+    "code": "8.25",
+    "title": "วงจรการพัฒนาอย่างปลอดภัย",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีการตรวจชนิดข้อมูลและ build ก่อนนำขึ้นใช้งานทุกครั้ง แต่ยังไม่มีเอกสารกำหนดวงจรการพัฒนา"
+  },
+  {
+    "code": "8.26",
+    "title": "ข้อกำหนดความมั่นคงปลอดภัยของแอปพลิเคชัน",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "กำหนดการควบคุมการเข้าถึงและการเก็บเท่าที่จำเป็นในทุกฟีเจอร์ แต่ยังไม่ได้จัดทำเป็นข้อกำหนดกลาง"
+  },
+  {
+    "code": "8.27",
+    "title": "หลักการออกแบบสถาปัตยกรรมอย่างปลอดภัย",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "implemented",
+    "defaultNote": "ยึดหลักป้องกันหลายชั้น ตรวจสิทธิ์ทั้งที่ middleware และในตัว API และไม่เรียกทรัพยากรจากโดเมนภายนอกในหน้าสาธารณะ"
+  },
+  {
+    "code": "8.28",
+    "title": "การเขียนโค้ดอย่างปลอดภัย",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "ใช้การเปรียบเทียบแบบคงเวลาในการตรวจโทเคน และจำกัดค่าที่รับจากผู้ใช้ แต่ยังไม่มีมาตรฐานการเขียนโค้ดที่อนุมัติแล้ว"
+  },
+  {
+    "code": "8.29",
+    "title": "การทดสอบความมั่นคงปลอดภัยระหว่างพัฒนา",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "ทดสอบการควบคุมการเข้าถึงทุกเส้นทางหลังนำขึ้นใช้งาน แต่ยังไม่มีการทดสอบเจาะระบบ"
+  },
+  {
+    "code": "8.30",
+    "title": "การพัฒนาโดยผู้รับจ้างภายนอก",
+    "category": "technological",
+    "t0028": "",
+    "defaultStatus": "na",
+    "defaultNote": "ปัจจุบันไม่มีการจ้างพัฒนาภายนอก"
+  },
+  {
+    "code": "8.31",
+    "title": "การแยกสภาพแวดล้อมพัฒนา ทดสอบ และใช้งานจริง",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "มีสภาพแวดล้อมสำหรับพัฒนาแยกจากใช้งานจริง แต่ยังไม่ได้แยกฐานข้อมูล"
+  },
+  {
+    "code": "8.32",
+    "title": "การจัดการการเปลี่ยนแปลง",
+    "category": "technological",
+    "t0028": "4(5)",
+    "defaultStatus": "partial",
+    "defaultNote": "ทุกการเปลี่ยนแปลงผ่านการควบคุมเวอร์ชันและ build แต่ยังไม่มีการอนุมัติการเปลี่ยนแปลงเป็นลายลักษณ์อักษร"
+  },
+  {
+    "code": "8.33",
+    "title": "ข้อมูลที่ใช้ทดสอบ",
+    "category": "technological",
+    "t0028": "4(1)",
+    "defaultStatus": "partial",
+    "defaultNote": "ใช้ข้อมูลสมมติในการทดสอบและล้างออกหลังทดสอบเสร็จ แต่ยังไม่มีระเบียบรองรับ"
+  },
+  {
+    "code": "8.34",
+    "title": "การป้องกันระบบระหว่างการตรวจประเมิน",
+    "category": "technological",
+    "t0028": "4(6)(ก)",
+    "defaultStatus": "gap",
+    "defaultNote": "ยังไม่ได้กำหนดข้อควรระวังระหว่างการตรวจประเมิน"
+  }
+]
