@@ -18,17 +18,30 @@ const STATUS_COLOR: Record<RiskStatus, string> = {
   open: 'var(--accent)', in_progress: '#92400e', treated: '#166534', accepted: '#1d4ed8',
 }
 
-type Level = 'low' | 'medium' | 'high' | 'critical'
-const LEVEL_LABEL: Record<Level, string> = { low: 'ต่ำ', medium: 'ปานกลาง', high: 'สูง', critical: 'สูงมาก' }
-const LEVEL_COLOR: Record<Level, string> = { low: '#166534', medium: '#92400e', high: '#cc1e1e', critical: '#7f1d1d' }
-const levelOf = (s: number): Level => s >= 15 ? 'critical' : s >= 10 ? 'high' : s >= 5 ? 'medium' : 'low'
+/**
+ * ระดับความเสี่ยงตามเกณฑ์ Risk Matrix ของบริษัท
+ *   H 7-16 · M 3-6 · L 1-2 — โอกาสและผลกระทบใช้สเกล 1 ถึง 4
+ */
+type Level = 'L' | 'M' | 'H'
+const LEVEL_LABEL: Record<Level, string> = { L: 'ต่ำ (L)', M: 'ปานกลาง (M)', H: 'สูง (H)' }
+const LEVEL_COLOR: Record<Level, string> = { L: '#166534', M: '#92400e', H: '#cc1e1e' }
+const LEVEL_ACTION: Record<Level, string> = {
+  H: 'ต้องมีแผนลดความเสี่ยงและประเมินซ้ำ หรืออาจต้องถ่ายโอนความเสี่ยง',
+  M: 'ยอมรับได้ แต่ต้องมีแผนควบคุมความเสี่ยงและการจัดการเพิ่มเติม',
+  L: 'ยอมรับได้ภายใต้การควบคุมปกติ ไม่ต้องดำเนินการเพิ่มเติม',
+}
+const levelOf = (s: number): Level => (s >= 7 ? 'H' : s >= 3 ? 'M' : 'L')
 
-const L_LABEL = ['', 'ต่ำมาก', 'ต่ำ', 'ปานกลาง', 'สูง', 'สูงมาก']
+/** เกณฑ์โอกาสของบริษัท อิงความถี่ที่คาดว่าจะเกิด */
+const L_LABEL = ['', 'ทุก 2 ปีขึ้นไป', 'ภายใน 1 ปี', 'ทุกเดือน', 'ทุกวัน/สัปดาห์']
+const I_LABEL = ['', 'น้อย', 'ปานกลาง', 'สูง', 'สูงมาก']
+const LEVELS: Level[] = ['H', 'M', 'L']
 
 interface Risk {
   id: string; asset: string; threat: string; vulnerability: string
   likelihood: number; impact: number; score: number; level: Level
   treatment: Treatment; controls: string[]; plan: string
+  pdpa: string; t0028: string
   residualLikelihood: number; residualImpact: number
   residualScore: number; residualLevel: Level
   owner: string; dueDate: string
@@ -54,8 +67,8 @@ export default function RisksPage() {
   const [showResidual, setShowResidual] = useState(false)
 
   const [f, setF] = useState({
-    likelihood: 3, impact: 3, treatment: 'modify' as Treatment, plan: '',
-    residualLikelihood: 2, residualImpact: 3, owner: '', dueDate: '',
+    likelihood: 2, impact: 2, treatment: 'modify' as Treatment, plan: '',
+    residualLikelihood: 2, residualImpact: 2, owner: '', dueDate: '',
     status: 'open' as RiskStatus,
   })
 
@@ -66,16 +79,21 @@ export default function RisksPage() {
       .catch(e => { setError(e.message); setLoading(false) })
   }, [])
 
-  /** ค่าที่ใช้จริง — ถ้า DPO ยังไม่บันทึก ให้ใช้ค่าประเมินตั้งต้น */
+  /**
+   * ค่าที่ใช้จริง — ถ้า DPO ยังไม่บันทึก ให้ใช้ค่าประเมินตั้งต้น
+   * บันทึกเก่าที่ทำไว้บนสเกล 1-5 อาจมีค่า 5 ซึ่งเกินเกณฑ์บริษัท จึงตัดลงเหลือ 4
+   * มิฉะนั้นความเสี่ยงนั้นจะหายไปจากตาราง 4x4 เพราะไม่มีช่องรองรับ
+   */
+  const fit = (n: number) => Math.min(4, Math.max(1, n))
   const cur = (r: Risk) => {
     const rec = records[r.id]
     return {
-      likelihood: rec?.likelihood ?? r.likelihood,
-      impact: rec?.impact ?? r.impact,
+      likelihood: fit(rec?.likelihood ?? r.likelihood),
+      impact: fit(rec?.impact ?? r.impact),
       treatment: rec?.treatment ?? r.treatment,
       plan: rec?.plan ?? r.plan,
-      residualLikelihood: rec?.residualLikelihood ?? r.residualLikelihood,
-      residualImpact: rec?.residualImpact ?? r.residualImpact,
+      residualLikelihood: fit(rec?.residualLikelihood ?? r.residualLikelihood),
+      residualImpact: fit(rec?.residualImpact ?? r.residualImpact),
       owner: rec?.owner ?? r.owner,
       dueDate: rec?.dueDate ?? r.dueDate,
       status: rec?.status ?? ('open' as RiskStatus),
@@ -94,8 +112,8 @@ export default function RisksPage() {
   }), [risks, records, levelFilter, statusFilter])
 
   const stats = useMemo(() => {
-    const inh = { low: 0, medium: 0, high: 0, critical: 0 }
-    const res = { low: 0, medium: 0, high: 0, critical: 0 }
+    const inh: Record<Level, number> = { L: 0, M: 0, H: 0 }
+    const res: Record<Level, number> = { L: 0, M: 0, H: 0 }
     const st = { open: 0, in_progress: 0, treated: 0, accepted: 0 }
     risks.forEach(r => {
       inh[levelOf(score(r))]++
@@ -106,7 +124,7 @@ export default function RisksPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [risks, records])
 
-  /** ตารางความเสี่ยง 5×5 — นับจำนวนความเสี่ยงในแต่ละช่อง */
+  /** ตารางความเสี่ยง 4×4 ตามเกณฑ์บริษัท — นับจำนวนความเสี่ยงในแต่ละช่อง */
   const matrix = useMemo(() => {
     const m: Record<string, Risk[]> = {}
     risks.forEach(r => {
@@ -176,14 +194,15 @@ export default function RisksPage() {
     <div className="p-6 max-w-5xl">
 
       <p className="text-[10px] font-bold tracking-[0.14em] uppercase mb-2" style={{ color: 'var(--text-faint)' }}>
-        ISO/IEC 27005 · ISO/IEC 27001 ข้อ 6.1.2–6.1.3
+        เกณฑ์ Risk Matrix ของบริษัท · ISO/IEC 27005 · PDPA ม.37
       </p>
       <h1 className="text-xl font-bold" style={{ color: 'var(--text)', letterSpacing: '-0.03em' }}>
         ทะเบียนความเสี่ยง
       </h1>
       <p className="text-sm mt-1 mb-5" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
-        ระบุทรัพย์สิน ภัยคุกคาม และช่องโหว่ ประเมินโอกาสเกิดคูณผลกระทบ แล้วเลือกมาตรการจาก Annex A
-        เพื่อให้การเลือกมาตรการมีที่มาจากความเสี่ยง มิใช่หยิบมาใช้ลอย ๆ
+        ประเมินด้วยเกณฑ์ Risk Matrix ของบริษัท โอกาส (1–4) × ผลกระทบ (1–4) เกณฑ์ระดับ H 7–16 · M 3–6 · L 1–2
+        ทุกความเสี่ยงผูกกับหน้าที่ตามกฎหมาย PDPA และมาตรการ Annex A ที่เลือกใช้
+        เพื่อให้ตอบได้ว่าจัดการความเสี่ยงนี้เพราะกฎหมายข้อใดกำหนด
       </p>
 
       {/* สรุประดับความเสี่ยง */}
@@ -192,7 +211,7 @@ export default function RisksPage() {
           <div key={label} style={{ background: 'var(--bg)', padding: '16px 20px' }}>
             <p className="text-[10px] font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>{label}</p>
             <div className="flex gap-4 mb-2.5">
-              {(['critical', 'high', 'medium', 'low'] as Level[]).map(lv => (
+              {LEVELS.map(lv => (
                 <div key={lv}>
                   <span className="text-[22px] font-bold" style={{ color: LEVEL_COLOR[lv], fontVariantNumeric: 'tabular-nums' }}>
                     {s[lv]}
@@ -202,7 +221,7 @@ export default function RisksPage() {
               ))}
             </div>
             <div className="flex h-2 overflow-hidden" style={{ background: 'var(--bg-muted)' }}>
-              {(['critical', 'high', 'medium', 'low'] as Level[]).filter(lv => s[lv] > 0).map(lv => (
+              {LEVELS.filter(lv => s[lv] > 0).map(lv => (
                 <div key={lv} style={{ width: `${(s[lv] / risks.length) * 100}%`, background: LEVEL_COLOR[lv] }} />
               ))}
             </div>
@@ -215,7 +234,7 @@ export default function RisksPage() {
         <div className="flex items-center justify-between px-4 py-2.5"
           style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg-subtle)' }}>
           <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-            ตารางความเสี่ยง 5 × 5 — {showResidual ? 'หลังจัดการ' : 'ก่อนจัดการ'}
+            ตารางความเสี่ยง 4 × 4 — {showResidual ? 'หลังจัดการ' : 'ก่อนจัดการ'}
           </p>
           <button onClick={() => setShowResidual(v => !v)}
             className="px-3 py-1 text-[11px] font-semibold"
@@ -225,20 +244,20 @@ export default function RisksPage() {
         </div>
 
         <div style={{ padding: '16px 20px', overflowX: 'auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '96px repeat(5, 1fr)', gap: '2px', minWidth: '520px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '132px repeat(4, 1fr)', gap: '2px', minWidth: '520px' }}>
             <div />
-            {[1, 2, 3, 4, 5].map(i => (
+            {[1, 2, 3, 4].map(i => (
               <div key={i} className="text-center text-[10px] font-bold pb-1.5" style={{ color: 'var(--text-muted)' }}>
-                {i}
+                {i} {I_LABEL[i]}
               </div>
             ))}
-            {[5, 4, 3, 2, 1].map(L => (
+            {[4, 3, 2, 1].map(L => (
               <>
                 <div key={`l${L}`} className="text-right text-[10px] font-bold pr-2 flex items-center justify-end"
                   style={{ color: 'var(--text-muted)' }}>
                   {L} {L_LABEL[L]}
                 </div>
-                {[1, 2, 3, 4, 5].map(I => {
+                {[1, 2, 3, 4].map(I => {
                   const list = matrix[`${L}-${I}`] ?? []
                   const lv = levelOf(L * I)
                   return (
@@ -260,8 +279,8 @@ export default function RisksPage() {
             ))}
           </div>
           <p className="text-[10px] mt-2.5" style={{ color: 'var(--text-faint)' }}>
-            แกนตั้ง = โอกาสเกิด · แกนนอน = ผลกระทบ · ตัวเลขในช่อง = จำนวนความเสี่ยง ·
-            เกณฑ์ระดับ 1–4 ต่ำ · 5–9 ปานกลาง · 10–14 สูง · 15–25 สูงมาก
+            แกนตั้ง = โอกาสเกิด (ความถี่) · แกนนอน = ผลกระทบ · ตัวเลขในช่อง = จำนวนความเสี่ยง ·
+            เกณฑ์ระดับของบริษัท H 7–16 · M 3–6 · L 1–2
           </p>
         </div>
       </div>
@@ -271,7 +290,7 @@ export default function RisksPage() {
         <select value={levelFilter} onChange={e => setLevelFilter(e.target.value)} className="sw-input"
           style={{ width: 'auto', padding: '6px 10px', fontSize: '11px' }}>
           <option value="">ทุกระดับ ({risks.length})</option>
-          {(['critical', 'high', 'medium', 'low'] as Level[]).map(l =>
+          {LEVELS.map(l =>
             <option key={l} value={l}>{LEVEL_LABEL[l]} ({stats.inh[l]})</option>)}
         </select>
         <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="sw-input"
@@ -337,6 +356,8 @@ export default function RisksPage() {
                       ['ภัยคุกคาม', r.threat],
                       ['ช่องโหว่', r.vulnerability],
                       ['มาตรการ Annex A ที่เลือกใช้', r.controls.join(' · ')],
+                      ['หน้าที่ตามกฎหมาย PDPA', r.pdpa],
+                      ['ประกาศ คคส. พ.ศ. 2565', r.t0028],
                     ] as [string, string][]).map(([k, v]) => (
                       <div key={k}>
                         <p className="text-[9px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-faint)' }}>{k}</p>
@@ -351,20 +372,26 @@ export default function RisksPage() {
                       <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>
                         ก่อนจัดการ
                       </p>
-                      <Scale label="โอกาสเกิด" value={f.likelihood} onChange={v => setF({ ...f, likelihood: v })} />
-                      <Scale label="ผลกระทบ" value={f.impact} onChange={v => setF({ ...f, impact: v })} />
+                      <Scale label="โอกาสเกิด" value={f.likelihood} hint={L_LABEL} onChange={v => setF({ ...f, likelihood: v })} />
+                      <Scale label="ผลกระทบ" value={f.impact} hint={I_LABEL} onChange={v => setF({ ...f, impact: v })} />
                       <p className="text-[12px] mt-1.5" style={{ color: LEVEL_COLOR[levelOf(f.likelihood * f.impact)], fontWeight: 700 }}>
                         คะแนน {f.likelihood * f.impact} · {LEVEL_LABEL[levelOf(f.likelihood * f.impact)]}
+                      </p>
+                      <p className="text-[10px] mt-0.5" style={{ color: 'var(--text-faint)', lineHeight: 1.5 }}>
+                        {LEVEL_ACTION[levelOf(f.likelihood * f.impact)]}
                       </p>
                     </div>
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>
                         หลังจัดการ (ความเสี่ยงคงเหลือ)
                       </p>
-                      <Scale label="โอกาสเกิด" value={f.residualLikelihood} onChange={v => setF({ ...f, residualLikelihood: v })} />
-                      <Scale label="ผลกระทบ" value={f.residualImpact} onChange={v => setF({ ...f, residualImpact: v })} />
+                      <Scale label="โอกาสเกิด" value={f.residualLikelihood} hint={L_LABEL} onChange={v => setF({ ...f, residualLikelihood: v })} />
+                      <Scale label="ผลกระทบ" value={f.residualImpact} hint={I_LABEL} onChange={v => setF({ ...f, residualImpact: v })} />
                       <p className="text-[12px] mt-1.5" style={{ color: LEVEL_COLOR[levelOf(f.residualLikelihood * f.residualImpact)], fontWeight: 700 }}>
                         คะแนน {f.residualLikelihood * f.residualImpact} · {LEVEL_LABEL[levelOf(f.residualLikelihood * f.residualImpact)]}
+                      </p>
+                      <p className="text-[10px] mt-0.5" style={{ color: 'var(--text-faint)', lineHeight: 1.5 }}>
+                        {LEVEL_ACTION[levelOf(f.residualLikelihood * f.residualImpact)]}
                       </p>
                     </div>
                   </div>
@@ -462,18 +489,19 @@ export default function RisksPage() {
       <div className="sw-alert sw-alert-info text-[11px] mt-5">
         ค่าประเมินตั้งต้นมาจากการวิเคราะห์ระบบและช่องว่างที่พบใน SoA ยังไม่ผ่านการยืนยันของเจ้าของความเสี่ยง
         DPO และเจ้าของความเสี่ยงต้องทบทวนทีละรายการ และอนุมัติความเสี่ยงคงเหลือตามข้อ 6.1.3 ·
-        ทบทวนทะเบียนนี้ตามรอบและเมื่อมีการเปลี่ยนแปลงสำคัญ ตามข้อ 8.2 และข้อ 5 ของประกาศ คคส. พ.ศ. 2565
+        ทบทวนทะเบียนนี้ตามรอบและเมื่อมีการเปลี่ยนแปลงสำคัญ ตามข้อ 8.2 และข้อ 5 ของประกาศ คคส. พ.ศ. 2565 ·
+        ต้องประเมินทั้งก่อนและหลังดำเนินการตามแผนจัดการ เพื่อให้ทราบว่าแผนมีประสิทธิผลเพียงใด ตามที่เกณฑ์ของบริษัทกำหนด
       </div>
     </div>
   )
 }
 
-/** ตัวเลือกคะแนน 1 ถึง 5 */
-function Scale({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+/** ตัวเลือกคะแนน 1 ถึง 4 ตามเกณฑ์ของบริษัท */
+function Scale({ label, value, hint, onChange }: { label: string; value: number; hint: string[]; onChange: (v: number) => void }) {
   return (
     <div className="flex items-center gap-2 mb-1.5">
       <span className="text-[11px]" style={{ color: 'var(--text-muted)', minWidth: '62px' }}>{label}</span>
-      {[1, 2, 3, 4, 5].map(n => (
+      {[1, 2, 3, 4].map(n => (
         <button key={n} onClick={() => onChange(n)}
           style={{
             width: '26px', height: '26px', fontSize: '11px', fontWeight: 700,
@@ -484,6 +512,7 @@ function Scale({ label, value, onChange }: { label: string; value: number; onCha
           {n}
         </button>
       ))}
+      <span className="text-[10px]" style={{ color: 'var(--text-faint)' }}>{hint[value]}</span>
     </div>
   )
 }

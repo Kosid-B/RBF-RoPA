@@ -4,13 +4,12 @@ import { getRedisClient } from './user-store'
 /**
  * ทะเบียนความเสี่ยงตาม ISO/IEC 27005 ประกอบข้อ 6.1.2 และ 6.1.3 ของ ISO/IEC 27001:2022
  *
- * เกณฑ์ความเสี่ยง (risk criteria) ที่องค์กรกำหนด
- *   โอกาสเกิด (likelihood) และผลกระทบ (impact) ให้คะแนน 1 ถึง 5
+ * เกณฑ์ความเสี่ยง (risk criteria) ใช้ "Risk Matrix" ที่บริษัทกำหนด
+ *   โอกาสเกิด (likelihood) และผลกระทบ (impact) ให้คะแนน 1 ถึง 4
  *   ระดับความเสี่ยง = โอกาสเกิด × ผลกระทบ
- *     1–4   ต่ำ        ยอมรับได้โดยไม่ต้องจัดการเพิ่ม
- *     5–9   ปานกลาง   จัดการตามความเหมาะสม
- *     10–14 สูง        ต้องมีแผนจัดการและกำหนดเวลา
- *     15–25 สูงมาก     ต้องจัดการทันทีและรายงานผู้บริหาร
+ *     H  7–16  ต้องมีแผนลดความเสี่ยงและประเมินซ้ำ หรือถ่ายโอนความเสี่ยง
+ *     M  3–6   ยอมรับได้ แต่ต้องมีแผนควบคุมและจัดการเพิ่มเติม
+ *     L  1–2   ยอมรับได้ภายใต้การควบคุมปกติ ไม่ต้องดำเนินการเพิ่ม
  *
  * Key: isms:risks — hash { <id>: RiskRecord(JSON) }
  */
@@ -27,20 +26,36 @@ export const TREATMENT_LABEL: Record<Treatment, string> = {
   share:  'ถ่ายโอน (Share)',
 }
 
-export type RiskLevel = 'low' | 'medium' | 'high' | 'critical'
+export type RiskLevel = 'L' | 'M' | 'H'
 
 export const LEVEL_LABEL: Record<RiskLevel, string> = {
-  low: 'ต่ำ', medium: 'ปานกลาง', high: 'สูง', critical: 'สูงมาก',
+  L: 'ต่ำ (L)', M: 'ปานกลาง (M)', H: 'สูง (H)',
 }
 export const LEVEL_COLOR: Record<RiskLevel, string> = {
-  low: '#166534', medium: '#92400e', high: '#cc1e1e', critical: '#7f1d1d',
+  L: '#166534', M: '#92400e', H: '#cc1e1e',
+}
+/** สิ่งที่ต้องทำในแต่ละระดับ ตามที่ระบุในเกณฑ์ของบริษัท */
+export const LEVEL_ACTION: Record<RiskLevel, string> = {
+  H: 'ต้องมีแผนลดความเสี่ยงและประเมินซ้ำ หรืออาจต้องถ่ายโอนความเสี่ยง เพื่อให้ลดลงสู่ระดับที่ยอมรับได้',
+  M: 'ยอมรับความเสี่ยงได้ แต่ต้องมีแผนควบคุมความเสี่ยงและการจัดการเพิ่มเติม',
+  L: 'ยอมรับได้ภายใต้การควบคุมปกติที่มีอยู่ในปัจจุบัน ไม่ต้องดำเนินการเพิ่มเติม',
+}
+
+/** เกณฑ์โอกาสของบริษัท อิงความถี่ที่คาดว่าจะเกิด */
+export const LIKELIHOOD_LABEL: Record<number, string> = {
+  1: 'เกิดขึ้นได้มากในระยะเวลา 2 ปีขึ้นไป',
+  2: 'เกิดขึ้นได้ภายในระยะเวลา 1 ปี',
+  3: 'เกิดขึ้นได้ทุกเดือน',
+  4: 'เกิดขึ้นได้ทุกวันหรือทุกสัปดาห์',
+}
+export const IMPACT_LABEL: Record<number, string> = {
+  1: 'น้อย', 2: 'ปานกลาง', 3: 'สูง', 4: 'สูงมาก',
 }
 
 export function levelOf(score: number): RiskLevel {
-  if (score >= 15) return 'critical'
-  if (score >= 10) return 'high'
-  if (score >= 5) return 'medium'
-  return 'low'
+  if (score >= 7) return 'H'
+  if (score >= 3) return 'M'
+  return 'L'
 }
 
 export const STATUSES = ['open', 'in_progress', 'treated', 'accepted'] as const
@@ -87,9 +102,10 @@ export async function getRisks(): Promise<Record<string, RiskRecord>> {
   }
 }
 
+/** เกณฑ์บริษัทใช้สเกล 1 ถึง 4 ค่าที่อยู่นอกช่วงให้คงค่าเดิมไว้ */
 const clamp = (n: number, d: number) => {
   const v = Math.round(Number(n))
-  return Number.isFinite(v) && v >= 1 && v <= 5 ? v : d
+  return Number.isFinite(v) && v >= 1 && v <= 4 ? v : d
 }
 
 export async function setRisk(

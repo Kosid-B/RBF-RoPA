@@ -136,22 +136,81 @@ const R = [
     2, 3, 'DPO / ผู้บริหาร', 'ไตรมาส 2/2570'],
 ]
 
-const level = s => s >= 15 ? 'critical' : s >= 10 ? 'high' : s >= 5 ? 'medium' : 'low'
 
-const out = R.map(([id, asset, threat, vuln, L, I, treatment, controls, plan, rL, rI, owner, due]) => ({
-  id, asset, threat, vulnerability: vuln,
-  likelihood: L, impact: I, score: L * I, level: level(L * I),
-  treatment, controls, plan,
-  residualLikelihood: rL, residualImpact: rI,
-  residualScore: rL * rI, residualLevel: level(rL * rI),
-  owner, dueDate: due,
-}))
+/**
+ * ---------------------------------------------------------------------------
+ * เกณฑ์การประเมินความเสี่ยง — ใช้ "Risk Matrix" ของบริษัท (4 × 4)
+ * ---------------------------------------------------------------------------
+ * ระดับความเสี่ยง = โอกาส (1-4) × ผลกระทบ (1-4)
+ *   H: High Risk      7-16 คะแนน — ต้องมีแผนลดความเสี่ยงและประเมินซ้ำ หรือถ่ายโอนความเสี่ยง
+ *   M: Moderate Risk  3-6  คะแนน — ยอมรับได้ แต่ต้องมีแผนควบคุมและจัดการเพิ่มเติม
+ *   L: Low Risk       1-2  คะแนน — ยอมรับได้ภายใต้การควบคุมปกติ ไม่ต้องดำเนินการเพิ่ม
+ *
+ * เกณฑ์โอกาสตามเอกสารบริษัท อิงความถี่ที่คาดว่าจะเกิด
+ *   (1) เกิดขึ้นได้มากในระยะเวลา 2 ปีขึ้นไป   (2) เกิดขึ้นได้ภายในระยะเวลา 1 ปี
+ *   (3) เกิดขึ้นได้ทุกเดือน                    (4) เกิดขึ้นได้ทุกวันหรือทุกสัปดาห์
+ *
+ * ตาราง R ด้านบนให้คะแนนไว้บนสเกล 1-5 ตามเกณฑ์เดิม จึงต้องแปลงลงสเกลบริษัท
+ * โอกาส แปลงตามความถี่ที่แต่ละระดับหมายถึง ไม่ใช่การหารตามสัดส่วน
+ *   5 (เกิดบ่อยมาก) → 4  ·  4 (เกิดได้ทุกเดือน) → 3  ·  3 และ 2 → 2  ·  1 → 1
+ * ผลกระทบ แปลงแบบคงลำดับความรุนแรง 5 → 4 · 4 → 3 · 3 และ 2 → 2 · 1 → 1
+ * จุดที่ 3 กับ 2 ยุบรวมเป็นระดับเดียวกัน เลือกปัดขึ้นเพื่อไม่ให้ประเมินความเสี่ยงต่ำกว่าความเป็นจริง
+ */
+const L_MAP = { 5: 4, 4: 3, 3: 2, 2: 2, 1: 1 }
+const I_MAP = { 5: 4, 4: 3, 3: 2, 2: 2, 1: 1 }
+
+/** เกณฑ์ตัดระดับของบริษัท */
+const level = (s) => (s >= 7 ? 'H' : s >= 3 ? 'M' : 'L')
+
+/**
+ * ฐานทางกฎหมาย PDPA ของแต่ละความเสี่ยง
+ * ทุกความเสี่ยงต้องผูกกับหน้าที่ตามกฎหมาย ไม่ใช่เฉพาะมาตรการ ISO
+ * เพื่อให้ตอบผู้ตรวจได้ว่าจัดการความเสี่ยงนี้เพราะกฎหมายข้อใดกำหนด
+ */
+const LAW = {
+  'R-01': ['ม.37(1)', 'ข้อ 4(4) สภาพพร้อมใช้งาน (Availability)'],
+  'R-02': ['ม.40',    'ข้อ 6 หน้าที่กำหนดมาตรการและการแจ้งเหตุของผู้ประมวลผล'],
+  'R-03': ['ม.37(4)', 'ข้อ 4(3) เผชิญเหตุและฟื้นฟู · ข้อ 5 ทบทวนเมื่อเกิดเหตุละเมิด'],
+  'R-04': ['ม.37(1)', 'ข้อ 4(6)(ก) พิสูจน์และยืนยันตัวตน'],
+  'R-05': ['ม.37(1)', 'ข้อ 4(6)(ข) ทบทวนและถอนสิทธิผู้ใช้'],
+  'R-06': ['ม.37(1)', 'ข้อ 4(5) Defense in Depth ทุกส่วนประกอบ'],
+  'R-07': ['ม.37(1)', 'ข้อ 4(1) ครอบคลุมทุกรูปแบบการจัดเก็บ · ISO/IEC 27040'],
+  'R-08': ['ม.37(3)', 'ม.33 สิทธิขอให้ลบ · ม.39 ระยะเวลาเก็บใน RoPA'],
+  'R-09': ['ม.28',    'ม.29 การส่งข้อมูลไปต่างประเทศ'],
+  'R-10': ['ม.37(1)', 'ข้อ 4(1) เอกสาร (hard copy) · ข้อ 4(6)(ค) หน้าที่ผู้ใช้'],
+  'R-11': ['ม.24',    'ม.39 ความถูกต้องของบันทึกรายการประมวลผล'],
+  'R-12': ['ม.24(5)', 'ม.32 สิทธิคัดค้าน — ต้องมี LIA รองรับ'],
+  'R-13': ['ม.39',    'ม.41 หน้าที่ตรวจสอบของ DPO'],
+  'R-14': ['ม.22',    'ม.24(5) เก็บเท่าที่จำเป็น · ข้อ 4(6)(ค)'],
+  'R-15': ['ม.37(1)', 'ข้อ 4(3) ตรวจสอบและเฝ้าระวัง · ข้อ 4(5)'],
+  'R-16': ['ม.37(1)', 'ข้อ 4(6)(ค) หน้าที่ผู้ใช้ · ข้อ 4(6)(ง) ตรวจสอบย้อนหลัง'],
+  'R-17': ['ม.41',    'ข้อ 4(2) มาตรการเชิงองค์กร'],
+  'R-18': ['ม.37(1)', 'ข้อ 5 ทบทวนมาตรการเมื่อจำเป็นหรือเทคโนโลยีเปลี่ยน'],
+}
+
+const out = R.map(([id, asset, threat, vuln, L5, I5, treatment, controls, plan, rL5, rI5, owner, due]) => {
+  const L = L_MAP[L5], I = I_MAP[I5], rL = L_MAP[rL5], rI = I_MAP[rI5]
+  return {
+    id, asset, threat, vulnerability: vuln,
+    likelihood: L, impact: I, score: L * I, level: level(L * I),
+    treatment, controls,
+    pdpa: LAW[id][0], t0028: LAW[id][1],
+    plan,
+    residualLikelihood: rL, residualImpact: rI,
+    residualScore: rL * rI, residualLevel: level(rL * rI),
+    owner, dueDate: due,
+  }
+})
 
 fs.writeFileSync(path.join(ROOT, 'src/data/risk-register.json'),
   JSON.stringify(out, null, 2), 'utf8')
 
-const byLevel = out.reduce((m, r) => (m[r.level] = (m[r.level] || 0) + 1, m), {})
-const byResidual = out.reduce((m, r) => (m[r.residualLevel] = (m[r.residualLevel] || 0) + 1, m), {})
-console.log('risks:', out.length)
-console.log('inherent:', byLevel)
-console.log('residual:', byResidual)
+const count = (k) => out.reduce((m, r) => (m[r[k]] = (m[r[k]] || 0) + 1, m), {})
+console.log('เกณฑ์: Risk Matrix ของบริษัท 4x4 — H 7-16 · M 3-6 · L 1-2')
+console.log('ความเสี่ยง:', out.length)
+console.log('ก่อนจัดการ :', JSON.stringify(count('level')))
+console.log('คงเหลือ    :', JSON.stringify(count('residualLevel')))
+console.log('\nรหัส   ก่อน        คงเหลือ     PDPA')
+out.forEach((r) => console.log(
+  `${r.id}  ${r.likelihood}x${r.impact}=${String(r.score).padStart(2)} ${r.level}   ` +
+  `${r.residualLikelihood}x${r.residualImpact}=${String(r.residualScore).padStart(2)} ${r.residualLevel}   ${r.pdpa}`))
