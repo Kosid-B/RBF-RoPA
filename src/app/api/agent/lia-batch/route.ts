@@ -40,17 +40,29 @@ export async function POST(req: Request) {
     const actor = s.user?.email ?? 'unknown'
     const ip = maskIp(req.headers.get('x-forwarded-for'))
 
-    const settled = await Promise.all(ids.map(async id => {
-      try {
-        const r = await assessActivity(id, undefined, actor, ip)
-        return r.ok
-          ? { id, ok: true as const, record: r.stored }
-          : { id, ok: false as const, error: r.error }
-      } catch (e) {
-        // รายการที่พลาดต้องไม่ทำให้ทั้งชุดล้ม ฝั่งหน้าจอจะสั่งประเมินซ้ำเฉพาะรายการนั้น
-        return { id, ok: false as const, error: (e as Error).message }
+    /**
+     * ลองใหม่หนึ่งครั้งเมื่อรายการใดล้มเหลว
+     * การเรียกครั้งแรกหลังฟังก์ชันตื่นจากพักเคยล้มเหลวทันทีโดยไม่ทันเรียกโมเดล
+     * ซึ่งเป็นความผิดพลาดชั่วคราว หากไม่ลองใหม่ ผู้ใช้จะต้องไล่สั่งซ้ำเองทีละรายการ
+     * ระหว่างประเมินทั้งชุด 107 รายการ
+     */
+    async function assessWithRetry(id: string) {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const r = await assessActivity(id, undefined, actor, ip)
+          if (r.ok) return { id, ok: true as const, record: r.stored }
+          // ข้อผิดพลาดเชิงเนื้อหา เช่น ไม่พบกิจกรรม ลองใหม่ก็ไม่ช่วย
+          if (r.status === 404 || r.status === 400) return { id, ok: false as const, error: r.error }
+          if (attempt === 2) return { id, ok: false as const, error: r.error }
+        } catch (e) {
+          if (attempt === 2) return { id, ok: false as const, error: (e as Error).message }
+        }
       }
-    }))
+      return { id, ok: false as const, error: 'ประเมินไม่สำเร็จ' }
+    }
+
+    // รายการที่พลาดต้องไม่ทำให้ทั้งชุดล้ม ฝั่งหน้าจอจะสั่งประเมินซ้ำเฉพาะรายการนั้น
+    const settled = await Promise.all(ids.map(assessWithRetry))
 
     return NextResponse.json({
       ok: true,

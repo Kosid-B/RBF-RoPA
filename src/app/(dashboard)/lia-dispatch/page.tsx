@@ -89,6 +89,9 @@ export default function LiaDispatchPage() {
         const d = await r.json()
         if (!r.ok) { setError(d.error ?? 'ประเมินไม่สำเร็จ'); break }
         done += d.done; failed += d.failed
+        // แสดงรายการที่ล้มเหลวให้เห็น แทนที่จะรู้เพียงจำนวน
+        const firstErr = (d.results ?? []).find((x: { ok: boolean }) => !x.ok) as { id: string; error: string } | undefined
+        if (firstErr) setError(`บางรายการประเมินไม่สำเร็จ เช่น ${firstErr.id}: ${firstErr.error}`)
       } catch (e) {
         failed += chunk.length
         setError((e as Error).message)
