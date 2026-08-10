@@ -4,26 +4,55 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession, signOut } from 'next-auth/react'
 
+/**
+ * เมนูจัดเป็นหมวดตามวงจรงานคุ้มครองข้อมูล
+ * บันทึกกิจกรรม → ฐานกฎหมาย → สิทธิเจ้าของข้อมูล → ความเสี่ยงและมาตรการ → ตรวจสอบ
+ */
 const nav = [
-  { href: '/ropa',           label: 'RoPA',              tag: 'ม.39' },
-  { href: '/scanner',        label: 'OCR Scanner',       tag: null },
-  { href: '/assess',         label: 'ประเมินจากเอกสาร',  tag: 'AI' },
-  { href: '/compliance-check', label: 'ตรวจการปฏิบัติตาม กม.', tag: 'AI' },
-  { href: '/consent',        label: 'ความยินยอม',         tag: 'ม.19' },
-  { href: '/breach',         label: 'Data Breach',        tag: 'ม.37' },
-  { href: '/rights',         label: 'สิทธิเจ้าของข้อมูล', tag: 'ม.30' },
-  { href: '/objections',     label: 'คำคัดค้าน',          tag: 'ม.32' },
-  { href: '/privacy-notice', label: 'Privacy Notice',     tag: 'ม.23' },
-  { href: '/reports',        label: 'รายงาน',             tag: null },
-  { href: '/lawbasis-review', label: 'ทบทวนฐานกฎหมาย',    tag: 'ม.24' },
-  { href: '/lia',            label: 'ทะเบียน LIA',        tag: 'ม.24(5)' },
-  { href: '/articles',       label: 'บทความให้ความรู้',   tag: 'AI' },
-  { href: '/awareness-report', label: 'รายงานการรับทราบ', tag: 'ม.23' },
-  { href: '/audit',          label: 'Audit Trail',         tag: 'ม.37' },
-  { href: '/risks',          label: 'ทะเบียนความเสี่ยง',   tag: '27005' },
-  { href: '/isms',           label: 'มาตรการ ISMS (SoA)',  tag: '27001' },
-  { href: '/legal',          label: 'ทะเบียนกฎหมาย',      tag: null },
-  { href: '/help',           label: 'คู่มือการใช้งาน',    tag: null },
+  {
+    group: 'บันทึกกิจกรรม',
+    items: [
+      { href: '/ropa',           label: 'RoPA',              tag: 'ม.39' },
+      { href: '/scanner',        label: 'OCR Scanner',       tag: null },
+      { href: '/assess',         label: 'ประเมินจากเอกสาร',  tag: 'AI' },
+      { href: '/privacy-notice', label: 'Privacy Notice',    tag: 'ม.23' },
+    ],
+  },
+  {
+    group: 'ฐานกฎหมาย',
+    items: [
+      { href: '/lawbasis-review', label: 'ทบทวนฐานกฎหมาย',   tag: 'ม.24' },
+      { href: '/lia',            label: 'ทะเบียน LIA',       tag: 'ม.24(5)' },
+      { href: '/consent',        label: 'ความยินยอม',        tag: 'ม.19' },
+      { href: '/legal',          label: 'ทะเบียนกฎหมาย',     tag: null },
+    ],
+  },
+  {
+    group: 'สิทธิเจ้าของข้อมูล',
+    items: [
+      { href: '/rights',         label: 'คำขอใช้สิทธิ',      tag: 'ม.30' },
+      { href: '/objections',     label: 'คำคัดค้าน',         tag: 'ม.32' },
+      { href: '/awareness-report', label: 'รายงานการรับทราบ', tag: 'ม.23' },
+      { href: '/articles',       label: 'บทความให้ความรู้',  tag: 'AI' },
+    ],
+  },
+  {
+    group: 'ความเสี่ยงและมาตรการ',
+    items: [
+      { href: '/risks',          label: 'ทะเบียนความเสี่ยง', tag: '27005' },
+      { href: '/isms',           label: 'มาตรการ ISMS (SoA)', tag: '27001' },
+      { href: '/breach',         label: 'Data Breach',       tag: 'ม.37' },
+    ],
+  },
+  {
+    group: 'ตรวจสอบและรายงาน',
+    items: [
+      { href: '/compliance-check', label: 'ตรวจการปฏิบัติตาม กม.', tag: 'AI' },
+      { href: '/audit',          label: 'Audit Trail',       tag: 'ม.37' },
+      { href: '/reports',        label: 'รายงาน',            tag: null },
+      { href: '/help',           label: 'คู่มือการใช้งาน',   tag: null },
+    ],
+  },
 ]
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -55,30 +84,42 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Nav */}
         {/* min-h-0 จำเป็นกับ flex item เพราะค่าตั้งต้น min-height:auto ทำให้เมนูดันความสูงจนล้นแทนที่จะเลื่อน */}
-        <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-px">
-          {nav.map((item) => {
-            const active = path.startsWith(item.href)
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex items-center justify-between px-3 py-2 rounded text-[13px] transition-colors"
-                style={{
-                  color: active ? 'var(--text)' : 'var(--text-muted)',
-                  background: active ? 'var(--bg-subtle)' : 'transparent',
-                  fontWeight: active ? 600 : 400,
-                  borderLeft: active ? '2px solid var(--accent)' : '2px solid transparent',
-                }}
+        <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-3">
+          {nav.map((section, si) => (
+            <div key={section.group} style={{ marginTop: si === 0 ? 0 : '14px' }}>
+              <p
+                className="px-3 pb-1.5 text-[9px] font-bold uppercase"
+                style={{ color: 'var(--text-faint)', letterSpacing: '0.12em' }}
               >
-                <span>{item.label}</span>
-                {item.tag && (
-                  <span className="text-[10px] font-mono" style={{ color: active ? 'var(--accent)' : 'var(--text-faint)' }}>
-                    {item.tag}
-                  </span>
-                )}
-              </Link>
-            )
-          })}
+                {section.group}
+              </p>
+              <div className="space-y-px">
+                {section.items.map((item) => {
+                  const active = path.startsWith(item.href)
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex items-center justify-between px-3 py-2 rounded text-[13px] transition-colors"
+                      style={{
+                        color: active ? 'var(--text)' : 'var(--text-muted)',
+                        background: active ? 'var(--bg-subtle)' : 'transparent',
+                        fontWeight: active ? 600 : 400,
+                        borderLeft: active ? '2px solid var(--accent)' : '2px solid transparent',
+                      }}
+                    >
+                      <span>{item.label}</span>
+                      {item.tag && (
+                        <span className="text-[10px] font-mono" style={{ color: active ? 'var(--accent)' : 'var(--text-faint)' }}>
+                          {item.tag}
+                        </span>
+                      )}
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         {/* User */}
