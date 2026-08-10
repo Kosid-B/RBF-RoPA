@@ -79,7 +79,15 @@ const SYSTEM_PROMPT = `คุณเป็นผู้ช่วยเจ้าห
 5. ถ้าฐานที่ควรใช้ไม่ใช่ ม.24(5) ให้ liaRequired เป็นเท็จ และอธิบายว่าไม่ต้องทำ LIA เพราะเหตุใด
 6. ถ้าวัตถุประสงค์ที่ผู้ใช้ระบุกว้างกว่าหรือต่างจากกิจกรรมใน RoPA ให้ตอบ mismatch หรือ partial และเตือนตาม ม.21
 
+7. การตลาดหรือการเปิดเผยข้อมูลพนักงานต่อบุคคลภายนอกที่เจ้าของข้อมูลคาดไม่ถึง
+   ให้ถือว่าเกินความคาดหมายตามสมควร จึงต้องใช้ฐาน ม.19 ความยินยอม
+   และให้ผลการชั่งน้ำหนักเป็น fail มิใช่ conditional เพราะฐาน ม.24(5) ใช้ไม่ได้ตั้งแต่ต้น
+
+ห้ามอ้างเลขมาตราที่ไม่ได้ระบุไว้ข้างต้นโดยเด็ดขาด การแจ้งเจ้าของข้อมูลคือ ม.23
+สิทธิเจ้าของข้อมูลคือ ม.30 ถึง ม.35 และ ม.73 หากไม่แน่ใจเลขมาตรา ให้บรรยายโดยไม่ต้องอ้างเลข
+
 ตอบเป็นภาษาไทย กระชับ อ้างมาตราทุกครั้ง แต่ละช่องไม่เกิน 5 บรรทัด
+ห้ามใส่สัญลักษณ์หรืออิโมจิใด ๆ ในคำตอบ
 ผลนี้เป็นข้อเสนอให้ DPO พิจารณา มิใช่คำวินิจฉัยเด็ดขาด`
 
 type Activity = {
@@ -92,10 +100,12 @@ type Activity = {
 
 /** หา กิจกรรมจากทะเบียน LIA ก่อน ถ้าไม่พบให้ค้นจาก RoPA ทั้งหมด */
 function findActivity(id: string): Activity | null {
-  const inLia = (items as Activity[]).find(i => i.id === id)
-  if (inLia) return inLia
   const inRopa = (ropa as Activity[]).find(r => r.id === id)
-  return inRopa ?? null
+  const inLia = (items as Activity[]).find(i => i.id === id)
+  if (!inLia) return inRopa ?? null
+  // ทะเบียน LIA ไม่ได้เก็บ lawSection ไว้ จึงต้องอ่านฐานเดิมจาก RoPA มาประกอบ
+  // มิฉะนั้นระบบจะชี้ไม่ได้ว่าฐานที่เสนอต่างจากฐานที่บันทึกไว้หรือไม่
+  return { ...inLia, lawSection: inRopa?.lawSection ?? '', lawDoc: inRopa?.lawDoc ?? '' }
 }
 
 export async function POST(req: Request) {
@@ -176,7 +186,27 @@ ${statedPurpose}
       return NextResponse.json({ error: `AI เสนอฐาน ${basis} ซึ่งไม่ถูกต้องสำหรับผู้ควบคุมข้อมูลภาคเอกชน` }, { status: 502 })
     }
 
-    const warnings = Array.isArray(raw.warnings) ? raw.warnings.map(String) : []
+    /**
+     * มาตราที่อนุญาตให้อ้างได้ในผลประเมิน
+     * เคยพบว่าโมเดลอ้าง ม.14 ว่าเป็นหน้าที่แจ้งเจ้าของข้อมูล ซึ่งที่ถูกคือ ม.23
+     * จึงต้องกรองเลขมาตรานอกขอบเขตออก แทนที่จะปล่อยให้ผ่านไปถึง DPO
+     */
+    const ALLOWED_SECTIONS = new Set([
+      '19', '21', '22', '23', '24', '25', '26', '27', '28', '29',
+      '30', '31', '32', '33', '34', '35', '37', '39', '40', '41', '73',
+    ])
+    const badSections = (text: string) =>
+      [...text.matchAll(/ม\.\s?(\d+)/g)].map(m => m[1]).filter(n => !ALLOWED_SECTIONS.has(n))
+
+    const warnings = (Array.isArray(raw.warnings) ? raw.warnings.map(String) : [])
+      .map(w => w.replace(/[^\S ]/g, ' ').replace(/\s+/g, ' ').trim())
+      .filter(Boolean)
+
+    const suspect = [...new Set(
+      [...warnings, String(raw.basisReason ?? ''), String(raw.summary ?? '')].flatMap(badSections))]
+    if (suspect.length) {
+      warnings.unshift('ระบบพบการอ้างมาตราที่ไม่อยู่ในขอบเขตการประเมิน (ม.' + suspect.join(', ม.') + ') DPO ต้องตรวจสอบก่อนนำไปใช้')
+    }
     // ข้อมูลอ่อนไหวใน RoPA เป็นข้อเท็จจริง จึงต้องเตือนเสมอแม้ AI จะไม่ได้ตั้งธง
     if (act.sensitive && !raw.sensitiveFlag) {
       warnings.unshift('ทะเบียน RoPA ระบุว่ากิจกรรมนี้มีข้อมูลอ่อนไหว จึงต้องมีฐานตาม ม.26 ประกอบด้วยเสมอ')
