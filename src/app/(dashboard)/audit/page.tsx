@@ -9,6 +9,7 @@ const ACTION_LABEL: Record<string, string> = {
   'ropa.assess':      'ประเมินกิจกรรมจากเอกสาร',
   'lawbasis.review':  'ทบทวนฐานกฎหมาย',
   'lia.stage_change': 'เปลี่ยนสถานะ LIA',
+  'lia.ai_assess':    'ประเมิน LIA ด้วย AI',
   'lia.approve':      'อนุมัติ LIA',
   'export.download':  'ส่งออกข้อมูล',
 }
@@ -19,6 +20,7 @@ const ACTION_COLOR: Record<string, string> = {
   'ropa.assess':      '#1d4ed8',
   'lawbasis.review':  '#6b21a8',
   'lia.stage_change': '#0f766e',
+  'lia.ai_assess':    '#7c3aed',
   'lia.approve':      '#166534',
   'export.download':  '#5a5a5a',
 }

@@ -47,9 +47,39 @@ interface Item {
   retention: string; securityMeasures: string
   sensitive: boolean; sensitiveType: string
 }
+interface Assessment {
+  statedPurpose: string
+  purposeAlignment: 'aligned' | 'partial' | 'mismatch'
+  purposeFinding: string
+  recommendedBasis: string; basisReason: string; currentBasis: string
+  liaRequired: boolean; sensitiveFlag: boolean
+  purposeTest: string; necessityTest: string; balancingTest: string
+  balancingOutcome: 'pass' | 'conditional' | 'fail'
+  safeguards: string[]; objectionChannel: string
+  dataMinimisation: string; warnings: string[]; summary: string
+  by: string; at: string; model: string
+}
 interface Record_ {
   id: string; stage: Stage; safeguards: string[]
   objectionChannel: string; note: string; by: string; at: string; reviewDue: string
+  assessment?: Assessment
+}
+
+const ALIGN_LABEL: Record<Assessment['purposeAlignment'], string> = {
+  aligned:  'วัตถุประสงค์สอดคล้องกับกิจกรรมและประเภทข้อมูล',
+  partial:  'สอดคล้องบางส่วน — ต้องปรับถ้อยคำหรือลดข้อมูลที่เก็บ',
+  mismatch: 'ไม่สอดคล้อง — เสี่ยงใช้นอกวัตถุประสงค์ตาม ม.21',
+}
+const ALIGN_COLOR: Record<Assessment['purposeAlignment'], string> = {
+  aligned: '#166534', partial: '#92400e', mismatch: '#cc1e1e',
+}
+const OUTCOME_LABEL: Record<Assessment['balancingOutcome'], string> = {
+  pass:        'ผ่านการชั่งน้ำหนัก',
+  conditional: 'ผ่านโดยมีเงื่อนไข — ต้องติดตั้งมาตรการเพิ่ม',
+  fail:        'ไม่ผ่าน — ต้องเปลี่ยนฐานหรือยุติกิจกรรม',
+}
+const OUTCOME_COLOR: Record<Assessment['balancingOutcome'], string> = {
+  pass: '#166534', conditional: '#92400e', fail: '#cc1e1e',
 }
 
 export default function LiaPage() {
@@ -67,6 +97,11 @@ export default function LiaPage() {
   const [channel, setChannel] = useState('')
   const [note, setNote] = useState('')
   const [reviewDue, setReviewDue] = useState('')
+
+  // การประเมินด้วย AI — วัตถุประสงค์ที่ผู้ใช้กำหนดเป็นตัวตั้งของการพิจารณาฐาน
+  const [purpose, setPurpose] = useState('')
+  const [assessing, setAssessing] = useState(false)
+  const [assessment, setAssessment] = useState<Assessment | null>(null)
 
   useEffect(() => {
     fetch('/api/lia')
@@ -96,7 +131,38 @@ export default function LiaPage() {
     setChannel(r?.objectionChannel ?? '')
     setNote(r?.note ?? '')
     setReviewDue(r?.reviewDue ?? '')
+    setAssessment(r?.assessment ?? null)
+    setPurpose(r?.assessment?.statedPurpose ?? items.find(i => i.id === id)?.purpose ?? '')
     setError('')
+  }
+
+  /** สั่ง AI ประเมินฐานกฎหมายและการทดสอบสามขั้น โดยอ้างอิงข้อมูลจาก RoPA */
+  async function runAssess() {
+    if (!open) return
+    setAssessing(true); setError('')
+    try {
+      const res = await fetch('/api/agent/lia-assess', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: open, purpose }),
+      })
+      const d = await res.json()
+      if (!res.ok) { setError(d.error ?? 'ประเมินไม่สำเร็จ'); return }
+      setAssessment(d.assessment)
+      setRecords(p => ({ ...p, [open]: d.stored ?? p[open] }))
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setAssessing(false)
+    }
+  }
+
+  /** นำมาตรการที่ AI เสนอมาเติมในฟอร์ม โดยไม่ลบสิ่งที่ DPO เลือกไว้แล้ว */
+  function applySuggestion() {
+    if (!assessment) return
+    setSafeguards(p => [...new Set([...p, ...assessment.safeguards])])
+    if (!channel.trim()) setChannel(assessment.objectionChannel)
+    if (!note.trim()) setNote(assessment.summary)
   }
 
   async function save(stage: Stage) {
@@ -231,6 +297,155 @@ export default function LiaPage() {
               </div>
             </div>
           )}
+
+          {/* ประเมินฐานกฎหมายด้วย AI จากวัตถุประสงค์ที่ผู้ใช้กำหนด */}
+          <div className="px-5 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
+            <div className="flex items-baseline justify-between mb-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>
+                วัตถุประสงค์การประมวลผลที่ต้องการพิจารณา
+              </p>
+              <span className="text-[9px] font-mono" style={{ color: 'var(--text-faint)' }}>ม.19 · ม.21 · ม.24 · ม.26</span>
+            </div>
+            <textarea
+              value={purpose}
+              onChange={e => setPurpose(e.target.value)}
+              disabled={!canEdit}
+              rows={2}
+              placeholder="ระบุวัตถุประสงค์ที่ต้องการใช้ข้อมูล ระบบจะตรวจว่าฐานกฎหมายที่ควรใช้คือฐานใด และสอดคล้องกับข้อมูลที่เก็บจริงหรือไม่"
+              className="sw-input" style={{ fontSize: '12px', resize: 'vertical' }}
+            />
+            {canEdit && (
+              <div className="flex items-center gap-2 mt-2">
+                <button
+                  onClick={runAssess}
+                  disabled={assessing || !purpose.trim()}
+                  className="px-3.5 py-1.5 text-[11.5px] font-bold disabled:opacity-40"
+                  style={{ background: 'var(--text)', color: 'var(--bg)' }}>
+                  {assessing ? 'กำลังประเมิน…' : 'ให้ AI ประเมินฐานกฎหมาย'}
+                </button>
+                {assessment && (
+                  <button onClick={applySuggestion}
+                    className="px-3 py-1.5 text-[11px] font-semibold"
+                    style={{ border: '1px solid var(--border-mid)', color: 'var(--text-muted)' }}>
+                    นำมาตรการที่เสนอมาเติมในฟอร์ม
+                  </button>
+                )}
+                <span className="text-[10px] ml-auto" style={{ color: 'var(--text-faint)' }}>
+                  เทียบกับข้อมูลจริงในทะเบียน RoPA
+                </span>
+              </div>
+            )}
+
+            {assessment && (
+              <div className="mt-4">
+                <div className="grid grid-cols-2 gap-3 mb-3">
+                  <div style={{ border: '1px solid var(--border)', padding: '10px 12px' }}>
+                    <p className="text-[9px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-faint)' }}>
+                      ฐานที่ควรใช้
+                    </p>
+                    <p className="text-[15px] font-bold" style={{ color: 'var(--text)' }}>
+                      {assessment.recommendedBasis}
+                      {assessment.currentBasis && assessment.currentBasis !== assessment.recommendedBasis && (
+                        <span className="text-[11px] font-normal ml-2" style={{ color: '#cc1e1e' }}>
+                          เดิมบันทึกเป็น {assessment.currentBasis}
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                      {assessment.basisReason}
+                    </p>
+                  </div>
+                  <div style={{ border: '1px solid var(--border)', padding: '10px 12px' }}>
+                    <p className="text-[9px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-faint)' }}>
+                      ความสอดคล้องของวัตถุประสงค์
+                    </p>
+                    <p className="text-[12.5px] font-bold" style={{ color: ALIGN_COLOR[assessment.purposeAlignment] }}>
+                      {ALIGN_LABEL[assessment.purposeAlignment]}
+                    </p>
+                    <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                      {assessment.purposeFinding}
+                    </p>
+                  </div>
+                </div>
+
+                {!assessment.liaRequired ? (
+                  <div className="sw-alert sw-alert-info text-[11px] mb-3">
+                    วัตถุประสงค์นี้ควรใช้ฐาน {assessment.recommendedBasis} จึงไม่ต้องจัดทำ LIA
+                    เพราะการประเมินประโยชน์โดยชอบด้วยกฎหมายใช้กับฐาน ม.24(5) เท่านั้น
+                    หากยืนยันตามนี้ ให้แก้ฐานในทะเบียน RoPA แล้วถอนกิจกรรมออกจากทะเบียน LIA
+                  </div>
+                ) : (
+                  <div className="mb-3" style={{ border: '1px solid var(--border)' }}>
+                    <p className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider"
+                      style={{ color: 'var(--text-muted)', background: 'var(--bg-subtle)', borderBottom: '1px solid var(--border)' }}>
+                      การทดสอบสามขั้นตาม ม.24(5)
+                    </p>
+                    {([
+                      ['1. ทดสอบวัตถุประสงค์ (Purpose Test)', assessment.purposeTest],
+                      ['2. ทดสอบความจำเป็น (Necessity Test)', assessment.necessityTest],
+                      ['3. ชั่งน้ำหนักกับสิทธิเจ้าของข้อมูล (Balancing Test)', assessment.balancingTest],
+                    ] as [string, string][]).map(([k, v]) => (
+                      <div key={k} className="px-3 py-2.5" style={{ borderBottom: '1px solid var(--border)' }}>
+                        <p className="text-[10.5px] font-bold mb-0.5" style={{ color: 'var(--text)' }}>{k}</p>
+                        <p className="text-[11.5px]" style={{ color: 'var(--text-muted)', lineHeight: 1.65 }}>{v}</p>
+                      </div>
+                    ))}
+                    <p className="px-3 py-2 text-[12px] font-bold"
+                      style={{ color: OUTCOME_COLOR[assessment.balancingOutcome] }}>
+                      ผลการชั่งน้ำหนัก: {OUTCOME_LABEL[assessment.balancingOutcome]}
+                    </p>
+                  </div>
+                )}
+
+                {assessment.sensitiveFlag && (
+                  <div className="sw-alert sw-alert-danger text-[11px] mb-3">
+                    กิจกรรมนี้เกี่ยวข้องกับข้อมูลอ่อนไหว ฐานตาม ม.24 เพียงลำพังใช้ไม่ได้ ต้องมีฐานตาม ม.26 ประกอบ
+                  </div>
+                )}
+
+                {assessment.warnings.length > 0 && (
+                  <div className="mb-3" style={{ border: '1px solid var(--border)', padding: '10px 12px' }}>
+                    <p className="text-[9px] font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-faint)' }}>
+                      ข้อควรระวัง
+                    </p>
+                    <ul className="text-[11.5px]" style={{ color: 'var(--text)', lineHeight: 1.7 }}>
+                      {assessment.warnings.map((w, i) => <li key={i}>· {w}</li>)}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-2 gap-3 mb-2">
+                  <div>
+                    <p className="text-[9px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-faint)' }}>
+                      มาตรการคุ้มครองที่เสนอ
+                    </p>
+                    <ul className="text-[11.5px]" style={{ color: 'var(--text)', lineHeight: 1.7 }}>
+                      {assessment.safeguards.map((x, i) => <li key={i}>· {x}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-[9px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-faint)' }}>
+                      การเก็บเท่าที่จำเป็น ม.22
+                    </p>
+                    <p className="text-[11.5px]" style={{ color: 'var(--text)', lineHeight: 1.65 }}>
+                      {assessment.dataMinimisation}
+                    </p>
+                    <p className="text-[9px] font-bold uppercase tracking-wider mt-2.5 mb-1" style={{ color: 'var(--text-faint)' }}>
+                      ช่องทางคัดค้าน ม.32 ที่เสนอ
+                    </p>
+                    <p className="text-[11.5px]" style={{ color: 'var(--text)', lineHeight: 1.65 }}>
+                      {assessment.objectionChannel}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-[10px] mt-2" style={{ color: 'var(--text-faint)', lineHeight: 1.6 }}>
+                  ประเมินโดย {assessment.model} · สั่งโดย {assessment.by} · {new Date(assessment.at).toLocaleString('th-TH')} ·
+                  ผลนี้เป็นข้อเสนอของระบบ การตัดสินใจเป็นอำนาจของ DPO ตาม ม.41
+                </p>
+              </div>
+            )}
+          </div>
 
           <div className="px-5 py-4">
             <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>

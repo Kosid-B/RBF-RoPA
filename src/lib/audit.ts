@@ -24,6 +24,7 @@ export type AuditAction =
   | 'ropa.assess'
   | 'lawbasis.review'
   | 'lia.stage_change'
+  | 'lia.ai_assess'
   | 'lia.approve'
   | 'compliance.check'
   | 'roster.import'
@@ -92,6 +93,7 @@ export const ACTION_LABEL: Record<AuditAction, string> = {
   'ropa.assess':      'ประเมินกิจกรรมจากเอกสาร',
   'lawbasis.review':  'ทบทวนฐานกฎหมาย',
   'lia.stage_change': 'เปลี่ยนสถานะ LIA',
+  'lia.ai_assess':    'ประเมิน LIA ด้วย AI',
   'lia.approve':      'อนุมัติ LIA',
   'compliance.check': 'ตรวจการปฏิบัติตามกฎหมาย',
   'roster.import':    'นำเข้าทะเบียนพนักงาน',

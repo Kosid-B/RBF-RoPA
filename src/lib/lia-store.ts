@@ -32,6 +32,34 @@ export const STAGE_HINT: Record<LiaStage, string> = {
   active:    'ผ่านการอนุมัติ ต้องทบทวนใหม่ทุกปีหรือเมื่อกิจกรรมเปลี่ยนแปลงอย่างมีนัยสำคัญ',
 }
 
+/**
+ * ผลการประเมินของ AI Agent — ข้อเสนอ มิใช่คำวินิจฉัย
+ * เก็บแยกจากช่องที่ DPO กรอกเอง เพื่อให้ตรวจสอบย้อนหลังได้ว่าอะไรมาจากระบบ อะไรมาจากคน
+ */
+export interface LiaAssessment {
+  /** วัตถุประสงค์ที่ผู้ใช้กำหนด ซึ่งใช้เป็นตัวตั้งของการพิจารณาฐาน */
+  statedPurpose: string
+  purposeAlignment: 'aligned' | 'partial' | 'mismatch'
+  purposeFinding: string
+  recommendedBasis: string
+  basisReason: string
+  currentBasis: string
+  liaRequired: boolean
+  sensitiveFlag: boolean
+  purposeTest: string
+  necessityTest: string
+  balancingTest: string
+  balancingOutcome: 'pass' | 'conditional' | 'fail'
+  safeguards: string[]
+  objectionChannel: string
+  dataMinimisation: string
+  warnings: string[]
+  summary: string
+  by: string
+  at: string
+  model: string
+}
+
 export interface LiaRecord {
   id: string
   stage: LiaStage
@@ -44,6 +72,8 @@ export interface LiaRecord {
   at: string
   /** กำหนดทบทวนครั้งถัดไป — LIA ต้องทบทวนตามสถานะเทคโนโลยีที่เปลี่ยนไป */
   reviewDue: string
+  /** ผลการประเมินล่าสุดของ AI Agent ถ้ามี */
+  assessment?: LiaAssessment
 }
 
 const KEY = 'lia:records'
@@ -80,8 +110,32 @@ export async function setLiaRecord(
     objectionChannel: patch.objectionChannel ?? existing?.objectionChannel ?? '',
     note: patch.note ?? existing?.note ?? '',
     reviewDue: patch.reviewDue ?? existing?.reviewDue ?? '',
+    assessment: patch.assessment ?? existing?.assessment,
     by,
     at: new Date().toISOString(),
+  }
+  await redis.hset(KEY, { [id]: JSON.stringify(record) })
+  return record
+}
+
+/**
+ * บันทึกผลการประเมินของ AI โดยไม่แตะสถานะและช่องที่ DPO กรอกไว้
+ * การประเมินใหม่ต้องไม่ผลักกิจกรรมข้ามขั้นตอนเอง เพราะการอนุมัติเป็นอำนาจของ DPO ตาม ม.41
+ */
+export async function setLiaAssessment(id: string, assessment: LiaAssessment): Promise<LiaRecord | null> {
+  const redis = getRedisClient()
+  if (!redis) return null
+  const existing = (await getLiaRecords())[id]
+  const record: LiaRecord = {
+    id,
+    stage: existing?.stage ?? 'backlog',
+    safeguards: existing?.safeguards ?? [],
+    objectionChannel: existing?.objectionChannel ?? '',
+    note: existing?.note ?? '',
+    reviewDue: existing?.reviewDue ?? '',
+    assessment,
+    by: existing?.by ?? assessment.by,
+    at: existing?.at ?? assessment.at,
   }
   await redis.hset(KEY, { [id]: JSON.stringify(record) })
   return record
