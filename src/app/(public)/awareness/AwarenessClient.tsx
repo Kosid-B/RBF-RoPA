@@ -176,7 +176,7 @@ export default function AwarenessClient({ noticeHtmlHref }: { noticeHtmlHref: st
 
         <form onSubmit={verify} style={{ maxWidth: '460px' }}>
           <label className="block text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-faint)' }}>
-            อีเมลบริษัท หรือเบอร์โทรศัพท์
+            อีเมลบริษัท หรือรหัสพนักงาน
           </label>
           <input
             value={identifier}
@@ -204,7 +204,7 @@ export default function AwarenessClient({ noticeHtmlHref }: { noticeHtmlHref: st
             <li>— บริษัทบันทึกว่าท่านเปิดอ่านประกาศนี้เมื่อใด อ่านนานเท่าใด และกดรับทราบหรือยัง</li>
             <li>— วัตถุประสงค์: เป็นหลักฐานว่าบริษัทได้แจ้งท่านตาม ม.23 แล้ว และใช้ประเมินความเข้าใจ PDPA ในภาพรวม</li>
             <li>— ฐานกฎหมาย: ม.24(5) ประโยชน์โดยชอบด้วยกฎหมาย ท่านคัดค้านได้ตาม ม.32 โดยแจ้ง DPO</li>
-            <li>— <span style={{ color: 'var(--text)', fontWeight: 600 }}>อีเมลและเบอร์โทรศัพท์ที่ท่านกรอกไม่ถูกบันทึกไว้</span> ระบบแปลงเป็นค่าอ้างอิงที่ย้อนกลับไม่ได้เพื่อใช้เทียบกับทะเบียนเท่านั้น</li>
+            <li>— <span style={{ color: 'var(--text)', fontWeight: 600 }}>อีเมลและรหัสพนักงานที่ท่านกรอกไม่ถูกบันทึกไว้</span> ระบบแปลงเป็นค่าอ้างอิงที่ย้อนกลับไม่ได้เพื่อใช้เทียบกับทะเบียนเท่านั้น</li>
             <li>— ไม่มีการเก็บหมายเลขไอพีหรือข้อมูลอุปกรณ์</li>
           </ul>
         </div>

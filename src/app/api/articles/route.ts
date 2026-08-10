@@ -50,7 +50,7 @@ export async function POST(req: Request) {
   const idHash = verifyToken(body.token ?? '')
   if (!idHash) {
     return NextResponse.json(
-      { ok: false, error: 'กรุณายืนยันตัวตนด้วยอีเมลหรือเบอร์โทรศัพท์ก่อนให้คะแนน' },
+      { ok: false, error: 'กรุณายืนยันตัวตนด้วยอีเมลบริษัทหรือรหัสพนักงานก่อนให้คะแนน' },
       { status: 401 })
   }
   if (!body.articleId || !body.stars) {

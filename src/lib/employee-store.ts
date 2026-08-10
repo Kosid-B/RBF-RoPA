@@ -18,20 +18,26 @@ function secret(): string {
   return process.env.NEXTAUTH_SECRET ?? 'rbf-pdpa-fallback-secret'
 }
 
-/** ทำให้ตัวระบุอยู่ในรูปแบบเดียวกันก่อนแฮช */
-export function normaliseIdentifier(raw: string): { kind: 'email' | 'phone' | null; value: string } {
-  const s = raw.trim().toLowerCase()
+/**
+ * ทำให้ตัวระบุอยู่ในรูปแบบเดียวกันก่อนแฮช
+ *
+ * ใช้อีเมลบริษัทหรือรหัสพนักงาน มิใช่เบอร์โทรศัพท์
+ * เบอร์โทรศัพท์เป็นข้อมูลส่วนบุคคลที่ใช้ติดต่อผู้ถือได้โดยตรงและติดตัวไปแม้พ้นสภาพ
+ * ส่วนรหัสพนักงานเป็นตัวระบุที่บริษัทออกให้เพื่อการนี้อยู่แล้ว
+ * จึงเป็นตัวเลือกที่กระทบสิทธิน้อยกว่าตามหลักเก็บเท่าที่จำเป็น ม.22
+ */
+export function normaliseIdentifier(raw: string): { kind: 'email' | 'empcode' | null; value: string } {
+  const s = raw.trim()
   if (!s) return { kind: null, value: '' }
 
   if (s.includes('@')) {
-    return { kind: 'email', value: s }
+    return { kind: 'email', value: s.toLowerCase() }
   }
 
-  // เบอร์โทรศัพท์ — ตัดอักขระที่ไม่ใช่ตัวเลข แล้วแปลงรูปแบบสากลเป็นรูปแบบในประเทศ
-  let digits = s.replace(/\D/g, '')
-  if (digits.startsWith('66') && digits.length >= 11) digits = '0' + digits.slice(2)
-  if (digits.length < 9 || digits.length > 10) return { kind: null, value: '' }
-  return { kind: 'phone', value: digits }
+  // รหัสพนักงาน — ตัดช่องว่างและอักขระคั่น แล้วทำให้เป็นตัวพิมพ์ใหญ่เพื่อให้เทียบได้เสมอ
+  const code = s.toUpperCase().replace(/[\s._]/g, '')
+  if (!/^[A-Z0-9][A-Z0-9\-/]{2,19}$/.test(code)) return { kind: null, value: '' }
+  return { kind: 'empcode', value: code }
 }
 
 export function hashIdentifier(normalised: string): string {

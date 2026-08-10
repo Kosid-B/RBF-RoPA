@@ -359,13 +359,13 @@ export default function LandingDashboard({ depts, basisOrder }: { depts: DeptRow
                   <form onSubmit={verify}>
                     <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '8px', lineHeight: 1.6 }}>
                       พนักงาน RBF ให้คะแนนบทความได้โดยไม่ต้องเข้าสู่ระบบ
-                      เพียงยืนยันด้วยอีเมลบริษัทหรือเบอร์โทรศัพท์
+                      เพียงยืนยันด้วยอีเมลบริษัทหรือรหัสพนักงาน
                     </p>
                     <div className="flex gap-2">
                       <input
                         value={identifier}
                         onChange={e => setIdentifier(e.target.value)}
-                        placeholder="อีเมลบริษัท หรือเบอร์โทรศัพท์"
+                        placeholder="อีเมลบริษัท หรือรหัสพนักงาน"
                         style={{
                           flex: 1, padding: '9px 12px', fontSize: '0.8125rem',
                           border: '1px solid var(--border-mid)', background: 'var(--bg)',
@@ -388,7 +388,7 @@ export default function LandingDashboard({ depts, basisOrder }: { depts: DeptRow
                       </p>
                     )}
                     <p style={{ fontSize: '0.6875rem', color: 'var(--text-faint)', marginTop: '8px', lineHeight: 1.6 }}>
-                      อีเมลและเบอร์โทรที่กรอกไม่ถูกบันทึก ระบบแปลงเป็นค่าอ้างอิงที่ย้อนกลับไม่ได้เพื่อเทียบกับทะเบียนพนักงานและกันการให้คะแนนซ้ำเท่านั้น ·
+                      อีเมลและรหัสพนักงานที่กรอกไม่ถูกบันทึก ระบบแปลงเป็นค่าอ้างอิงที่ย้อนกลับไม่ได้เพื่อเทียบกับทะเบียนพนักงานและกันการให้คะแนนซ้ำเท่านั้น ·
                       คะแนนที่ให้ไม่ระบุว่าเป็นของผู้ใด · ฐาน ม.24(5) คัดค้านได้ตาม ม.32
                     </p>
                   </form>

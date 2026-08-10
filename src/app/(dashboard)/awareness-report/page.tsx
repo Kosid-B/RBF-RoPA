@@ -146,12 +146,12 @@ export default function AwarenessReportPage() {
         </summary>
         <div className="px-4 py-4">
           <p className="text-[11.5px] mb-2" style={{ color: 'var(--text-muted)', lineHeight: 1.65 }}>
-            วางข้อมูลทีละบรรทัด รูปแบบ <span className="font-mono">อีเมลหรือเบอร์โทร,ชื่อ-นามสกุล,แผนก</span>
+            วางข้อมูลทีละบรรทัด รูปแบบ <span className="font-mono">อีเมลหรือรหัสพนักงาน,ชื่อ-นามสกุล,แผนก</span>
             {' '}รองรับเบอร์ทั้งรูปแบบ 0812345678 และ +66812345678
           </p>
           <div className="sw-alert sw-alert-info text-[11px] mb-3">
-            ระบบเก็บเฉพาะค่าอ้างอิงที่แปลงจากอีเมลหรือเบอร์โทรแล้วย้อนกลับไม่ได้ พร้อมชื่อและแผนก
-            อีเมลและเบอร์โทรฉบับจริงไม่ถูกบันทึกลงฐานข้อมูล ตามหลักเก็บเท่าที่จำเป็น ม.22
+            ระบบเก็บเฉพาะค่าอ้างอิงที่แปลงจากอีเมลหรือรหัสพนักงานแล้วย้อนกลับไม่ได้ พร้อมชื่อและแผนก
+            อีเมลและรหัสพนักงานฉบับจริงไม่ถูกบันทึกลงฐานข้อมูล ตามหลักเก็บเท่าที่จำเป็น ม.22
           </div>
           <textarea value={csv} onChange={e => setCsv(e.target.value)} rows={6} className="sw-input mb-2"
             style={{ fontSize: '12px', fontFamily: 'monospace', resize: 'vertical' }}

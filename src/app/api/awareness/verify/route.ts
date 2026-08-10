@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 /**
- * ยืนยันว่าเป็นพนักงานบริษัทจากอีเมลหรือเบอร์โทรศัพท์
+ * ยืนยันว่าเป็นพนักงานบริษัทจากอีเมลบริษัทหรือรหัสพนักงาน
  * ตัวระบุที่กรอกเข้ามาถูกแฮชเพื่อเทียบเท่านั้น ไม่ถูกบันทึกลงที่ใด
  */
 export async function POST(req: Request) {
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const subject = (body.subject ?? 'employee').trim()
 
   if (!identifier) {
-    return NextResponse.json({ ok: false, error: 'กรุณากรอกอีเมลหรือเบอร์โทรศัพท์' }, { status: 400 })
+    return NextResponse.json({ ok: false, error: 'กรุณากรอกอีเมลบริษัทหรือรหัสพนักงาน' }, { status: 400 })
   }
 
   const found = await findEmployee(identifier)
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   if (!found.ok) {
     if (found.reason === 'format') {
       return NextResponse.json(
-        { ok: false, error: 'รูปแบบไม่ถูกต้อง — กรอกอีเมลบริษัท หรือเบอร์โทรศัพท์ 9–10 หลัก' },
+        { ok: false, error: 'รูปแบบไม่ถูกต้อง — กรอกอีเมลบริษัท หรือรหัสพนักงาน 3–20 ตัวอักษร' },
         { status: 400 })
     }
     if (found.reason === 'unavailable') {
