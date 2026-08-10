@@ -18,6 +18,35 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
  */
 const BASES = ['ม.19', 'ม.24(1)', 'ม.24(2)', 'ม.24(3)', 'ม.24(5)', 'ม.24(6)'] as const
 
+/**
+ * หมวดประโยชน์โดยชอบที่มีแนวคำวินิจฉัยรองรับ
+ * ใช้เป็นเกณฑ์ขั้นที่หนึ่งของการทดสอบสามขั้น เพื่อไม่ให้ "ประโยชน์ที่อ้าง" เป็นถ้อยคำลอย ๆ
+ */
+const PURPOSE_CATEGORIES = [
+  'security',      // ความมั่นคงปลอดภัยของเครือข่ายและสารสนเทศ
+  'internal_admin', // การบริหารจัดการภายในองค์กรหรือภายในกลุ่มบริษัท
+  'contract_debt',  // การติดตามหนี้ตามสัญญาที่มีผลบังคับ
+  'asset_protect',  // การปกป้องทรัพย์สินและข้อมูลลับขององค์กร
+  'due_diligence',  // การตรวจสอบคู่ค้าผ่านช่องทางที่ได้รับอนุญาต
+  'other',
+] as const
+
+/**
+ * รูปแบบที่ถือว่าใช้ฐานประโยชน์โดยชอบไม่ได้ตั้งแต่ต้น
+ * ตรวจที่ฝั่งระบบด้วย ไม่พึ่งดุลพินิจของโมเดลอย่างเดียว
+ * เพราะเป็นข้อห้ามเชิงหลักการ มิใช่เรื่องที่แก้ได้ด้วยการเพิ่มมาตรการ
+ */
+const PROHIBITED_PATTERNS: [RegExp, string][] = [
+  [/keylog|บันทึกการกดแป้น|ดักจับการพิมพ์|สอดส่องหน้าจอ|แอบดูหน้าจอ/i,
+    'การสอดส่องการใช้งานของพนักงานในลักษณะดักจับทุกการกระทำ เกินความจำเป็นตาม ม.22 และไม่ผ่านการชั่งน้ำหนัก'],
+  [/ขายข้อมูล|ขายรายชื่อ|ให้เช่าข้อมูล|นายหน้าข้อมูล|data brok/i,
+    'การส่งต่อข้อมูลส่วนบุคคลเพื่อประโยชน์ทางการค้าของบุคคลที่สาม ใช้ฐาน ม.24(5) ไม่ได้ ต้องใช้ความยินยอมตาม ม.19'],
+  [/เผยแพร่สาธารณะ|เปิดเผยต่อสาธารณะ|public directory|เปิดให้ค้นหาได้ทั่วไป/i,
+    'การเปิดเผยข้อมูลส่วนบุคคลต่อสาธารณะโดยไม่จำกัดขอบเขต เกินความคาดหมายตามสมควรของเจ้าของข้อมูล'],
+  [/ติดตามพฤติกรรมข้ามเว็บ|cross-site track|ติดตามข้ามแพลตฟอร์ม|โฆษณาเจาะจงบุคคล/i,
+    'การติดตามพฤติกรรมข้ามระบบโดยไม่มีช่องทางปฏิเสธที่ใช้ได้จริง ต้องใช้ความยินยอมตาม ม.19'],
+]
+
 const tool: Anthropic.Tool = {
   name: 'assess_lia',
   description: 'ประเมินฐานการประมวลผลและการทดสอบสามขั้นของ LIA ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562',
@@ -34,7 +63,13 @@ const tool: Anthropic.Tool = {
       basisReason: { type: 'string', description: 'เหตุผลที่เลือกฐานนี้ และเหตุผลที่ไม่ใช้ฐานอื่นที่ใกล้เคียง' },
       liaRequired: { type: 'boolean', description: 'ต้องจัดทำ LIA หรือไม่ — จำเป็นเมื่อฐานที่ควรใช้คือ ม.24(5) เท่านั้น' },
       sensitiveFlag: { type: 'boolean', description: 'มีข้อมูลอ่อนไหวตาม ม.26 ซึ่งฐาน ม.24 เพียงลำพังใช้ไม่ได้' },
-      purposeTest: { type: 'string', description: 'ขั้นที่ 1 ประโยชน์โดยชอบคืออะไร ใครได้ประโยชน์ ชอบด้วยกฎหมายหรือไม่' },
+      purposeCategory: {
+        type: 'string',
+        enum: [...PURPOSE_CATEGORIES],
+        description: 'หมวดของประโยชน์ที่อ้าง — security ความมั่นคงปลอดภัยสารสนเทศ · internal_admin การบริหารภายใน · contract_debt ติดตามหนี้ตามสัญญา · asset_protect ปกป้องทรัพย์สินและข้อมูลลับ · due_diligence ตรวจสอบคู่ค้า · other อื่น ๆ',
+      },
+      purposeTest: { type: 'string', description: 'ขั้นที่ 1 ประโยชน์โดยชอบคืออะไร ใครได้ประโยชน์ ชอบด้วยกฎหมายหรือไม่ และเหตุใดจึงจัดอยู่ในหมวดที่เลือก' },
+      lessIntrusiveOption: { type: 'string', description: 'วิธีที่กระทบน้อยกว่าซึ่งพิจารณาแล้ว และเหตุผลที่ใช้ไม่ได้ หากไม่มีให้ระบุว่าไม่มีวิธีอื่น' },
       necessityTest: { type: 'string', description: 'ขั้นที่ 2 จำเป็นต้องใช้ข้อมูลนี้หรือไม่ มีวิธีอื่นที่กระทบน้อยกว่าหรือไม่' },
       balancingTest: { type: 'string', description: 'ขั้นที่ 3 ชั่งน้ำหนักกับสิทธิของเจ้าของข้อมูล ความคาดหมายตามสมควร และผลกระทบที่อาจเกิด' },
       balancingOutcome: {
@@ -50,7 +85,7 @@ const tool: Anthropic.Tool = {
     },
     required: [
       'purposeAlignment', 'purposeFinding', 'recommendedBasis', 'basisReason',
-      'liaRequired', 'sensitiveFlag', 'purposeTest', 'necessityTest', 'balancingTest',
+      'liaRequired', 'sensitiveFlag', 'purposeCategory', 'purposeTest', 'lessIntrusiveOption', 'necessityTest', 'balancingTest',
       'balancingOutcome', 'safeguards', 'objectionChannel', 'dataMinimisation', 'warnings', 'summary',
     ],
   },
@@ -75,6 +110,14 @@ const SYSTEM_PROMPT = `คุณเป็นผู้ช่วยเจ้าห
 1. ถ้ามีกฎหมายเฉพาะบังคับให้ทำ ให้ใช้ ม.24(6) ไม่ใช่ ม.24(5)
 2. ถ้าเจ้าของข้อมูลเป็นคู่สัญญาโดยตรงและกิจกรรมเป็นการปฏิบัติตามสัญญานั้น ให้ใช้ ม.24(2)
 3. ฐาน ม.24(5) ใช้กับงานภายในองค์กรที่จำเป็นตามสมควรและอยู่ในความคาดหมาย
+   หมวดที่มีแนวคำวินิจฉัยรองรับ ได้แก่ ความมั่นคงปลอดภัยของเครือข่ายและสารสนเทศ
+   การบริหารจัดการภายในองค์กรหรือภายในกลุ่มบริษัท การติดตามหนี้ตามสัญญาที่มีผลบังคับ
+   การปกป้องทรัพย์สินและข้อมูลลับขององค์กร และการตรวจสอบคู่ค้าผ่านช่องทางที่ได้รับอนุญาต
+   ถ้าจัดเข้าหมวดใดไม่ได้เลย ให้เลือก other และทบทวนว่าฐานนี้เหมาะสมจริงหรือไม่
+
+   รูปแบบที่ใช้ฐานนี้ไม่ได้ตั้งแต่ต้น ให้ผลการชั่งน้ำหนักเป็น fail เสมอ
+   ได้แก่ การดักจับการใช้งานของพนักงานทุกการกระทำ การส่งต่อข้อมูลเพื่อประโยชน์ทางการค้าของบุคคลที่สาม
+   การเปิดเผยต่อสาธารณะโดยไม่จำกัดขอบเขต และการติดตามพฤติกรรมข้ามระบบโดยไม่มีช่องทางปฏิเสธที่ใช้ได้จริง
 4. ถ้าเจ้าของข้อมูลคาดไม่ถึงหรือกระทบสิทธิอย่างมีนัยสำคัญ ให้ผลการชั่งน้ำหนักเป็น conditional หรือ fail
 5. ถ้าฐานที่ควรใช้ไม่ใช่ ม.24(5) ให้ liaRequired เป็นเท็จ และอธิบายว่าไม่ต้องทำ LIA เพราะเหตุใด
 6. ถ้าวัตถุประสงค์ที่ผู้ใช้ระบุกว้างกว่าหรือต่างจากกิจกรรมใน RoPA ให้ตอบ mismatch หรือ partial และเตือนตาม ม.21
@@ -202,6 +245,15 @@ ${statedPurpose}
       .map(w => w.replace(/[^\S ]/g, ' ').replace(/\s+/g, ' ').trim())
       .filter(Boolean)
 
+    /**
+     * ด่านตรวจรูปแบบต้องห้าม — ตรวจจากวัตถุประสงค์ที่ผู้ใช้กรอกโดยตรง
+     * ถ้าเข้าข่าย ให้บังคับผลเป็น fail ไม่ว่าโมเดลจะสรุปอย่างไร
+     */
+    const prohibited = PROHIBITED_PATTERNS
+      .filter(([re]) => re.test(statedPurpose))
+      .map(([, reason]) => reason)
+    warnings.unshift(...prohibited)
+
     const suspect = [...new Set(
       [...warnings, String(raw.basisReason ?? ''), String(raw.summary ?? '')].flatMap(badSections))]
     if (suspect.length) {
@@ -224,7 +276,13 @@ ${statedPurpose}
       purposeTest: String(raw.purposeTest ?? ''),
       necessityTest: String(raw.necessityTest ?? ''),
       balancingTest: String(raw.balancingTest ?? ''),
-      balancingOutcome: String(raw.balancingOutcome ?? 'conditional') as LiaAssessment['balancingOutcome'],
+      purposeCategory: String(raw.purposeCategory ?? 'other'),
+      lessIntrusiveOption: String(raw.lessIntrusiveOption ?? ''),
+      // รูปแบบต้องห้ามเป็นข้อห้ามเชิงหลักการ จึงเขียนทับผลของโมเดลเสมอ
+      balancingOutcome: (prohibited.length
+        ? 'fail'
+        : String(raw.balancingOutcome ?? 'conditional')) as LiaAssessment['balancingOutcome'],
+      prohibitedPattern: prohibited.length > 0,
       safeguards: Array.isArray(raw.safeguards) ? raw.safeguards.map(String) : [],
       objectionChannel: String(raw.objectionChannel ?? ''),
       dataMinimisation: String(raw.dataMinimisation ?? ''),

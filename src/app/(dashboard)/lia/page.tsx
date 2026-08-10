@@ -53,8 +53,10 @@ interface Assessment {
   purposeFinding: string
   recommendedBasis: string; basisReason: string; currentBasis: string
   liaRequired: boolean; sensitiveFlag: boolean
-  purposeTest: string; necessityTest: string; balancingTest: string
+  purposeCategory: string
+  purposeTest: string; lessIntrusiveOption: string; necessityTest: string; balancingTest: string
   balancingOutcome: 'pass' | 'conditional' | 'fail'
+  prohibitedPattern?: boolean
   safeguards: string[]; objectionChannel: string
   dataMinimisation: string; warnings: string[]; summary: string
   by: string; at: string; model: string
@@ -73,6 +75,25 @@ const ALIGN_LABEL: Record<Assessment['purposeAlignment'], string> = {
 const ALIGN_COLOR: Record<Assessment['purposeAlignment'], string> = {
   aligned: '#166534', partial: '#92400e', mismatch: '#cc1e1e',
 }
+const CATEGORY_LABEL: Record<string, string> = {
+  security:      'ความมั่นคงปลอดภัยของเครือข่ายและสารสนเทศ',
+  internal_admin:'การบริหารจัดการภายในองค์กร',
+  contract_debt: 'การติดตามหนี้ตามสัญญาที่มีผลบังคับ',
+  asset_protect: 'การปกป้องทรัพย์สินและข้อมูลลับขององค์กร',
+  due_diligence: 'การตรวจสอบคู่ค้าผ่านช่องทางที่ได้รับอนุญาต',
+  other:         'อื่น ๆ — ไม่เข้าหมวดที่มีแนวคำวินิจฉัยรองรับ',
+}
+
+/** LIA ที่อนุมัติแล้วต้องทบทวนตามสถานะเทคโนโลยีที่เปลี่ยนไป อย่างน้อยปีละครั้ง */
+const REVIEW_INTERVAL_DAYS = 365
+function reviewOverdue(r?: Record_): boolean {
+  if (!r || r.stage !== 'active') return false
+  const stamp = r.assessment?.at ?? r.at
+  if (!stamp) return true
+  const days = (Date.now() - new Date(stamp).getTime()) / 86400000
+  return days > REVIEW_INTERVAL_DAYS
+}
+
 const OUTCOME_LABEL: Record<Assessment['balancingOutcome'], string> = {
   pass:        'ผ่านการชั่งน้ำหนัก',
   conditional: 'ผ่านโดยมีเงื่อนไข — ต้องติดตั้งมาตรการเพิ่ม',
@@ -121,6 +142,11 @@ export default function LiaPage() {
     return c
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown, records])
+
+  const overdueCount = useMemo(
+    () => shown.filter(i => reviewOverdue(records[i.id])).length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [shown, records])
 
   const openItem = items.find(i => i.id === open)
 
@@ -216,6 +242,13 @@ export default function LiaPage() {
         </select>
       </div>
 
+      {overdueCount > 0 && (
+        <div className="sw-alert sw-alert-warn mb-4 text-[12px]">
+          มี {overdueCount} กิจกรรมที่อนุมัติไว้เกินหนึ่งปีแล้วยังไม่ได้ทบทวน —
+          LIA ต้องทบทวนใหม่ตามสถานะเทคโนโลยีที่เปลี่ยนไป และเมื่อกิจกรรมเปลี่ยนแปลงอย่างมีนัยสำคัญ
+        </div>
+      )}
+
       {error && <div className="sw-alert sw-alert-danger mb-4 text-[12px]">{error}</div>}
 
       {/* Kanban */}
@@ -249,6 +282,11 @@ export default function LiaPage() {
                     {i.activity}
                   </p>
                   <p className="text-[9.5px] mt-1" style={{ color: 'var(--text-faint)' }}>{i.dept}</p>
+                  {reviewOverdue(records[i.id]) && (
+                    <p className="text-[9.5px] font-bold mt-1" style={{ color: 'var(--accent)' }}>
+                      เกินกำหนดทบทวนประจำปี
+                    </p>
+                  )}
                 </button>
               ))}
               {counts[s] === 0 && (
@@ -381,8 +419,9 @@ export default function LiaPage() {
                       การทดสอบสามขั้นตาม ม.24(5)
                     </p>
                     {([
-                      ['1. ทดสอบวัตถุประสงค์ (Purpose Test)', assessment.purposeTest],
+                      [`1. ทดสอบวัตถุประสงค์ (Purpose Test) — หมวด: ${CATEGORY_LABEL[assessment.purposeCategory] ?? assessment.purposeCategory}`, assessment.purposeTest],
                       ['2. ทดสอบความจำเป็น (Necessity Test)', assessment.necessityTest],
+                      ['วิธีที่กระทบน้อยกว่าซึ่งพิจารณาแล้ว', assessment.lessIntrusiveOption],
                       ['3. ชั่งน้ำหนักกับสิทธิเจ้าของข้อมูล (Balancing Test)', assessment.balancingTest],
                     ] as [string, string][]).map(([k, v]) => (
                       <div key={k} className="px-3 py-2.5" style={{ borderBottom: '1px solid var(--border)' }}>
@@ -394,6 +433,21 @@ export default function LiaPage() {
                       style={{ color: OUTCOME_COLOR[assessment.balancingOutcome] }}>
                       ผลการชั่งน้ำหนัก: {OUTCOME_LABEL[assessment.balancingOutcome]}
                     </p>
+                  </div>
+                )}
+
+                {assessment.prohibitedPattern && (
+                  <div className="sw-alert sw-alert-danger text-[11px] mb-3">
+                    วัตถุประสงค์นี้เข้าข่ายรูปแบบที่ใช้ฐาน ม.24(5) ไม่ได้ตั้งแต่ต้น
+                    ระบบจึงบังคับผลการชั่งน้ำหนักเป็นไม่ผ่าน การเพิ่มมาตรการคุ้มครองไม่ทำให้ใช้ฐานนี้ได้
+                    ต้องเปลี่ยนไปใช้ความยินยอมตาม ม.19 หรือยุติกิจกรรม
+                  </div>
+                )}
+
+                {assessment.purposeCategory === 'other' && !assessment.prohibitedPattern && (
+                  <div className="sw-alert sw-alert-warn text-[11px] mb-3">
+                    ประโยชน์ที่อ้างไม่เข้าหมวดที่มีแนวคำวินิจฉัยรองรับ DPO ควรทบทวนว่าฐาน ม.24(5) เหมาะสมจริงหรือไม่
+                    ก่อนอนุมัติ เพราะภาระการพิสูจน์อยู่ที่ผู้ควบคุมข้อมูล
                   </div>
                 )}
 

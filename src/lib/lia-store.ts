@@ -46,10 +46,16 @@ export interface LiaAssessment {
   currentBasis: string
   liaRequired: boolean
   sensitiveFlag: boolean
+  /** หมวดประโยชน์ที่อ้าง ตามแนวคำวินิจฉัยที่ยอมรับ */
+  purposeCategory: string
   purposeTest: string
+  /** วิธีที่กระทบน้อยกว่าซึ่งพิจารณาแล้ว — หัวใจของการทดสอบความจำเป็น */
+  lessIntrusiveOption: string
   necessityTest: string
   balancingTest: string
   balancingOutcome: 'pass' | 'conditional' | 'fail'
+  /** เข้าข่ายรูปแบบที่ใช้ฐาน ม.24(5) ไม่ได้ตั้งแต่ต้น */
+  prohibitedPattern?: boolean
   safeguards: string[]
   objectionChannel: string
   dataMinimisation: string
