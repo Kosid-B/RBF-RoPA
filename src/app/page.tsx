@@ -302,7 +302,7 @@ export default function LandingPage() {
             ))}
           </div>
           <p style={{ fontSize: '0.6875rem', color: 'var(--text-faint)', marginTop: '12px' }}>
-            ติดต่อ DPO เพื่อใช้สิทธิ: <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>support@b-tctraining.com</span>
+            ติดต่อ DPO เพื่อใช้สิทธิ: <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>dpo@rbsupply.co.th</span>
           </p>
         </div>
 

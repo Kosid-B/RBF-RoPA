@@ -165,7 +165,7 @@ export default function PublicRopaPage() {
         <p className="text-[11px] mt-8" style={{ color: 'var(--text-faint)' }}>
           ติดต่อ DPO:{' '}
           <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>โฆษิต แก้วเต่า</span>
-          {' '}· support@b-tctraining.com · ตาม ม.41 พ.ร.บ. PDPA 2562
+          {' '}· dpo@rbsupply.co.th · ตาม ม.41 พ.ร.บ. PDPA 2562
         </p>
       </div>
 

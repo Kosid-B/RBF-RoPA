@@ -94,7 +94,7 @@ export default async function PublicRopaDetailPage({ params }: { params: Promise
         style={{ borderLeft: '2px solid var(--border-mid)', color: 'var(--text-faint)' }}
       >
         ข้อมูลบางส่วน เช่น สถานที่จัดเก็บและมาตรการความปลอดภัย ไม่แสดงในหน้าสาธารณะ ·
-        ติดต่อ DPO: support@b-tctraining.com
+        ติดต่อ DPO: dpo@rbsupply.co.th
       </div>
 
       {/* ── Activity cards ─────────────────────────────────── */}

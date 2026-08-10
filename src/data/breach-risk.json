@@ -1,0 +1,878 @@
+{
+  "generatedFor": "RBF — ประเมินความเสี่ยงการรั่วไหลของข้อมูลส่วนบุคคล",
+  "basis": "ประกาศ คคส. พ.ศ. 2565 ข้อ 4(6) + ISO/IEC 27001:2022 Annex A",
+  "total": 303,
+  "byLevel": {
+    "ปานกลาง": 124,
+    "สูง": 113,
+    "สูงมาก": 39,
+    "ต่ำ": 27
+  },
+  "gapSummary": [
+    {
+      "key": "privilege",
+      "name": "สิทธิขั้นต่ำ + ทบทวนสิทธิ",
+      "ref": "4(6)(ข) / 5.18",
+      "missing": 303,
+      "pct": 100
+    },
+    {
+      "key": "backup",
+      "name": "สำรองข้อมูล + กู้คืน",
+      "ref": "8.13 / 8.14",
+      "missing": 303,
+      "pct": 100
+    },
+    {
+      "key": "malware",
+      "name": "ป้องกันมัลแวร์ / endpoint",
+      "ref": "8.7 / 8.1",
+      "missing": 303,
+      "pct": 100
+    },
+    {
+      "key": "deletion",
+      "name": "ลบ/ทำลายเมื่อครบกำหนด",
+      "ref": "8.10 / 27040",
+      "missing": 303,
+      "pct": 100
+    },
+    {
+      "key": "awareness",
+      "name": "อบรมสร้างความตระหนัก",
+      "ref": "4(7) / 6.3",
+      "missing": 303,
+      "pct": 100
+    },
+    {
+      "key": "dpa",
+      "name": "DPA กับผู้ประมวลผล",
+      "ref": "ข้อ 6 / 5.19",
+      "missing": 303,
+      "pct": 100
+    },
+    {
+      "key": "audit",
+      "name": "Audit trail / logging",
+      "ref": "4(6)(ง) / 8.15",
+      "missing": 302,
+      "pct": 99.7
+    },
+    {
+      "key": "crypto",
+      "name": "เข้ารหัสข้อมูล",
+      "ref": "8.24",
+      "missing": 299,
+      "pct": 98.7
+    },
+    {
+      "key": "access",
+      "name": "Access control + ยืนยันตัวตน",
+      "ref": "4(6)(ก) / 8.5",
+      "missing": 169,
+      "pct": 55.8
+    },
+    {
+      "key": "physical",
+      "name": "มาตรการกายภาพ",
+      "ref": "7.x",
+      "missing": 111,
+      "pct": 36.6
+    }
+  ],
+  "deptRank": [
+    {
+      "dept": "Micro Lab",
+      "n": 3,
+      "sum": 50,
+      "critical": 3,
+      "sensitive": 0,
+      "avg": 16.7
+    },
+    {
+      "dept": "แรงงานสัมพันธ์",
+      "n": 16,
+      "sum": 225,
+      "critical": 12,
+      "sensitive": 5,
+      "avg": 14.1
+    },
+    {
+      "dept": "Regulatory",
+      "n": 3,
+      "sum": 40,
+      "critical": 2,
+      "sensitive": 0,
+      "avg": 13.3
+    },
+    {
+      "dept": "เลขานุการบริษัท",
+      "n": 13,
+      "sum": 157,
+      "critical": 5,
+      "sensitive": 0,
+      "avg": 12.1
+    },
+    {
+      "dept": "HR",
+      "n": 9,
+      "sum": 104,
+      "critical": 2,
+      "sensitive": 5,
+      "avg": 11.6
+    },
+    {
+      "dept": "สิ่งแวดล้อม",
+      "n": 27,
+      "sum": 290,
+      "critical": 4,
+      "sensitive": 0,
+      "avg": 10.7
+    },
+    {
+      "dept": "ขาย Retail Online",
+      "n": 17,
+      "sum": 181,
+      "critical": 5,
+      "sensitive": 0,
+      "avg": 10.6
+    },
+    {
+      "dept": "จัดซื้อ",
+      "n": 9,
+      "sum": 94,
+      "critical": 2,
+      "sensitive": 0,
+      "avg": 10.4
+    },
+    {
+      "dept": "credit control",
+      "n": 6,
+      "sum": 60,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 10
+    },
+    {
+      "dept": "บัญชี",
+      "n": 19,
+      "sum": 190,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 10
+    },
+    {
+      "dept": "QA",
+      "n": 10,
+      "sum": 96,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 9.6
+    },
+    {
+      "dept": "คลังสินค้า",
+      "n": 7,
+      "sum": 56,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 8
+    },
+    {
+      "dept": "ควบคุมคุณภาพ",
+      "n": 7,
+      "sum": 56,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 8
+    },
+    {
+      "dept": "ผลิต RB3",
+      "n": 9,
+      "sum": 72,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 8
+    },
+    {
+      "dept": "วางแผนการผลิต",
+      "n": 6,
+      "sum": 48,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 8
+    },
+    {
+      "dept": "Organization development",
+      "n": 19,
+      "sum": 145,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 7.6
+    },
+    {
+      "dept": "ผลิตขนมปัง",
+      "n": 7,
+      "sum": 52,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 7.4
+    },
+    {
+      "dept": "ความปลอดภัย",
+      "n": 55,
+      "sum": 400,
+      "critical": 4,
+      "sensitive": 9,
+      "avg": 7.3
+    },
+    {
+      "dept": "ขนส่ง",
+      "n": 7,
+      "sum": 50,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 7.1
+    },
+    {
+      "dept": "IT",
+      "n": 17,
+      "sum": 116,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 6.8
+    },
+    {
+      "dept": "R&D",
+      "n": 8,
+      "sum": 50,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 6.3
+    },
+    {
+      "dept": "RA",
+      "n": 4,
+      "sum": 25,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 6.3
+    },
+    {
+      "dept": "ช่างซ่อมบำรุง",
+      "n": 5,
+      "sum": 30,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 6
+    },
+    {
+      "dept": "ขาย Modern Trade",
+      "n": 5,
+      "sum": 25,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 5
+    },
+    {
+      "dept": "ขาย Retail",
+      "n": 5,
+      "sum": 25,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 5
+    },
+    {
+      "dept": "ขายต่างประเทศ",
+      "n": 5,
+      "sum": 25,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 5
+    },
+    {
+      "dept": "ขายอุตสาหกรรม",
+      "n": 5,
+      "sum": 25,
+      "critical": 0,
+      "sensitive": 0,
+      "avg": 5
+    }
+  ],
+  "sensitiveCount": 19,
+  "noMeasure": 28,
+  "top": [
+    {
+      "id": "ML-002",
+      "dept": "Micro Lab",
+      "activity": "รายงานผล",
+      "score": 20,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "จัดเก็บบนบริการภายนอก",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SAF-018",
+      "dept": "ความปลอดภัย",
+      "activity": "การสอบสวนอุบัติเหตุในงาน",
+      "score": 20,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "ข้อมูลอ่อนไหว ม.26",
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "LR-016",
+      "dept": "แรงงานสัมพันธ์",
+      "activity": "การรายงานตัว90วัน",
+      "score": 20,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "ข้อมูลอ่อนไหว ม.26",
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "HR-038",
+      "dept": "HR",
+      "activity": "การสัมภาษณ์งานและคัดเลือก",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "HR-053",
+      "dept": "HR",
+      "activity": "สวัสดิการพนักงาน (กองทุนสำรองเลี้ยงชีพ)",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "ML-001",
+      "dept": "Micro Lab",
+      "activity": "รับคำขอตรวจวิเคราะห์",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "ML-003",
+      "dept": "Micro Lab",
+      "activity": "วิเคราะห์",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "REG-001",
+      "dept": "Regulatory",
+      "activity": "Product specification  creation",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "REG-003",
+      "dept": "Regulatory",
+      "activity": "Technical supporting document",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SRO-010",
+      "dept": "ขาย Retail Online",
+      "activity": "ออกใบปะหน้าพัสดุ Lazada",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SRO-011",
+      "dept": "ขาย Retail Online",
+      "activity": "ออกใบปะหน้าพัสดุ Shopee",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SRO-012",
+      "dept": "ขาย Retail Online",
+      "activity": "ออกใบปะหน้าพัสดุ Tiktok Shop",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SRO-017",
+      "dept": "ขาย Retail Online",
+      "activity": "ใบเสนอราคา สำหรับลูกค้า Facebook",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SRO-018",
+      "dept": "ขาย Retail Online",
+      "activity": "ใบเสนอราคา สำหรับลูกค้า Line Official",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SAF-059",
+      "dept": "ความปลอดภัย",
+      "activity": "ติดบอร์ดประชาสัมพันธ์",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SAF-069",
+      "dept": "ความปลอดภัย",
+      "activity": "รายงานแบบบัญชีรายชื่อสารเคมีอันตรายและรายละเอียดข้อมูลความปลอดภัยของสารเคมีอันตราย (แบบ สอ.1)",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "SAF-086",
+      "dept": "ความปลอดภัย",
+      "activity": "แบบรายงานผลการดำเนินงานของเจ้าหน้าที่ความปลอดภัยในการทำงานระดับวิชาชีพ (แบบ จป.ว)",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "PUR-002",
+      "dept": "จัดซื้อ",
+      "activity": "การตรวจเยี่ยมผู้ขาย,ผู้ให้บริการ (Audit)",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่ระบุมาตรการใด ๆ"
+      ]
+    },
+    {
+      "id": "PUR-008",
+      "dept": "จัดซื้อ",
+      "activity": "เปิด PR",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "จัดเก็บบนบริการภายนอก"
+      ]
+    },
+    {
+      "id": "ENV-022",
+      "dept": "สิ่งแวดล้อม",
+      "activity": "การทวนสอบ (Verification) และรับรองปริมาณก๊าซเรือนกระจกระดับองค์กร (Carbon Footprint of Organization: CFO)",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่กำหนดระยะเวลาเก็บ"
+      ]
+    },
+    {
+      "id": "ENV-023",
+      "dept": "สิ่งแวดล้อม",
+      "activity": "การรับประกาศนียบัตรเครื่องหมายฉลากคาร์บอน\nฟุตพริ้นท์ขององค์กร \n(Carbon Footprint of Organization: CFO)",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่กำหนดระยะเวลาเก็บ"
+      ]
+    },
+    {
+      "id": "ENV-041",
+      "dept": "สิ่งแวดล้อม",
+      "activity": "ยื่นขอรับรองคาร์บอนฟุตพริ้นท์ของผลิตภัณฑ์",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่กำหนดระยะเวลาเก็บ"
+      ]
+    },
+    {
+      "id": "ENV-045",
+      "dept": "สิ่งแวดล้อม",
+      "activity": "ยื่นขอรับรองคาร์บอนฟุตพริ้นท์ขององค์กร",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "ไม่กำหนดระยะเวลาเก็บ"
+      ]
+    },
+    {
+      "id": "SEC-007",
+      "dept": "เลขานุการบริษัท",
+      "activity": "จัดทำประวัติกรรมการ ค่าตอบแทนกรรมการ สัดส่วนการถือหุ้นของกรรมการ การดำรงตำแหน่งของกรมการ",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "จัดเก็บบนบริการภายนอก"
+      ]
+    },
+    {
+      "id": "SEC-008",
+      "dept": "เลขานุการบริษัท",
+      "activity": "จัดทำรายการระหว่างกัน",
+      "score": 15,
+      "level": "สูงมาก",
+      "missing": [
+        "access",
+        "privilege",
+        "audit",
+        "crypto",
+        "backup",
+        "malware",
+        "physical",
+        "deletion",
+        "awareness",
+        "dpa"
+      ],
+      "factors": [
+        "เปิดเผยออกนอกองค์กร",
+        "จัดเก็บบนบริการภายนอก"
+      ]
+    }
+  ]
+}

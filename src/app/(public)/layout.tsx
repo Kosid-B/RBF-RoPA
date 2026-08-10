@@ -43,7 +43,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <p className="text-[11px]" style={{ color: 'var(--text-faint)' }}>
             บริษัท อาร์แอนด์บี ฟู้ด ซัพพลาย จำกัด (มหาชน)
             <span style={{ margin: '0 8px', color: 'var(--border)' }}>|</span>
-            DPO: โฆษิต แก้วเต่า · support@b-tctraining.com
+            DPO: โฆษิต แก้วเต่า · dpo@rbsupply.co.th
           </p>
           <p className="text-[11px] font-mono" style={{ color: 'var(--text-faint)' }}>
             พ.ร.บ. PDPA 2562

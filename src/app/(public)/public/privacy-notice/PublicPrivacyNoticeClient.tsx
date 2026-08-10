@@ -220,7 +220,7 @@ export default function PublicPrivacyNoticeClient({
               เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (Data Protection Officer)
             </p>
             <p className="text-[11px] font-mono mt-1" style={{ color: 'var(--text-faint)' }}>
-              support@b-tctraining.com
+              dpo@rbsupply.co.th
             </p>
             <p className="text-[11px] mt-1" style={{ color: 'var(--text-faint)', lineHeight: 1.55 }}>
               สถานที่ติดต่อ: ที่อยู่เดียวกับผู้ควบคุมข้อมูลส่วนบุคคลข้างต้น ·
@@ -441,7 +441,7 @@ export default function PublicPrivacyNoticeClient({
         >
           <p className="text-[11px] font-bold mb-1" style={{ color: 'var(--text)' }}>วิธีใช้สิทธิ</p>
           <p className="text-[11px]" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
-            ติดต่อ DPO ที่ <span className="font-mono">support@b-tctraining.com</span> หรือยื่นคำร้องด้วยตนเอง
+            ติดต่อ DPO ที่ <span className="font-mono">dpo@rbsupply.co.th</span> หรือยื่นคำร้องด้วยตนเอง
             บริษัทจะตอบสนองภายใน <strong style={{ color: 'var(--text)' }}>30 วัน</strong> (ขยายได้อีก 30 วันในกรณีมีเหตุจำเป็น)
           </p>
         </div>

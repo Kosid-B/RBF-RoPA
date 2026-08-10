@@ -260,7 +260,7 @@ export default function LiaPage() {
                   value={channel}
                   onChange={e => setChannel(e.target.value)}
                   disabled={!canEdit}
-                  placeholder="เช่น แจ้ง DPO ทางอีเมล support@b-tctraining.com หรือแบบฟอร์มในระบบ"
+                  placeholder="เช่น แจ้ง DPO ทางอีเมล dpo@rbsupply.co.th หรือแบบฟอร์มในระบบ"
                   className="sw-input" style={{ fontSize: '12px' }}
                 />
               </div>

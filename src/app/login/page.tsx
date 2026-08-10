@@ -127,7 +127,7 @@ function LoginForm() {
             </a>
           </p>
           <p className="text-[11px] mt-1.5" style={{ color: 'var(--text-faint)' }}>
-            ลืมรหัสผ่านติดต่อ DPO · support@b-tctraining.com
+            ลืมรหัสผ่านติดต่อ DPO · dpo@rbsupply.co.th
           </p>
         </div>
       </div>
