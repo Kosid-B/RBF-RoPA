@@ -23,6 +23,7 @@ const nav = [
     items: [
       { href: '/lawbasis-review', label: 'ทบทวนฐานกฎหมาย',   tag: 'ม.24' },
       { href: '/lia',            label: 'ทะเบียน LIA',       tag: 'ม.24(5)' },
+      { href: '/lia-dispatch',   label: 'ประเมินชุด + แจ้งแผนก', tag: 'ม.41' },
       { href: '/consent',        label: 'ความยินยอม',        tag: 'ม.19' },
       { href: '/legal',          label: 'ทะเบียนกฎหมาย',     tag: null },
     ],
@@ -95,7 +96,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </p>
               <div className="space-y-px">
                 {section.items.map((item) => {
-                  const active = path.startsWith(item.href)
+                  // ต้องเทียบแบบมีขอบเขต มิฉะนั้น /lia-dispatch จะทำให้ /lia สว่างไปด้วย
+                  const active = path === item.href || path.startsWith(item.href + '/')
                   return (
                     <Link
                       key={item.href}
