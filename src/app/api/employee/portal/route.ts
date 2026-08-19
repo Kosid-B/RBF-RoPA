@@ -1,0 +1,71 @@
+import { NextResponse } from 'next/server'
+import { verifyToken } from '@/lib/employee-store'
+import ropa from '@/data/ropa-data.json'
+
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
+type Row = {
+  id: string; dept: string; activity: string; purpose: string
+  dataSubject: string; dataTypes: string; recipients: string
+  retention: string; securityMeasures: string
+  lawSection?: string; lawDoc?: string; sensitive?: boolean; sensitiveType?: string
+}
+
+const split = (s: string) =>
+  (s || '').split(/[,/\n]/).map(x => x.trim()).filter(Boolean)
+
+/**
+ * ข้อมูลสำหรับพนักงานที่ยืนยันตัวตนแล้ว
+ *
+ * คัดเฉพาะกิจกรรมที่เจ้าของข้อมูลเป็นพนักงาน เพราะพนักงานมีสิทธิได้รับแจ้งตาม ม.23
+ * เฉพาะการประมวลผลข้อมูลของตนเอง มิใช่ของลูกค้าหรือคู่ค้า
+ * การเปิดทั้งทะเบียนให้ดูจะเกินขอบเขตสิทธิและเปิดเผยข้อมูลการดำเนินงานเกินจำเป็น
+ */
+export async function POST(req: Request) {
+  const body = (await req.json().catch(() => ({}))) as { token?: string }
+  const idHash = body.token ? verifyToken(body.token) : null
+  if (!idHash) {
+    return NextResponse.json(
+      { ok: false, error: 'การยืนยันตัวตนหมดอายุ กรุณายืนยันด้วยรหัสพนักงานอีกครั้ง' },
+      { status: 401 })
+  }
+
+  const rows = (ropa as Row[]).filter(r => (r.dataSubject || '').includes('พนักงาน'))
+
+  const activities = rows.map(r => ({
+    id: r.id,
+    dept: r.dept,
+    activity: r.activity,
+    purpose: r.purpose,
+    dataTypes: r.dataTypes,
+    recipients: r.recipients || 'ไม่มีการเปิดเผยต่อบุคคลภายนอก',
+    retention: r.retention || 'ยังไม่กำหนด',
+    basis: r.lawSection || 'อยู่ระหว่างทบทวน',
+    lawDoc: r.lawDoc || '',
+    sensitive: !!r.sensitive,
+    sensitiveType: r.sensitiveType || '',
+  })).sort((a, b) => a.dept.localeCompare(b.dept, 'th'))
+
+  // สรุปสำหรับประกาศความเป็นส่วนตัวเฉพาะพนักงาน ตาม ม.23(1) ถึง (5)
+  const uniq = (arr: string[]) => [...new Set(arr)].sort((a, b) => a.localeCompare(b, 'th'))
+  const notice = {
+    purposes: uniq(rows.flatMap(r => split(r.purpose))).slice(0, 40),
+    dataTypes: uniq(rows.flatMap(r => split(r.dataTypes))).slice(0, 40),
+    sensitiveTypes: uniq(rows.filter(r => r.sensitive).map(r => r.sensitiveType).filter(Boolean) as string[]),
+    recipients: uniq(rows.flatMap(r => split(r.recipients))).slice(0, 30),
+    retentions: uniq(rows.map(r => (r.retention || '').trim()).filter(Boolean)).slice(0, 20),
+    bases: Object.entries(
+      rows.reduce<Record<string, number>>((m, r) => {
+        const k = r.lawSection || 'อยู่ระหว่างทบทวน'
+        m[k] = (m[k] || 0) + 1
+        return m
+      }, {})).sort((a, b) => b[1] - a[1]),
+    lawDocs: uniq(rows.map(r => (r.lawDoc || '').trim()).filter(Boolean)),
+    depts: uniq(rows.map(r => r.dept)),
+    total: rows.length,
+    sensitiveCount: rows.filter(r => r.sensitive).length,
+  }
+
+  return NextResponse.json({ ok: true, notice, activities })
+}
