@@ -21,7 +21,7 @@ interface Activity {
 interface Notice {
   purposes: string[]; dataTypes: string[]; sensitiveTypes: string[]
   recipients: string[]; retentions: string[]
-  bases: [string, number][]; lawDocs: string[]
+  bases: [string, number][]; laws: string[]
   depts: string[]; total: number; sensitiveCount: number
 }
 
@@ -284,10 +284,24 @@ export default function EmployeeClient() {
               ))}
             </div>
             <List items={notice.purposes} />
-            {notice.lawDocs.length > 0 && (
-              <p className="text-[11.5px] mt-3" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                กฎหมายที่บริษัทต้องปฏิบัติตาม: {notice.lawDocs.join(' · ')}
-              </p>
+            {notice.laws.length > 0 && (
+              <div className="mt-4 pt-3" style={{ borderTop: '1px solid var(--border)' }}>
+                <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>
+                  กฎหมายที่บริษัทต้องปฏิบัติตาม ({notice.laws.length} ฉบับ)
+                </p>
+                <ul className="text-[11.5px]" style={{ color: 'var(--text)', lineHeight: 1.85 }}>
+                  {notice.laws.map((l, i) => (
+                    <li key={i} className="flex gap-2" style={{ marginBottom: '3px' }}>
+                      <span style={{ color: 'var(--text-faint)', flexShrink: 0 }}>·</span>
+                      <span>{l}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[10.5px] mt-2.5" style={{ color: 'var(--text-faint)', lineHeight: 1.7 }}>
+                  รายการนี้แสดงเฉพาะกฎหมาย ไม่รวมสัญญา มาตรฐานการรับรอง และแบบฟอร์มภายใน
+                  ซึ่งบันทึกไว้ในทะเบียนแยกต่างหาก
+                </p>
+              </div>
             )}
           </Section>
 

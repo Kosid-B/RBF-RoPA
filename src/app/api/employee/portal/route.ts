@@ -3,6 +3,7 @@ import { verifyToken, employeeByHash } from '@/lib/employee-store'
 import { getRopaEdits, applyEdits } from '@/lib/ropa-edit-store'
 import { employeePrincipal, can, ROLE_LABEL, MATRIX } from '@/lib/rbac'
 import ropa from '@/data/ropa-data.json'
+import lawDocs from '@/data/law-docs.json'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -71,7 +72,12 @@ export async function POST(req: Request) {
         m[k] = (m[k] || 0) + 1
         return m
       }, {})).sort((a, b) => b[1] - a[1]),
-    lawDocs: uniq(rows.map(r => (r.lawDoc || '').trim()).filter(Boolean)),
+    /**
+     * ใช้รายชื่อกฎหมายที่ผ่านการทำความสะอาดแล้ว
+     * ช่องกฎหมายอ้างอิงในทะเบียนถูกกรอกปนกับสัญญาและแบบฟอร์มภายใน
+     * หากแสดงดิบ ๆ พนักงานจะเข้าใจว่าแบบฟอร์มภายในเป็นกฎหมาย
+     */
+    laws: uniq(rows.flatMap(r => (lawDocs.byActivity as Record<string, string[]>)[r.id] ?? [])),
     depts: uniq(rows.map(r => r.dept)),
     total: rows.length,
     sensitiveCount: rows.filter(r => r.sensitive).length,
