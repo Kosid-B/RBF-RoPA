@@ -34,6 +34,8 @@ export type AuditAction =
   | 'article.approve'
   | 'article.reject'
   | 'lia.dispatch'
+  | 'ropa.edit'
+  | 'ropa.edit_revert'
   | 'incident.report'
   | 'incident.update'
   | 'objection.create'
@@ -100,6 +102,8 @@ export const ACTION_LABEL: Record<AuditAction, string> = {
   'lia.stage_change': 'เปลี่ยนสถานะ LIA',
   'lia.ai_assess':    'ประเมิน LIA ด้วย AI',
   'lia.dispatch':     'อนุมัติและแจ้งผล LIA รายแผนก',
+  'ropa.edit':        'พนักงานแก้ไขทะเบียน RoPA',
+  'ropa.edit_revert': 'DPO ย้อนกลับการแก้ไข RoPA',
   'incident.report':  'พนักงานแจ้งเหตุข้อมูลรั่วไหล',
   'incident.update':  'ปรับสถานะเหตุข้อมูลรั่วไหล',
   'objection.create': 'รับคำคัดค้าน ม.32',

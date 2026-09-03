@@ -25,7 +25,26 @@ interface Notice {
   depts: string[]; total: number; sensitiveCount: number
 }
 
-type Tab = 'notice' | 'ropa' | 'incident'
+type Tab = 'notice' | 'ropa' | 'edit' | 'incident'
+
+/** ช่องที่เจ้าของกิจกรรมแก้ไขได้ ฐานกฎหมายไม่อยู่ในรายการเพราะเป็นดุลพินิจของ DPO ตาม ม.41 */
+const EDIT_FIELDS = [
+  ['purpose', 'วัตถุประสงค์'],
+  ['dataSubject', 'เจ้าของข้อมูล'],
+  ['dataTypes', 'ประเภทข้อมูลที่เก็บ'],
+  ['recipients', 'ผู้รับข้อมูล'],
+  ['retention', 'ระยะเวลาเก็บ'],
+  ['securityMeasures', 'มาตรการรักษาความมั่นคงปลอดภัย'],
+  ['storageLocation', 'สถานที่จัดเก็บ'],
+] as const
+type EditField = typeof EDIT_FIELDS[number][0]
+
+interface MyActivity {
+  id: string; dept: string; activity: string; basis: string
+  sensitive: boolean; edited: boolean
+  purpose: string; dataSubject: string; dataTypes: string
+  recipients: string; retention: string; securityMeasures: string; storageLocation: string
+}
 
 export default function EmployeeClient() {
   const [code, setCode] = useState('')
@@ -37,6 +56,10 @@ export default function EmployeeClient() {
   const [tab, setTab] = useState<Tab>('notice')
   const [notice, setNotice] = useState<Notice | null>(null)
   const [acts, setActs] = useState<Activity[]>([])
+  const [myDept, setMyDept] = useState<MyActivity[]>([])
+  const [editing, setEditing] = useState<string | null>(null)
+  const [form, setForm] = useState<Record<string, string>>({})
+  const [savedMsg, setSavedMsg] = useState('')
   const [q, setQ] = useState('')
   const [deptFilter, setDeptFilter] = useState('')
 
@@ -66,7 +89,33 @@ export default function EmployeeClient() {
         body: JSON.stringify({ token: d.token }),
       })
       const pd = await p.json()
-      if (p.ok && pd.ok) { setNotice(pd.notice); setActs(pd.activities) }
+      if (p.ok && pd.ok) { setNotice(pd.notice); setActs(pd.activities); setMyDept(pd.myDept ?? []) }
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function openEdit(a: MyActivity) {
+    setEditing(a.id)
+    setSavedMsg('')
+    setForm(Object.fromEntries(EDIT_FIELDS.map(([k]) => [k, a[k as EditField]])))
+  }
+
+  async function saveEdit(id: string) {
+    setBusy(true); setError(''); setSavedMsg('')
+    try {
+      const r = await fetch('/api/employee/ropa-edit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, id, patch: form }),
+      })
+      const d = await r.json()
+      if (!r.ok || !d.ok) { setError(d.error ?? 'บันทึกไม่สำเร็จ'); return }
+      setMyDept(p => p.map(a => (a.id === id ? { ...a, ...form, edited: true } as MyActivity : a)))
+      setSavedMsg(d.notice ?? 'บันทึกแล้ว')
+      setEditing(null)
     } catch (e) {
       setError((e as Error).message)
     } finally {
@@ -163,6 +212,7 @@ export default function EmployeeClient() {
         {([
           ['notice', 'ประกาศความเป็นส่วนตัว', 'ม.23'],
           ['ropa', 'ข้อมูลของฉันที่บริษัทเก็บ', 'ม.39'],
+          ['edit', 'แก้ไขทะเบียนของแผนก', 'ม.39'],
           ['incident', 'แจ้งเหตุข้อมูลรั่วไหล', 'ม.37(4)'],
         ] as [Tab, string, string][]).map(([t, label, law]) => (
           <button key={t} onClick={() => setTab(t)}
@@ -293,6 +343,90 @@ export default function EmployeeClient() {
               <p className="py-10 text-center text-[12px]" style={{ color: 'var(--text-faint)' }}>ไม่พบรายการที่ค้นหา</p>
             )}
           </div>
+        </div>
+      )}
+
+      {/* ── แก้ไขทะเบียนของแผนก ── */}
+      {tab === 'edit' && (
+        <div>
+          {!me?.dept || me.dept === 'รอระบุแผนก' ? (
+            <div className="sw-alert sw-alert-warn text-[12px]" style={{ lineHeight: 1.75 }}>
+              ทะเบียนพนักงานยังไม่ได้ระบุแผนกของท่าน จึงยังแก้ไขทะเบียนไม่ได้
+              เนื่องจากระบบอนุญาตให้แก้ไขเฉพาะกิจกรรมของแผนกตนเอง
+              กรุณาติดต่อฝ่ายบุคคลหรือ DPO เพื่อปรับปรุงข้อมูลแผนกในทะเบียน
+            </div>
+          ) : (
+            <>
+              <p className="text-sm mb-3" style={{ color: 'var(--text-muted)', lineHeight: 1.75 }}>
+                ท่านแก้ไขบันทึกรายการประมวลผลของแผนก <b style={{ color: 'var(--text)' }}>{me.dept}</b> ได้
+                {' '}{myDept.length} กิจกรรม การแก้ไขมีผลทันทีและถูกบันทึกไว้ให้ DPO สอบทานย้อนหลัง
+              </p>
+              <div className="sw-alert sw-alert-info text-[11.5px] mb-4" style={{ lineHeight: 1.75 }}>
+                ทะเบียนนี้เป็นหลักฐานตามมาตรา 39 ที่ต้องพร้อมให้สำนักงานตรวจสอบ
+                กรุณากรอกตามที่ปฏิบัติจริง มิใช่ตามที่ควรจะเป็น ·
+                ฐานกฎหมายและการจัดประเภทข้อมูลอ่อนไหวแก้ที่นี่ไม่ได้ เป็นดุลพินิจของ DPO ตามมาตรา 41
+              </div>
+
+              {savedMsg && <div className="sw-alert sw-alert-success text-[12px] mb-4">{savedMsg}</div>}
+
+              <div style={{ borderTop: '1px solid var(--border)' }}>
+                {myDept.map(a => (
+                  <div key={a.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                    <button onClick={() => (editing === a.id ? setEditing(null) : openEdit(a))}
+                      className="w-full text-left py-3"
+                      style={{ background: editing === a.id ? 'var(--bg-subtle)' : 'transparent' }}>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[13px] font-semibold" style={{ color: 'var(--text)' }}>
+                          {a.activity}
+                          {a.sensitive && (
+                            <span className="ml-2 text-[9.5px] font-bold px-1.5 py-0.5"
+                              style={{ border: '1px solid var(--accent)', color: 'var(--accent)' }}>อ่อนไหว</span>
+                          )}
+                          {a.edited && (
+                            <span className="ml-2 text-[9.5px] font-bold px-1.5 py-0.5"
+                              style={{ border: '1px solid #0f766e', color: '#0f766e' }}>แก้ไขแล้ว</span>
+                          )}
+                        </span>
+                        <span className="text-[10px] font-mono shrink-0" style={{ color: 'var(--text-faint)' }}>
+                          {a.id} · {a.basis || '—'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] mt-1" style={{ color: 'var(--text-faint)', lineHeight: 1.6 }}>
+                        {a.purpose || 'ยังไม่ระบุวัตถุประสงค์'}
+                      </p>
+                    </button>
+
+                    {editing === a.id && (
+                      <div className="pb-4">
+                        {EDIT_FIELDS.map(([k, label]) => (
+                          <div key={k} className="mb-3">
+                            <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-faint)' }}>
+                              {label}
+                            </p>
+                            <textarea
+                              value={form[k] ?? ''}
+                              onChange={e => setForm(p => ({ ...p, [k]: e.target.value }))}
+                              rows={k === 'purpose' || k === 'dataTypes' || k === 'securityMeasures' ? 2 : 1}
+                              className="sw-input" style={{ fontSize: '12.5px', resize: 'vertical' }}
+                            />
+                          </div>
+                        ))}
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => saveEdit(a.id)} disabled={busy}
+                            className="px-4 py-2 text-[12px] font-bold disabled:opacity-40"
+                            style={{ background: 'var(--text)', color: 'var(--bg)' }}>
+                            {busy ? 'กำลังบันทึก…' : 'บันทึกการแก้ไข'}
+                          </button>
+                          <button onClick={() => setEditing(null)}
+                            className="text-[11px] ml-auto" style={{ color: 'var(--text-faint)' }}>ยกเลิก</button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
 

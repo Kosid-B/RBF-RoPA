@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { verifyToken } from '@/lib/employee-store'
+import { verifyToken, employeeByHash } from '@/lib/employee-store'
+import { getRopaEdits, applyEdits } from '@/lib/ropa-edit-store'
 import ropa from '@/data/ropa-data.json'
 
 export const dynamic = 'force-dynamic'
@@ -8,7 +9,7 @@ export const revalidate = 0
 type Row = {
   id: string; dept: string; activity: string; purpose: string
   dataSubject: string; dataTypes: string; recipients: string
-  retention: string; securityMeasures: string
+  retention: string; securityMeasures: string; storageLocation?: string
   lawSection?: string; lawDoc?: string; sensitive?: boolean; sensitiveType?: string
 }
 
@@ -31,7 +32,12 @@ export async function POST(req: Request) {
       { status: 401 })
   }
 
-  const rows = (ropa as Row[]).filter(r => (r.dataSubject || '').includes('พนักงาน'))
+  const me = await employeeByHash(idHash)
+
+  // ใช้ค่าที่เจ้าของกิจกรรมแก้ไขแล้วเป็นค่าปัจจุบันเสมอ ทั้งในประกาศและในรายการ
+  const edits = await getRopaEdits()
+  const merged = applyEdits(ropa as Row[], edits)
+  const rows = merged.filter(r => (r.dataSubject || '').includes('พนักงาน'))
 
   const activities = rows.map(r => ({
     id: r.id,
@@ -45,6 +51,9 @@ export async function POST(req: Request) {
     lawDoc: r.lawDoc || '',
     sensitive: !!r.sensitive,
     sensitiveType: r.sensitiveType || '',
+    // แก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง
+    editable: !!me?.dept && me.dept === r.dept,
+    edited: !!edits[r.id],
   })).sort((a, b) => a.dept.localeCompare(b.dept, 'th'))
 
   // สรุปสำหรับประกาศความเป็นส่วนตัวเฉพาะพนักงาน ตาม ม.23(1) ถึง (5)
@@ -67,5 +76,22 @@ export async function POST(req: Request) {
     sensitiveCount: rows.filter(r => r.sensitive).length,
   }
 
-  return NextResponse.json({ ok: true, notice, activities })
+  /** กิจกรรมของแผนกตนเองที่แก้ไขได้ รวมกิจกรรมที่เจ้าของข้อมูลมิใช่พนักงานด้วย */
+  const myDeptActivities = me?.dept
+    ? merged.filter(r => r.dept === me.dept).map(r => ({
+        id: r.id, dept: r.dept, activity: r.activity,
+        purpose: r.purpose || '', dataSubject: r.dataSubject || '',
+        dataTypes: r.dataTypes || '', recipients: r.recipients || '',
+        retention: r.retention || '', securityMeasures: r.securityMeasures || '',
+        storageLocation: r.storageLocation || '',
+        basis: r.lawSection || '', sensitive: !!r.sensitive,
+        edited: !!edits[r.id],
+      }))
+    : []
+
+  return NextResponse.json({
+    ok: true, notice, activities,
+    me: { dept: me?.dept ?? '', name: me?.name ?? '' },
+    myDept: myDeptActivities,
+  })
 }

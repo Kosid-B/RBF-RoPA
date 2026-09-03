@@ -69,6 +69,19 @@ export async function findEmployee(rawIdentifier: string): Promise<
   }
 }
 
+/** อ่านข้อมูลพนักงานจากค่าแฮชที่ได้จากโทเคน ใช้ตรวจว่าแก้ไขในขอบเขตแผนกตนเองหรือไม่ */
+export async function employeeByHash(idHash: string): Promise<EmployeeRecord | null> {
+  const redis = getRedisClient()
+  if (!redis) return null
+  try {
+    const raw = await redis.hget(KEY, idHash)
+    return raw ? (JSON.parse(raw) as EmployeeRecord) : null
+  } catch (e) {
+    console.error('[employee-store] byHash', (e as Error).message)
+    return null
+  }
+}
+
 export interface RosterRow {
   identifier: string
   name: string

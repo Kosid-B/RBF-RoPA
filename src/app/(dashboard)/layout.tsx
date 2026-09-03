@@ -13,6 +13,7 @@ const nav = [
     group: 'บันทึกกิจกรรม',
     items: [
       { href: '/ropa',           label: 'RoPA',              tag: 'ม.39' },
+      { href: '/ropa-edits',     label: 'การแก้ไขโดยแผนก',   tag: 'ม.39' },
       { href: '/scanner',        label: 'OCR Scanner',       tag: null },
       { href: '/assess',         label: 'ประเมินจากเอกสาร',  tag: 'AI' },
       { href: '/privacy-notice', label: 'Privacy Notice',    tag: 'ม.23' },
