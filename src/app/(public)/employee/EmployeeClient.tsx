@@ -25,7 +25,14 @@ interface Notice {
   depts: string[]; total: number; sensitiveCount: number
 }
 
-type Tab = 'notice' | 'ropa' | 'edit' | 'incident'
+type Tab = 'notice' | 'ropa' | 'edit' | 'article' | 'incident'
+
+interface ArticleRow {
+  id: string; title: string; summary: string; body: string
+  publishedAt: string | null
+  rating: { average: number; count: number }
+  myRating: number | null
+}
 
 /** ช่องที่เจ้าของกิจกรรมแก้ไขได้ ฐานกฎหมายไม่อยู่ในรายการเพราะเป็นดุลพินิจของ DPO ตาม ม.41 */
 const EDIT_FIELDS = [
@@ -61,6 +68,8 @@ export default function EmployeeClient() {
   const [form, setForm] = useState<Record<string, string>>({})
   const [savedMsg, setSavedMsg] = useState('')
   const [access, setAccess] = useState<{ label: string; canEdit: boolean } | null>(null)
+  const [articles, setArticles] = useState<ArticleRow[]>([])
+  const [openArticle, setOpenArticle] = useState<string | null>(null)
   const [q, setQ] = useState('')
   const [deptFilter, setDeptFilter] = useState('')
 
@@ -89,6 +98,12 @@ export default function EmployeeClient() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: d.token }),
       })
+      // ดึงบทความพร้อมคะแนนของผู้ใช้รายนี้ ใช้โทเคนเดียวกับบริการอื่น
+      fetch(`/api/articles?token=${encodeURIComponent(d.token)}`)
+        .then(r => r.json())
+        .then(ad => setArticles(ad.articles ?? []))
+        .catch(() => { /* บทความไม่ใช่ส่วนหลักของหน้านี้ ถ้าโหลดไม่ได้ให้ใช้ส่วนอื่นต่อได้ */ })
+
       const pd = await p.json()
       if (p.ok && pd.ok) {
         setNotice(pd.notice); setActs(pd.activities)
@@ -124,6 +139,22 @@ export default function EmployeeClient() {
       setError((e as Error).message)
     } finally {
       setBusy(false)
+    }
+  }
+
+  async function rate(articleId: string, stars: number) {
+    setError('')
+    try {
+      const r = await fetch('/api/articles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, articleId, stars }),
+      })
+      const d = await r.json()
+      if (!r.ok || !d.ok) { setError(d.error ?? 'ให้คะแนนไม่สำเร็จ'); return }
+      setArticles(p => p.map(a => (a.id === articleId ? { ...a, myRating: stars, rating: d.rating } : a)))
+    } catch (e) {
+      setError((e as Error).message)
     }
   }
 
@@ -163,7 +194,8 @@ export default function EmployeeClient() {
         </h1>
         <p className="text-sm mt-2 mb-6" style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>
           ยืนยันด้วยรหัสพนักงานเพื่อเข้าดูประกาศความเป็นส่วนตัวของพนักงาน
-          ดูว่าบริษัทเก็บและใช้ข้อมูลของท่านในกิจกรรมใดบ้าง และแจ้งเหตุการรั่วไหลของข้อมูล
+          ดูว่าบริษัทเก็บและใช้ข้อมูลของท่านในกิจกรรมใดบ้าง อ่านและให้คะแนนบทความให้ความรู้
+          และแจ้งเหตุการรั่วไหลของข้อมูล
         </p>
 
         <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-faint)' }}>
@@ -217,6 +249,7 @@ export default function EmployeeClient() {
           ['notice', 'ประกาศความเป็นส่วนตัว', 'ม.23'],
           ['ropa', 'ข้อมูลของฉันที่บริษัทเก็บ', 'ม.39'],
           ['edit', 'แก้ไขทะเบียนของแผนก', 'ม.39'],
+          ['article', 'บทความให้ความรู้', 'ข้อ 4(7)'],
           ['incident', 'แจ้งเหตุข้อมูลรั่วไหล', 'ม.37(4)'],
         ] as [Tab, string, string][]).map(([t, label, law]) => (
           <button key={t} onClick={() => setTab(t)}
@@ -431,6 +464,79 @@ export default function EmployeeClient() {
               </div>
             </>
           )}
+        </div>
+      )}
+
+      {/* ── บทความให้ความรู้ ── */}
+      {tab === 'article' && (
+        <div>
+          <p className="text-sm mb-4" style={{ color: 'var(--text-muted)', lineHeight: 1.75 }}>
+            บทความให้ความรู้ด้านการคุ้มครองข้อมูลส่วนบุคคล ผ่านการตรวจและอนุมัติโดยเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคลก่อนเผยแพร่
+            ให้ดาว 1 ถึง 5 ตามความเห็นของท่าน เปลี่ยนใจได้ตลอดโดยกดดาวใหม่ทับ
+          </p>
+
+          {!articles.length && (
+            <p className="py-10 text-center text-[12px]" style={{ color: 'var(--text-faint)' }}>
+              ยังไม่มีบทความที่เผยแพร่
+            </p>
+          )}
+
+          <div style={{ borderTop: articles.length ? '1px solid var(--border)' : 'none' }}>
+            {articles.map(a => {
+              const isOpen = openArticle === a.id
+              return (
+                <div key={a.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                  <button onClick={() => setOpenArticle(isOpen ? null : a.id)} className="w-full text-left py-3.5">
+                    <p className="text-[14px] font-bold" style={{ color: 'var(--text)', lineHeight: 1.5 }}>{a.title}</p>
+                    <p className="text-[12px] mt-1" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>{a.summary}</p>
+                    <p className="text-[10.5px] mt-1.5" style={{ color: 'var(--text-faint)' }}>
+                      {a.publishedAt ? new Date(a.publishedAt).toLocaleDateString('th-TH') : ''}
+                      {a.rating.count > 0
+                        ? ` · ${a.rating.average} ดาว จาก ${a.rating.count} คน`
+                        : ' · ยังไม่มีผู้ให้คะแนน'}
+                      {a.myRating ? ` · ท่านให้ ${a.myRating} ดาว` : ''}
+                    </p>
+                  </button>
+
+                  {isOpen && (
+                    <div className="pb-4">
+                      <div className="text-[13px] mb-4" style={{ color: 'var(--text)', lineHeight: 1.9, whiteSpace: 'pre-wrap' }}>
+                        {a.body}
+                      </div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-faint)' }}>
+                        ให้คะแนนบทความนี้
+                      </p>
+                      <div className="flex items-center gap-1.5">
+                        {[1, 2, 3, 4, 5].map(n => (
+                          <button key={n} onClick={() => rate(a.id, n)}
+                            aria-label={`ให้ ${n} ดาว`}
+                            style={{
+                              width: '30px', height: '30px', fontSize: '15px',
+                              border: '1px solid var(--border-mid)',
+                              background: (a.myRating ?? 0) >= n ? 'var(--text)' : 'var(--bg)',
+                              color: (a.myRating ?? 0) >= n ? 'var(--bg)' : 'var(--text-faint)',
+                            }}>
+                            ★
+                          </button>
+                        ))}
+                        {a.myRating && (
+                          <span className="text-[11px] ml-2" style={{ color: 'var(--text-muted)' }}>
+                            บันทึกคะแนนของท่านแล้ว
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          <p className="text-[11px] mt-5" style={{ color: 'var(--text-faint)', lineHeight: 1.8 }}>
+            ระบบเก็บคะแนนโดยไม่ทราบว่าเป็นของผู้ใด ใช้ค่าอ้างอิงเฉพาะบทความเพื่อกันการให้คะแนนซ้ำเท่านั้น
+            จึงเชื่อมโยงกลับไปหาตัวผู้ให้คะแนนไม่ได้ · ผลรวมใช้ประเมินการมีส่วนร่วมด้าน PDPA ขององค์กร
+            ตามข้อ 4(7) ของประกาศ คคส. พ.ศ. 2565
+          </p>
         </div>
       )}
 
