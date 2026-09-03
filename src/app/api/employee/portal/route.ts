@@ -103,7 +103,7 @@ export async function POST(req: Request) {
 
   return NextResponse.json({
     ok: true, notice, activities,
-    me: { dept: me?.dept ?? '', name: me?.name ?? '' },
+    me: { dept: me?.dept ?? '' },
     myDept: myDeptActivities,
     // ฝั่งหน้าจอใช้ค่าเหล่านี้แสดงผล ส่วนการบังคับสิทธิ์จริงอยู่ที่ฝั่งบริการเสมอ
     access: {

@@ -14,7 +14,7 @@ const QUALITY_COLOR = {
 } as const
 
 interface Rec {
-  idHash: string; name: string; dept: string
+  idHash: string; dept: string
   firstOpenedAt: string; lastActiveAt: string
   activeSeconds: number; maxScroll: number; opens: number
   acknowledgedAt: string | null
@@ -83,10 +83,10 @@ export default function AwarenessReportPage() {
   }
 
   function exportCsv() {
-    const head = ['ชื่อ', 'แผนก', 'เปิดครั้งแรก', 'ใช้งานล่าสุด', 'เวลาอ่าน(วินาที)', 'เลื่อนอ่าน(%)', 'จำนวนครั้ง', 'รับทราบเมื่อ', 'คุณภาพการอ่าน']
+    const head = ['ค่าอ้างอิงพนักงาน', 'แผนก', 'เปิดครั้งแรก', 'ใช้งานล่าสุด', 'เวลาอ่าน(วินาที)', 'เลื่อนอ่าน(%)', 'จำนวนครั้ง', 'รับทราบเมื่อ', 'คุณภาพการอ่าน']
     const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
     const rows = shown.map(r => [
-      r.name, r.dept,
+      r.idHash, r.dept,
       new Date(r.firstOpenedAt).toLocaleString('th-TH'),
       new Date(r.lastActiveAt).toLocaleString('th-TH'),
       String(r.activeSeconds), String(Math.round(r.maxScroll * 100)), String(r.opens),
@@ -146,12 +146,12 @@ export default function AwarenessReportPage() {
         </summary>
         <div className="px-4 py-4">
           <p className="text-[11.5px] mb-2" style={{ color: 'var(--text-muted)', lineHeight: 1.65 }}>
-            วางข้อมูลทีละบรรทัด รูปแบบ <span className="font-mono">อีเมลหรือรหัสพนักงาน,ชื่อ-นามสกุล,แผนก</span>
+            วางข้อมูลทีละบรรทัด รูปแบบ <span className="font-mono">อีเมลหรือรหัสพนักงาน,แผนก</span>
             {' '}รองรับเบอร์ทั้งรูปแบบ 0812345678 และ +66812345678
           </p>
           <div className="sw-alert sw-alert-info text-[11px] mb-3">
-            ระบบเก็บเฉพาะค่าอ้างอิงที่แปลงจากอีเมลหรือรหัสพนักงานแล้วย้อนกลับไม่ได้ พร้อมชื่อและแผนก
-            อีเมลและรหัสพนักงานฉบับจริงไม่ถูกบันทึกลงฐานข้อมูล ตามหลักเก็บเท่าที่จำเป็น ม.22
+            ระบบเก็บเฉพาะค่าอ้างอิงที่แปลงจากอีเมลหรือรหัสพนักงานแล้วย้อนกลับไม่ได้ พร้อมแผนก
+            อีเมล รหัสพนักงาน และชื่อ-นามสกุล ไม่ถูกบันทึกลงฐานข้อมูล ตามหลักเก็บเท่าที่จำเป็น ม.22 · หากคอลัมน์ชื่อถูกส่งมาในไฟล์นำเข้า ระบบจะไม่บันทึกไว้
           </div>
           <textarea value={csv} onChange={e => setCsv(e.target.value)} rows={6} className="sw-input mb-2"
             style={{ fontSize: '12px', fontFamily: 'monospace', resize: 'vertical' }}
@@ -197,7 +197,7 @@ export default function AwarenessReportPage() {
             display: 'grid', gridTemplateColumns: '1fr 130px 88px 80px 70px 150px',
             borderTop: i > 0 ? '1px solid var(--border)' : undefined, minWidth: '760px',
           }}>
-            <div className="px-3 py-2 text-[12px]" style={{ color: 'var(--text)' }}>{r.name}</div>
+            <div className="px-3 py-2 text-[11px] font-mono" style={{ color: 'var(--text)' }}>{r.idHash.slice(0, 12)}</div>
             <div className="px-3 py-2 text-[11px]" style={{ color: 'var(--text-muted)' }}>{r.dept}</div>
             <div className="px-3 py-2 text-[11px] font-mono" style={{ color: 'var(--text)' }}>{fmt(r.activeSeconds)}</div>
             <div className="px-3 py-2 text-[11px]" style={{ color: 'var(--text)', fontVariantNumeric: 'tabular-nums' }}>

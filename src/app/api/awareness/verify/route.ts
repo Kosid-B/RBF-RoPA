@@ -70,7 +70,6 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     token: issueToken(found.idHash),
-    name: found.employee.name,
     dept: found.employee.dept,
   })
 }

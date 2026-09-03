@@ -195,7 +195,23 @@ async function toBlocks(files: File[]): Promise<{ blocks: Block[]; skipped: stri
   return { blocks, skipped }
 }
 
+/**
+ * ฟีเจอร์นี้ส่งเนื้อหาเอกสารที่ผู้ใช้อัปโหลดไปยังผู้ให้บริการปัญญาประดิษฐ์ทั้งฉบับ
+ * จึงเป็นช่องทางเดียวในระบบที่ข้อมูลส่วนบุคคลของบุคคลจริงอาจออกไปนอกองค์กร
+ * ปิดไว้จนกว่าจะมีข้อตกลงประมวลผลข้อมูลกับผู้ให้บริการรายนั้น
+ * เปิดใช้ได้โดยตั้งค่า ENABLE_DOC_ASSESS=true ในตัวแปรสภาพแวดล้อม
+ */
+const DOC_ASSESS_ENABLED = process.env.ENABLE_DOC_ASSESS === 'true'
+
 export async function POST(req: NextRequest) {
+  if (!DOC_ASSESS_ENABLED) {
+    return NextResponse.json({
+      error: 'ฟีเจอร์ประเมินจากเอกสารถูกปิดไว้ชั่วคราว เนื่องจากส่งเนื้อหาเอกสารไปยังผู้ให้บริการภายนอก ' +
+        'และบริษัทยังไม่มีข้อตกลงประมวลผลข้อมูลกับผู้ให้บริการรายนั้น กรุณาติดต่อ DPO',
+      reason: 'no_dpa',
+    }, { status: 503 })
+  }
+
   const session = await getServerSession(authOptions)
   if (!session?.user) {
     return NextResponse.json({ success: false, error: 'กรุณาเข้าสู่ระบบ' }, { status: 401 })

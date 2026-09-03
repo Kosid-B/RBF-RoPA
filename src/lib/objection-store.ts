@@ -123,10 +123,16 @@ export async function decideObjection(
   const cur = (await getObjections())[id]
   if (!cur) return null
 
+  /**
+   * ลบช่องทางติดต่อกลับเมื่อตัดสินเรื่องแล้ว
+   * เก็บไว้ได้เท่าที่จำเป็นต่อการแจ้งผลตาม ม.32 เมื่อแจ้งผลแล้วจึงหมดความจำเป็น
+   * การเก็บต่อไปขัดกับหลักเก็บเท่าที่จำเป็นใน ม.22
+   */
   const rec: ObjectionRecord = {
     ...cur,
     status,
     grounds: status === 'overridden' ? grounds : cur.grounds,
+    contactNote: '',
     decidedBy: by,
     decidedAt: new Date().toISOString(),
   }

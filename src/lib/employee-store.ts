@@ -44,8 +44,15 @@ export function hashIdentifier(normalised: string): string {
   return createHmac('sha256', secret()).update(normalised).digest('hex').slice(0, 32)
 }
 
+/**
+ * ทะเบียนพนักงานเก็บเฉพาะแผนก มิได้เก็บชื่อ
+ *
+ * แผนกจำเป็นเพราะใช้กำหนดขอบเขตสิทธิ์แก้ไขทะเบียนและใช้ติดตามเรื่องเมื่อมีการแจ้งเหตุ
+ * ส่วนชื่อไม่จำเป็นต่อการทำงานใด ๆ ของระบบ การยืนยันตัวตนใช้ค่าแฮชของรหัสพนักงาน
+ * และหลักฐานการรับทราบตาม ม.23 ผูกกับค่าแฮชนั้น ซึ่งฝ่ายบุคคลเทียบกลับได้จากทะเบียนของตน
+ * จึงตัดชื่อออกตามหลักเก็บเท่าที่จำเป็นใน ม.22
+ */
 export interface EmployeeRecord {
-  name: string
   dept: string
 }
 
@@ -99,8 +106,8 @@ export async function importRoster(rows: RosterRow[]): Promise<{ added: number; 
   for (const r of rows) {
     const { kind, value } = normaliseIdentifier(r.identifier ?? '')
     if (!kind) { invalid.push(r.identifier ?? '(ว่าง)'); continue }
+    // ไม่บันทึกชื่อที่ส่งมาในไฟล์นำเข้า แม้จะมีคอลัมน์ชื่ออยู่ก็ตาม
     payload[hashIdentifier(value)] = JSON.stringify({
-      name: (r.name ?? '').trim() || 'ไม่ระบุชื่อ',
       dept: (r.dept ?? '').trim() || 'ไม่ระบุแผนก',
     })
   }

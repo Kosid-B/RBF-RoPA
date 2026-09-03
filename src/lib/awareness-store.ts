@@ -24,7 +24,6 @@ export const MIN_SCROLL = 0.8
 
 export interface AwarenessRecord {
   idHash: string
-  name: string
   dept: string
   subject: string
   firstOpenedAt: string
@@ -81,9 +80,9 @@ export async function openSession(
   const prev = await read(idHash)
 
   const rec: AwarenessRecord = prev
-    ? { ...prev, subject, lastActiveAt: now, opens: prev.opens + 1, name: employee.name, dept: employee.dept }
+    ? { ...prev, subject, lastActiveAt: now, opens: prev.opens + 1, dept: employee.dept }
     : {
-        idHash, name: employee.name, dept: employee.dept, subject,
+        idHash, dept: employee.dept, subject,
         firstOpenedAt: now, lastActiveAt: now,
         activeSeconds: 0, maxScroll: 0, opens: 1, acknowledgedAt: null,
       }
