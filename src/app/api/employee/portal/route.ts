@@ -58,6 +58,8 @@ export async function POST(req: Request) {
     edited: !!edits[r.id],
   })).sort((a, b) => a.dept.localeCompare(b.dept, 'th'))
 
+  const byAct = lawDocs.byActivity as Record<string, { thai: string[]; foreign: string[] }>
+
   // สรุปสำหรับประกาศความเป็นส่วนตัวเฉพาะพนักงาน ตาม ม.23(1) ถึง (5)
   const uniq = (arr: string[]) => [...new Set(arr)].sort((a, b) => a.localeCompare(b, 'th'))
   const notice = {
@@ -77,7 +79,8 @@ export async function POST(req: Request) {
      * ช่องกฎหมายอ้างอิงในทะเบียนถูกกรอกปนกับสัญญาและแบบฟอร์มภายใน
      * หากแสดงดิบ ๆ พนักงานจะเข้าใจว่าแบบฟอร์มภายในเป็นกฎหมาย
      */
-    laws: uniq(rows.flatMap(r => (lawDocs.byActivity as Record<string, string[]>)[r.id] ?? [])),
+    laws: uniq(rows.flatMap(r => byAct[r.id]?.thai ?? [])),
+    foreignLaws: uniq(rows.flatMap(r => byAct[r.id]?.foreign ?? [])),
     depts: uniq(rows.map(r => r.dept)),
     total: rows.length,
     sensitiveCount: rows.filter(r => r.sensitive).length,

@@ -60,20 +60,26 @@ function dedupeKey(s) {
 function normalise(s) {
   return s
     .replace(/\s+/g, ' ')
-    .replace(/^พ\.?ร\.?บ\.?\s*/i, 'พระราชบัญญัติ ')
-    .replace(/^พรบ\.?\s*/i, 'พระราชบัญญัติ ')
-    .replace(/^พ\.?ร\.?ก\.?\s*/i, 'พระราชกำหนด ')
+    .replace(/^พ\.?ร\.?บ\.?\s*/i, 'พระราชบัญญัติ')
+    .replace(/^พรบ\.?\s*/i, 'พระราชบัญญัติ')
+    .replace(/^พ\.?ร\.?ก\.?\s*/i, 'พระราชกำหนด')
     .replace(/กฏกระทรวง/g, 'กฎกระทรวง')
     .replace(/ประมวลกฏหมาย/g, 'ประมวลกฎหมาย')
     .replace(/สาธารณะสุข/g, 'สาธารณสุข')
     .replace(/กําหนด/g, 'กำหนด')
     .replace(/ดําเนิน/g, 'ดำเนิน')
     .replace(/ทํา/g, 'ทำ')
+    // เติมจุดท้ายให้ พ.ศ ที่พิมพ์ไม่ครบก่อน มิฉะนั้นกฎถัดไปจะเติมซ้ำกลายเป็น พ.ศ พ.ศ.
+    .replace(/พ\.\s*ศ(?!\.)/g, 'พ.ศ.')
     .replace(/พ\.\s*ศ\.\s*/g, 'พ.ศ. ')
+    // เว้นวรรคหน้า พ.ศ. ที่ติดกับคำก่อนหน้า เช่น ความปลอดภัยพ.ศ. 2565
+    .replace(/([ก-๙])พ\.ศ\./g, '$1 พ.ศ.')
     // เติม พ.ศ. ให้ปีที่เขียนลอย ๆ เช่น "พระราชบัญญัติอาหาร 2522"
     .replace(/(?<!พ\.ศ\.\s)(?<=\s)(25\d{2})(?=\s|$)/g, 'พ.ศ. $1')
     .replace(/\s+/g, ' ')
     .trim()
+    // ประมวลกฎหมายเป็นชื่อคงที่ ไม่ระบุปีต่อท้าย จึงตัดปีออกเพื่อให้รวมเป็นรายการเดียว
+    .replace(/^(ประมวลกฎหมายแพ่งและพาณิชย์)\s*(พ\.ศ\.\s*\d{4})?$/, '$1')
 }
 
 /** จัดประเภทของสิ่งที่ถูกกรอกในช่องนี้ */
@@ -142,9 +148,14 @@ for (const r of ropa) {
     const name = Object.entries(variants)
       .sort((x, y) => y[1] - x[1] || y[0].length - x[0].length)[0][0]
     bucket[key] = { name, count: (prev?.count ?? 0) + 1, variants }
-    if (cat === 'law' || cat === 'foreign_law') laws.push(name)
+    if (cat === 'law' || cat === 'foreign_law') laws.push({ name, foreign: cat === 'foreign_law' })
   }
-  if (laws.length) perActivity[r.id] = [...new Set(laws)]
+  if (laws.length) {
+    perActivity[r.id] = {
+      thai: [...new Set(laws.filter(x => !x.foreign).map(x => x.name))],
+      foreign: [...new Set(laws.filter(x => x.foreign).map(x => x.name))],
+    }
+  }
 }
 
 const toSorted = cat => Object.values(byCategory[cat] ?? {})

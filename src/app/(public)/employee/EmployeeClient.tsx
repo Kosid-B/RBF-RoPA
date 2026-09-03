@@ -21,7 +21,7 @@ interface Activity {
 interface Notice {
   purposes: string[]; dataTypes: string[]; sensitiveTypes: string[]
   recipients: string[]; retentions: string[]
-  bases: [string, number][]; laws: string[]
+  bases: [string, number][]; laws: string[]; foreignLaws: string[]
   depts: string[]; total: number; sensitiveCount: number
 }
 
@@ -297,6 +297,11 @@ export default function EmployeeClient() {
                     </li>
                   ))}
                 </ul>
+                {notice.foreignLaws.length > 0 && (
+                  <p className="text-[10.5px] mt-2.5" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
+                    และกฎหมายต่างประเทศอีก {notice.foreignLaws.length} ฉบับ ที่ใช้กับบริษัทในกลุ่มที่จดทะเบียนในต่างประเทศ
+                  </p>
+                )}
                 <p className="text-[10.5px] mt-2.5" style={{ color: 'var(--text-faint)', lineHeight: 1.7 }}>
                   รายการนี้แสดงเฉพาะกฎหมาย ไม่รวมสัญญา มาตรฐานการรับรอง และแบบฟอร์มภายใน
                   ซึ่งบันทึกไว้ในทะเบียนแยกต่างหาก
