@@ -2,6 +2,7 @@ import 'server-only'
 import Anthropic from '@anthropic-ai/sdk'
 import { audit } from './audit'
 import { setLiaAssessment, type LiaAssessment, type LiaRecord } from './lia-store'
+import { suggestLaws } from './law-library'
 import items from '@/data/lia-items.json'
 import ropa from '@/data/ropa-data.json'
 
@@ -56,6 +57,12 @@ const tool: Anthropic.Tool = {
       purposeFinding: { type: 'string', description: 'อธิบายความสอดคล้องหรือไม่สอดคล้อง อ้าง ม.21 การใช้นอกวัตถุประสงค์ และ ม.22 เก็บเท่าที่จำเป็น' },
       recommendedBasis: { type: 'string', enum: [...BASES], description: 'ฐานที่ควรใช้จริงสำหรับวัตถุประสงค์นี้' },
       basisReason: { type: 'string', description: 'เหตุผลที่เลือกฐานนี้ และเหตุผลที่ไม่ใช้ฐานอื่นที่ใกล้เคียง' },
+      lawCitation: {
+        type: 'string',
+        description: 'ชื่อกฎหมายที่บังคับให้ทำกิจกรรมนี้ ใช้เมื่อฐานที่เสนอคือ ม.24(6) เท่านั้น ' +
+          'ต้องคัดลอกชื่อจากรายการกฎหมายในคลังของบริษัทที่ให้ไว้เท่านั้น ห้ามเขียนชื่อกฎหมายขึ้นเอง ' +
+          'หากไม่มีฉบับใดในรายการที่บังคับกิจกรรมนี้ ให้ตอบว่า ไม่พบกฎหมายที่บังคับในคลังของบริษัท',
+      },
       liaRequired: { type: 'boolean', description: 'ต้องจัดทำ LIA หรือไม่ — จำเป็นเมื่อฐานที่ควรใช้คือ ม.24(5) เท่านั้น' },
       sensitiveFlag: { type: 'boolean', description: 'มีข้อมูลอ่อนไหวตาม ม.26 ซึ่งฐาน ม.24 เพียงลำพังใช้ไม่ได้' },
       purposeCategory: {
@@ -81,7 +88,7 @@ const tool: Anthropic.Tool = {
     required: [
       'purposeAlignment', 'purposeFinding', 'recommendedBasis', 'basisReason',
       'liaRequired', 'sensitiveFlag', 'purposeCategory', 'purposeTest', 'lessIntrusiveOption', 'necessityTest', 'balancingTest',
-      'balancingOutcome', 'safeguards', 'objectionChannel', 'dataMinimisation', 'warnings', 'summary',
+      'balancingOutcome', 'safeguards', 'objectionChannel', 'dataMinimisation', 'warnings', 'summary', 'lawCitation',
     ],
   },
 }
@@ -91,11 +98,11 @@ const SYSTEM_PROMPT = `คุณเป็นผู้ช่วยเจ้าห
 ให้ทำการทดสอบสามขั้นของ Legitimate Interests Assessment
 
 เลขมาตราที่ถูกต้อง ห้ามคลาดเคลื่อน:
-- ม.19 ความยินยอม — ไม่ใช่ ม.24(1)
-- ม.24(1) ป้องกันหรือระงับอันตรายต่อชีวิต ร่างกาย หรือสุขภาพ
-- ม.24(2) จำเป็นเพื่อการปฏิบัติตามสัญญา หรือดำเนินการตามคำขอก่อนเข้าทำสัญญา
-- ม.24(3) จำเป็นเพื่อประโยชน์สาธารณะหรือปฏิบัติหน้าที่ตามที่รัฐมอบหมาย
-- ม.24(4) ภารกิจของรัฐ — บริษัทเอกชนใช้ไม่ได้ ห้ามเสนอ
+- ม.19 ความยินยอม — มิใช่อนุมาตราใดของ ม.24
+- ม.24(1) จดหมายเหตุ เอกสารประวัติศาสตร์ การศึกษาวิจัย หรือสถิติ
+- ม.24(2) ป้องกันหรือระงับอันตรายต่อชีวิต ร่างกาย หรือสุขภาพของบุคคล
+- ม.24(3) จำเป็นเพื่อการปฏิบัติตามสัญญาซึ่งเจ้าของข้อมูลเป็นคู่สัญญา หรือดำเนินการตามคำขอก่อนเข้าทำสัญญา
+- ม.24(4) ภารกิจเพื่อประโยชน์สาธารณะหรือการใช้อำนาจรัฐ — บริษัทเอกชนใช้ไม่ได้ ห้ามเสนอ
 - ม.24(5) ประโยชน์โดยชอบด้วยกฎหมายของผู้ควบคุมหรือบุคคลอื่น — ต้องทำ LIA และต้องไม่เกินความคาดหมายของเจ้าของข้อมูล
 - ม.24(6) ปฏิบัติตามกฎหมายของผู้ควบคุมข้อมูล
 - ม.26 ข้อมูลอ่อนไหว ต้องมีฐานตาม ม.26 ต่างหาก ฐาน ม.24 เพียงลำพังใช้ไม่ได้
@@ -103,7 +110,13 @@ const SYSTEM_PROMPT = `คุณเป็นผู้ช่วยเจ้าห
 
 หลักการตัดสิน:
 1. ถ้ามีกฎหมายเฉพาะบังคับให้ทำ ให้ใช้ ม.24(6) ไม่ใช่ ม.24(5)
-2. ถ้าเจ้าของข้อมูลเป็นคู่สัญญาโดยตรงและกิจกรรมเป็นการปฏิบัติตามสัญญานั้น ให้ใช้ ม.24(2)
+   เมื่อเลือก ม.24(6) ต้องระบุชื่อกฎหมายในช่อง lawCitation โดยคัดลอกจากรายการกฎหมายในคลังของบริษัทที่แนบมาเท่านั้น
+   ห้ามเขียนชื่อกฎหมายขึ้นเองแม้จะมั่นใจ เพราะทะเบียนนี้เป็นหลักฐานที่ต้องตรวจสอบย้อนกลับได้
+   ถ้าไม่มีฉบับใดในรายการที่บังคับกิจกรรมนี้จริง ให้เลือกฐานอื่นที่เหมาะสมแทน
+   และห้ามอ้างพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคลเองเป็นเหตุให้ประมวลผล
+   เพราะกฎหมายฉบับนั้นกำกับวิธีการประมวลผล มิได้บังคับให้เก็บข้อมูล
+   เว้นแต่หน้าที่ที่กฎหมายนั้นกำหนดไว้โดยตรง เช่น การแจ้งข้อมูลเจ้าหน้าที่คุ้มครองข้อมูลตาม ม.41
+2. ถ้าเจ้าของข้อมูลเป็นคู่สัญญาโดยตรงและกิจกรรมเป็นการปฏิบัติตามสัญญานั้น ให้ใช้ ม.24(3)
 3. ฐาน ม.24(5) ใช้กับงานภายในองค์กรที่จำเป็นตามสมควรและอยู่ในความคาดหมาย
    หมวดที่มีแนวคำวินิจฉัยรองรับ ได้แก่ ความมั่นคงปลอดภัยของเครือข่ายและสารสนเทศ
    การบริหารจัดการภายในองค์กรหรือภายในกลุ่มบริษัท การติดตามหนี้ตามสัญญาที่มีผลบังคับ
@@ -195,6 +208,17 @@ export async function assessActivity(
 หากไม่ใช่ ให้เลือกฐานตามข้อเท็จจริงใหม่ และอธิบายว่าเหตุใดฐานเดิมจึงใช้ไม่ได้อีก`
     : ''
 
+  /**
+   * แนบเฉพาะกฎหมายที่น่าจะเกี่ยวข้องกับกิจกรรมนี้ ไม่แนบทั้งคลัง
+   * เพื่อให้โมเดลเลือกจากของจริง แทนการสร้างชื่อกฎหมายขึ้นเอง
+   */
+  const candidates = suggestLaws(
+    [act.activity, act.purpose, act.dept, statedPurpose].join(' '), 8)
+  const lawList = candidates.length
+    ? '\n\nกฎหมายในคลังของบริษัทที่อาจเกี่ยวข้องกับกิจกรรมนี้ ให้เลือกอ้างจากรายการนี้เท่านั้น\n'
+      + candidates.map((l, i) => `${i + 1}. [${l.code}] ${l.title}`).join('\n')
+    : '\n\nไม่พบกฎหมายในคลังของบริษัทที่ตรงกับกิจกรรมนี้'
+
   const userPrompt = `วัตถุประสงค์การประมวลผลที่ผู้ใช้กำหนด:
 ${statedPurpose}
 
@@ -211,7 +235,7 @@ ${statedPurpose}
 - ข้อมูลอ่อนไหว: ${act.sensitive ? 'ใช่ (' + (act.sensitiveType || 'ไม่ระบุประเภท') + ')' : 'ไม่'}
 - ฐานที่บันทึกไว้เดิม: ${act.lawSection || 'ไม่ได้ระบุ'}${act.lawDoc ? ' อ้างอิง ' + act.lawDoc : ''}
 
-ประเมินโดยใช้วัตถุประสงค์ที่ผู้ใช้กำหนดเป็นตัวตั้ง แล้วตรวจว่าสอดคล้องกับกิจกรรมและประเภทข้อมูลข้างต้นหรือไม่` + editedNote
+ประเมินโดยใช้วัตถุประสงค์ที่ผู้ใช้กำหนดเป็นตัวตั้ง แล้วตรวจว่าสอดคล้องกับกิจกรรมและประเภทข้อมูลข้างต้นหรือไม่` + lawList + editedNote
 
   async function generate(maxTokens: number) {
     const resp = await client.messages.create({
@@ -275,6 +299,21 @@ ${statedPurpose}
     warnings.unshift('ทะเบียน RoPA ระบุว่ากิจกรรมนี้มีข้อมูลอ่อนไหว จึงต้องมีฐานตาม ม.26 ประกอบด้วยเสมอ')
   }
 
+  /**
+   * ตรวจว่าชื่อกฎหมายที่อ้างมีอยู่ในคลังจริง
+   * หากโมเดลสร้างชื่อขึ้นเอง ต้องดักไว้ก่อนบันทึกลงทะเบียนที่ใช้เป็นหลักฐาน
+   */
+  const rawCitation = String(raw.lawCitation ?? '').trim()
+  const citationInLibrary = candidates.some(l => rawCitation && l.title.includes(rawCitation.slice(0, 30)))
+  const lawCitation = rawCitation && !citationInLibrary && basis === 'ม.24(6)'
+    ? ''
+    : rawCitation
+  if (basis === 'ม.24(6)' && rawCitation && !citationInLibrary) {
+    warnings.unshift(
+      'ระบบเสนอฐานหน้าที่ตามกฎหมาย แต่ชื่อกฎหมายที่อ้างไม่ตรงกับฉบับใดในคลังของบริษัท ' +
+      'จึงไม่บันทึกชื่อกฎหมายนั้นไว้ DPO ต้องระบุกฎหมายที่บังคับจริงก่อนใช้ฐานนี้')
+  }
+
   const assessment: LiaAssessment = {
     statedPurpose,
     purposeAlignment: String(raw.purposeAlignment ?? 'partial') as LiaAssessment['purposeAlignment'],
@@ -285,6 +324,7 @@ ${statedPurpose}
     liaRequired: Boolean(raw.liaRequired),
     sensitiveFlag: Boolean(raw.sensitiveFlag) || Boolean(act.sensitive),
     purposeCategory: String(raw.purposeCategory ?? 'other'),
+    lawCitation,
     purposeTest: String(raw.purposeTest ?? ''),
     lessIntrusiveOption: String(raw.lessIntrusiveOption ?? ''),
     necessityTest: String(raw.necessityTest ?? ''),

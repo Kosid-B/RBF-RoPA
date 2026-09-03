@@ -43,6 +43,8 @@ export interface LiaAssessment {
   purposeFinding: string
   recommendedBasis: string
   basisReason: string
+  /** ชื่อกฎหมายที่บังคับ ใช้เมื่อฐานคือ ม.24(6) และต้องมาจากคลังกฎหมายของบริษัท */
+  lawCitation?: string
   currentBasis: string
   liaRequired: boolean
   sensitiveFlag: boolean

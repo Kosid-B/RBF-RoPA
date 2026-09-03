@@ -668,7 +668,7 @@
     "securityMeasures": "ต้องได้รับการอนุมัติจากผู้ประสานงาน พนักงานแผนกพัฒนาองค์กรโดยตรง",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "พรบ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "ประกาศคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล เรื่อง มาตรการรักษาความมั่นคงปลอดภัยของผู้ควบคุมข้อมูลส่วนบุคคล พ.ศ. 2565 ข้อ 4(7)",
     "sensitive": false,
     "storageLocation": "คอมพิวเตอร์พนักงานแผนกพัฒนาองค์กร"
   },
@@ -825,7 +825,7 @@
     "securityMeasures": "ต้องได้รับการอนุมัติจากผู้ประสานงาน พนักงานแผนกพัฒนาองค์กรโดยตรง",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "พรบ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 41",
     "sensitive": false,
     "storageLocation": "คอมพิวเตอร์พนักงานแผนกพัฒนาองค์กร"
   },
@@ -1703,7 +1703,7 @@
     "securityMeasures": "แฟ้ม/ตู้เอกสารฝ่ายขาย",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "สัญญาจ้างพนักงาน",
+    "lawDoc": "ประมวลรัษฎากร",
     "sensitive": false,
     "storageLocation": "Auturized user SAP Returns Order"
   },
@@ -1720,7 +1720,7 @@
     "securityMeasures": "แฟ้ม/ตู้เอกสารฝ่ายขาย",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "สัญญาจ้างพนักงาน",
+    "lawDoc": "ประมวลรัษฎากร",
     "sensitive": false,
     "storageLocation": "Auturized user SAP Returns Order"
   },
@@ -1737,7 +1737,7 @@
     "securityMeasures": "แฟ้ม/ตู้เอกสารฝ่ายขาย",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "สัญญาจ้างพนักงาน",
+    "lawDoc": "ประมวลรัษฎากร",
     "sensitive": false,
     "storageLocation": "Auturized user SAP Returns Order"
   },
@@ -1754,7 +1754,7 @@
     "securityMeasures": "แฟ้ม/ตู้เอกสารฝ่ายขาย",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "สัญญาจ้างพนักงาน",
+    "lawDoc": "ประมวลรัษฎากร",
     "sensitive": false,
     "storageLocation": "Auturized user SAP Returns Order"
   },
@@ -1771,7 +1771,7 @@
     "securityMeasures": "แฟ้ม/ตู้เอกสารฝ่ายขาย",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "สัญญาจ้างพนักงาน",
+    "lawDoc": "ประมวลรัษฎากร",
     "sensitive": false,
     "storageLocation": "Auturized user SAP Returns Order"
   },
@@ -2233,7 +2233,7 @@
     "securityMeasures": "แฟ้ม/ตู้เอกสาร Aesses control room",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "ใบกำกับภาษี",
+    "lawDoc": "ประมวลรัษฎากร",
     "sensitive": false,
     "storageLocation": "แฟ้ม/ตู้เอกสาร Aesses control room",
     "sensitiveType": ""
@@ -4452,7 +4452,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "ประโยชน์โดยชอบด้วยกฎหมาย (Legitimate Interest)",
     "lawSection": "ม.24(5)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "คอมพิวเตอร์"
   },
@@ -4469,7 +4469,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "ประโยชน์โดยชอบด้วยกฎหมาย (Legitimate Interest)",
     "lawSection": "ม.24(5)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "คอมพิวเตอร์"
   },
@@ -4538,7 +4538,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "ออฟฟิศแผนกความปลอดภัยและสิ่งแวดล้อม/ คอมพิวเตอร์",
     "sensitiveType": ""
@@ -4556,7 +4556,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "หน้าที่ตามกฎหมาย (Legal Obligation)",
     "lawSection": "ม.24(6)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "ออฟฟิศแผนกความปลอดภัยและสิ่งแวดล้อม/ คอมพิวเตอร์",
     "sensitiveType": ""
@@ -4625,7 +4625,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "ประโยชน์โดยชอบด้วยกฎหมาย (Legitimate Interest)",
     "lawSection": "ม.24(5)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "คอมพิวเตอร์",
     "sensitiveType": ""
@@ -4643,7 +4643,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "ประโยชน์โดยชอบด้วยกฎหมาย (Legitimate Interest)",
     "lawSection": "ม.24(5)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "คอมพิวเตอร์",
     "sensitiveType": ""
@@ -4661,7 +4661,7 @@
     "securityMeasures": "แฟ้ม/ ตู้เอกสาร/ไฟล์ PDF",
     "lawfulBasis": "ประโยชน์โดยชอบด้วยกฎหมาย (Legitimate Interest)",
     "lawSection": "ม.24(5)",
-    "lawDoc": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562",
+    "lawDoc": "",
     "sensitive": false,
     "storageLocation": "ออฟฟิศแผนกความปลอดภัยและสิ่งแวดล้อม/ คอมพิวเตอร์",
     "sensitiveType": ""
@@ -5082,7 +5082,7 @@
     "retention": "ตลอดการเป็นพนักงาน, 5 ปีหลังจากพนักงานลาออก",
     "securityMeasures": "E-mail เจ้าหน้าที่ฝ่ายบุคคล / แฟ้มเอกสารห้องฝ่ายบุคคล",
     "lawfulBasis": "ประโยชน์โดยชอบด้วยกฎหมาย (Legitimate Interest)",
-    "lawSection": "ม.24(5)",
+    "lawSection": "ม.24(6)",
     "lawDoc": "พระราชกำหนดการบริหารจัดการการทำงานของคนต่างด้าว พ.ศ. 2560",
     "sensitive": true,
     "storageLocation": "E-mail เจ้าหน้าที่ฝ่ายบุคคล / แฟ้มเอกสารห้องฝ่ายบุคคล",

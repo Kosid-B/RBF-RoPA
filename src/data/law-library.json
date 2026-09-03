@@ -1,0 +1,2069 @@
+{
+  "source": "D:/RBF_PDPA/กฎหมาย",
+  "note": "ดัชนีคลังกฎหมายของบริษัท อ่านชื่อเรื่องจากหน้าแรกของเอกสารแต่ละฉบับ",
+  "total": 256,
+  "categories": [
+    "Factory",
+    "Waste,Smell and sewage",
+    "Transport",
+    "Occupational Health",
+    "Crane,Forklift,Boiler",
+    "Radiation",
+    "Fire Protection",
+    "Energy",
+    "Confined Space",
+    "Chemical",
+    "Water Pollution",
+    "รออัพเดทกฎหมาย"
+  ],
+  "laws": [
+    {
+      "category": "Factory",
+      "file": "1. FB01.pdf",
+      "code": "FB01",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 2 (พ.ศ. 2513) ออกตามความในพระราชบัญญัติโรงงาน พ.ศ. 2512 เรื่อง หนาที่ของผูรับใบอนุญาตประกอบกิจการโรงงาน 1 อาศัยอํานาจต",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/1. FB01.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "10. FB10.pdf",
+      "code": "FB10",
+      "title": "กฎกระทรวง ฉบับที่ 21 (พ.ศ. 2551) ออกตามความในพระราชบัญญัติโรงงาน พ.ศ. 2535 อาศัยอํานาจตามความในมาตรา 6 และมาตรา 8 (1) แหงพระราชบัญญัติโรงงาน พ.ศ.",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/10. FB10.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "11. FB11.pdf",
+      "code": "FB11",
+      "title": "Àπâ“ 13 √“™°‘®®“πÿ‡∫°…“ ‡≈à¡ ÒÚÒ μÕπæ‘‡»… ÒÚ˜ ß Ò æƒ»®‘°“¬π ÚıÙ˜ ª√–°“»°√–∑√«ßÕÿμ “À°√√¡ ‡√◊ËÕß ¡“μ√°“√¥”‡π‘π°“√°√≥’°“√ª√–°Õ∫°‘®°“√‚√ßß“π ´",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/11. FB11.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "12. FB12.pdf",
+      "code": "FB12",
+      "title": "กฎกระทรวง กําหนดคุณสมบัติเฉพาะของผูตรวจสอบ หลักเกณฑการขอขึ้นทะเบียนและการเพิกถอน การขึ้นทะเบียนเปนผูตรวจสอบ และหลักเกณฑการตรวจสอบอาคาร พ.ศ. 2548 อาศัยอํ",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/12. FB12.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "13. FB13.pdf",
+      "code": "FB13",
+      "title": "กฎกระทรวง กําหนดมาตรการความปลอดภัยเกี่ยวกับระบบไฟฟาในโรงงาน พ.ศ. 2550 อาศัยอํานาจตามความในมาตรา 6 และมาตรา 8 (3) (4) (6) (7) และ (8) แหง พระราชบั",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/13. FB13.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "14. FB14.pdf",
+      "code": "FB14",
+      "title": "กฎกระทรวง ยกเวนคาธรรมเนียมรายปใหแกผูประกอบกิจการโรงงาน พ.ศ. 2552 อาศัยอํานาจตามความในมาตรา 6 แหงพระราชบัญญัติโรงงาน พ.ศ. 2535 อันเปนกฎหมาย ที่มีบท",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/14. FB14.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "15. FB15.pdf",
+      "code": "FB15",
+      "title": "กฎกระทรวง ยกเวนคาธรรมเนียมรายปใหแกผูประกอบกิจการโรงงาน พ.ศ. 2553 อาศัยอํานาจตามความในมาตรา 6 แหงพระราชบัญญัติโรงงาน พ.ศ. 2535 อันเปนกฎหมาย ที่มีบท",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/15. FB15.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "16. FB16.pdf",
+      "code": "FB16",
+      "title": "ประกาศสํานักนายกรัฐมนตรี เรื่อง ห้ามขายหรือห้ามบริโภคเครื่องดื่มแอลกอฮอล์ในพื้นที่ประกอบกิจการโรงงาน พ.ศ. 2555 โดยที่เครื่องดื่มแอลกอฮอล์ได้ก่อให้เกิดปัญหาด้",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/16. FB16.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "17. FB17.pdf",
+      "code": "FB17",
+      "title": "กฎกระทรวง กําหนดมาตรฐานในการบริหาร จัดการ และดําเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทํางานเกี่ยวกับไฟฟ้า พ.ศ. 2558 อาศัยอํานาจตามความในมาตร",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/17. FB17.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "18. FB18.pdf",
+      "code": "FB18",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/18. FB18.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "19. FB19.pdf",
+      "code": "FB19",
+      "title": "ประกาศกระทรวงแรงงาน เรื่อง กําหนดสาขาอาชีพ ที่อาจเป็นอันตรายต่อสาธารณะ ซึ่งต้องดําเนินการโดยผู้ได้รับหนังสือรับรองความรู้ความสามารถ โดยที่เป็นการสมควรกําหนดสาขา",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/19. FB19.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "2. FB02.pdf",
+      "code": "FB02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/2. FB02.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "20. FB20.pdf",
+      "code": "FB20",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการฝึกอบรมความปลอดภัยในการทํางานเกี่ยวกับไฟฟ้า สําหรับลูกจ้างซึ่งปฏิบัติงานเกี่ยวกับไฟฟ้",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/20. FB20.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "21. FB21.pdf",
+      "code": "FB21",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/21. FB21.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "22. FB22.pdf",
+      "code": "FB22",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการฝึกอบรมความปลอดภัยในการทํางานเกี่ยวกับไฟฟ้า สําหรับลูกจ้างซึ่งปฏิบัติงานเกี่ยวกับไฟฟ้",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/22. FB22.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "23. FB23.pdf",
+      "code": "FB23",
+      "title": "พระราชบัญญัติ โรงงาน (ฉบับที่ 3) พ.ศ. 2562 สม",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/23. FB23.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "24. FB24.pdf",
+      "code": "FB24",
+      "title": "กฎกระทรวง ก ำหนดประเภท ชนิด และขนำดของโรงงำน พ.ศ. 2563 อำ",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/24. FB24.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "25. FB25.pdf",
+      "code": "FB25",
+      "title": "กฎกระทรวง ก ำหนดแบบค ำขออนุญำต ใบอนุญำต ใบรับรอง ค ำสั่ง และแบบหนังสือตำมกฎหมำยว่ำด้วยกำรควบคุมอำคำร พ.ศ. 2564 อำ",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/25. FB25.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "26. FB26.pdf",
+      "code": "FB26",
+      "title": "กฎกระทรวง ฉบับที่ 69 (พ.ศ. 2564) อ",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/26. FB26.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "27. FB27.pdf",
+      "code": "FB27",
+      "title": "\u000f\u0010\u000f1>#1/\u000f \u0011&?&#?P e_ ( * . 0 . `cdd ) ออ\u000f!@/ค/@/Q%*1>1@\u0012&?\u000f\u000f?!>ค/&คB/อ@ค@1 * . 0 . `c`` อ@0?0อํ@%@\u0010!@/ค/@/Q%/@!1@ c ( a ) OหN\u000f*1>1@\u0012&?\u000f\u000f?!>ค",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/27. FB27.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "28. FB28.pdf",
+      "code": "FB28",
+      "title": "'#>\u000f@0\u000f#!2/?2 > \u000f@#Oล>คBO!ค#อ\u000fO#\u000f\u000f@% N#APอ\u000f หล?\u000fN\u000f\u001f\u001f์ />$?\u000f@# Oล>N\u000fAPอ%R\u0010\u000f@#\u0010? #ํ@&?%#@\u000f(ล\u000f@#!#/\u00102อ& Oล>#?&#อ\u000f#>&&R\u001f\u001f้@Oล>&#> ? \u001f\u001f์R\u001f\u001f้@ P \"",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/28. FB28.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "29. FB29.pdf",
+      "code": "FB29",
+      "title": "'#>\u000f@0\u000f#>##/\u000fอB!2@ห\u000f##! N#APอ\u000f หล?\u000fN\u000f\u001f\u0011์ Oล>/>$?\u000f@#!#/\u00102อ&Oล>#?&#อ\u000fค/@!'ลอ ? \"\u0010อ\u000f#>&&R\u001f\u001f้@Q%P#\u000f\u000f@% Oล>Nอ\u000f2@#\u000f@#!#/\u00102อ&Oล>#?&#อ\u000fค/@!'ลอ ? \"\u0010อ",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/29. FB29.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "3. FB03.pdf",
+      "code": "FB03",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/3. FB03.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "30. FB30.pdf",
+      "code": "FB30",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/30. FB30.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "31. FB31.pdf",
+      "code": "FB31",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/31. FB31.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "4. FB04.pdf",
+      "code": "FB04",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 24 (พ.ศ. 2530) ออกตามความในพระราชบัญญัติโรงงาน พ.ศ. 2512 เรื่อง หนาที่ของผูรับใบอนุญาตประกอบกิจการโรงงาน 1 อาศัยอํานาจ",
+      "confident": true,
+      "path": "กฎหมาย/1. Factory/4. FB04.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "5. FB05.pdf",
+      "code": "FB05",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/5. FB05.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "6.FB06.pdf",
+      "code": "FB06",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/6.FB06.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "7. FB07.pdf",
+      "code": "FB07",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/7. FB07.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "8. FB08.pdf",
+      "code": "FB08",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/8. FB08.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "9. FB09.pdf",
+      "code": "FB09",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/9. FB09.pdf"
+    },
+    {
+      "category": "Factory",
+      "file": "mint-0667.pdf",
+      "code": "",
+      "title": "#+>\u000f@0\u000f+>\u001f+/\u000f)ห@\u001cR\u001f* N+APอ\u000f \u000f@+ออ\u000fO\"\"Pค+\u000f2+O@\u000fอ@ค@+O->-?\u000f1\u001b>O->คB\u001b2)\"?\u001d> \u0010อ\u000f/?2\u001cB\u001f?PQ\u0012OQ!\u000f@!Pค+\u000f2+O@\u000fอ@ค@+ P\u001c*\u001f?PN#O!\u000f@+2)ค/+\u000fํ@ห!\u001cห-?\u000fN\u000f\u001b\u0019์",
+      "confident": false,
+      "path": "กฎหมาย/1. Factory/mint-0667.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "1. WD01.pdf",
+      "code": "WD01",
+      "title": "ประกาศกรมโรงงานอุตสาหกรรม เรื่อง กําหนดวิธีการเก็บ ทําลายฤทธิ์ กําจัด ฝง ทิ้ง เคลื่อนยายและการขนสงสิ่งปฏิกูลหรือวัสดุที่ไมใชแลว (ฉบับที่ 1) พ.ศ. 2531",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/1. WD01.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "10. WD10.pdf",
+      "code": "WD10",
+      "title": "กฎกระทรวง สุขลักษณะการจัดการสิ่งปฏิกูล พ.ศ. 2561 อาศัยอํานาจตามความในมาตรา 5 วรรคหนึ่ง และมาตรา 6 วรรคหนึ่ง แห่งพระราชบัญญัติ การสาธารณสุข พ.ศ. 2535 รัฐมน",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/10. WD10.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "11. WD11.pdf",
+      "code": "WD11",
+      "title": "ประกาศกระทรวงสาธารณสุข เรื่อง วิธีการกาจัดมูลฝอยติดเชื้อด้วยวิธีอื่น พ.ศ. 2564 โด",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/11. WD11.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "12. WD12.pdf",
+      "code": "WD12",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง การจัดการสิ่งปฏิกูลหรือวัสดุที่ไม่ใช้แล้ว พ.ศ. 2566 อา",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/12. WD12.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "13. WD013.pdf",
+      "code": "WD013",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง การจัดการสิ่งปฏิกูลหรือวัสดุที่ไม่ใช้แล้ว (ฉบับที่ 2) พ.ศ. 2566 โด",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/13. WD013.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "14. WD14.pdf",
+      "code": "WD14",
+      "title": "'#>\u000f@0\u000f#!P#\u000f\u000f@%อB!2@ห\u000f##! N#APอ\u000f ห%?\u000fN\u000f\u001f\u0013์ />$?\u000f@# O%>N\u000fAPอ%R\u0010 \u000f@#\u0010ออ%B\u000f@!O%>\u000f@#อ%B\u000f@!QหO%O@2>P\u000f'\u0011>\u000fC%ห#Aอ/?2 B #?PR!NQ\u0012OO%O/ ออ\u000f%อ\u000f&#>N/\u001fP#",
+      "confident": false,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/14. WD14.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "15. WD15.pdf",
+      "code": "WD15",
+      "title": "\u000f\u0010\u000f1>#1/\u000f \u000fO@ห% /@!1\u0012@%\u000fล>N%Q%อ@\u000f@0\u0010@\u000fP1\u000f\u000f@% พ . 0 . `cdf อ@0?0อO@%@\u0010!@/ค/@/Q%/@!1@ d /11คห%@N\u000f OหN\u000fพ1>1@\u0012&?\u000f\u000f?!>P1\u000f\u000f@% พ . 0 . `cac \u0013@N\u000fO\u000fO",
+      "confident": false,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/15. WD15.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "16. WD16.pdf",
+      "code": "WD16",
+      "title": "\u000f\u0010\u000f1>#1/\u000f \u000fO@ห% คN@$11/N%?0/\u000f@1ออ\u000fQ&อ%B\u000f@! ห%?\u000f2Aอ1?&1อ\u000f\u000f@1O\u0010O\u000f Oล>\u000f@1QหO&1>\u000f@1Q%\u000f@1\u0010? \u000f@12>P\u000f'\u0011>\u000fCลห1Aอ/Cล)อ0 ( \u0011&?&#?P ` ) * . 0 . `cdf อ@",
+      "confident": false,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/16. WD16.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "2. WD02.pdf",
+      "code": "WD02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/2. WD02.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "3. WD03.pdf",
+      "code": "WD03",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง ระบบเอกสารกํากับการขนสงของเสียอันตราย พ.ศ. 2547 อาศัยอํานาจตามความในมาตรา 20 (1) และมาตรา 44 (1) แหงพระราชบัญญัติวัตถุอั",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/3. WD03.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "4. WD04.pdf",
+      "code": "WD04",
+      "title": "ประกาศกรมโรงงานอุตสาหกรรม เรื่อง หลักเกณฑการพิจารณา การแตงตั้งตัวแทนเพื่อเปนผูรวบรวมและขนสงของเสียอันตราย ตามประกาศกระทรวงอุตสาหกรรม เรื่อง การกําจัดสิ่งปฏ",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/4. WD04.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "5. WD05.pdf",
+      "code": "WD05",
+      "title": "ประกาศกรมโรงงานอุตสาหกรรม เรื่อง หลักเกณฑและวิธีการปฏิบัติเกี่ยวกับการจัดการสิ่งปฏิกูลหรือวัสดุที่ไมใชแลว พ.ศ. 2551 เพื่ออนุวัติตามขอ 17 แหงประกาศกระทร",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/5. WD05.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "6. WD06.pdf",
+      "code": "WD06",
+      "title": "กฎกระทรวง ฉบับที่ 22 (พ.ศ. 2556) ออกตามความในพระราชบัญญัติโรงงาน พ.ศ. 2535 อาศัยอํานาจตามความในมาตรา 6 วรรคหนึ่ง และมาตรา 8 (5) แห่งพระราชบัญญัติโรงงา",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/6. WD06.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "7. WD07.pdf",
+      "code": "WD07",
+      "title": "กฎกระทรวง สุขลักษณะการจัดการมูลฝอยทั่วไป พ.ศ. 2560 อาศัยอํานาจตามความในมาตรา 5 วรรคหนึ่ง แห่งพระราชบัญญัติการสาธารณสุข พ.ศ. 2535 และมาตรา 6 วรรคหนึ่ง แห่ง",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/7. WD07.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "8. WD08.pdf",
+      "code": "WD08",
+      "title": "ระเบียบกรมโรงงานอุตสาหกรรม ว่าด้วยหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาตและการอนุญาตให้นําสิ่งปฏิกูลหรือวัสดุที่ไม่ใช้แล้ว ออกนอกบริเวณโรงงานผ่านระบบอิเล็กทรอน",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/8. WD08.pdf"
+    },
+    {
+      "category": "Waste,Smell and sewage",
+      "file": "9. WD09.pdf",
+      "code": "WD09",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง ยกเว้นไม่ต้องขออนุญาตนําสิ่งปฏิกูลหรือวัสดุที่ไม่ใช้แล้ว ที่ไม่เป็นของเสียอันตรายออกนอกบริเวณโรงงาน พ.ศ. 2561 เนื่องด้วยสิ่งปฏ",
+      "confident": true,
+      "path": "กฎหมาย/10. Waste,Smell and sewage/9. WD09.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "1. TR01.pdf",
+      "code": "TR01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/11. Transport/1. TR01.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "2. TR02.pdf",
+      "code": "TR02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/11. Transport/2. TR02.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "3. TR03.pdf",
+      "code": "TR03",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/11. Transport/3. TR03.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "4. TR04.pdf",
+      "code": "TR04",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/11. Transport/4. TR04.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "5. TR05.pdf",
+      "code": "TR05",
+      "title": "กฎกระทรวง ความปลอดภัยในการขนส่ง พ.ศ. 2558 อาศัยอํานาจตามความในมาตรา 7 วรรคหนึ่ง และมาตรา 102 (4) แห่งพระราชบัญญัติ การขนส่งทางบก พ.ศ. 2522 และมาตรา 36 แ",
+      "confident": true,
+      "path": "กฎหมาย/11. Transport/5. TR05.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "6. TR06.pdf",
+      "code": "TR06",
+      "title": "กฎกระทรวง การกําหนดประเภทผู้ได้รับใบอนุญาตประกอบการขนส่ง ที่ต้องจัดให้มีสมุดประจํารถ ประวัติผู้ประจํารถ รายงานการขนส่ง และรายงานอุบัติเหตุที่เกิดจากการขนส่ง พ.",
+      "confident": true,
+      "path": "กฎหมาย/11. Transport/6. TR06.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "7. TR07.pdf",
+      "code": "TR07",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/11. Transport/7. TR07.pdf"
+    },
+    {
+      "category": "Transport",
+      "file": "8. TR08.pdf",
+      "code": "TR08",
+      "title": "ประกาศกรมการขนส่งทางบก เรื่อง ก าหนดคุณลักษณะ สี ขนาด จานวน และตาแหน่งการติดตั้ง รวมทั้งประเภทและลักษณะของรถที่ต้องมีอุปกรณ์หรือแผ่นสะท้อนแสง พ.ศ. 2566 ตา",
+      "confident": true,
+      "path": "กฎหมาย/11. Transport/8. TR08.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "1. SO01.pdf",
+      "code": "SO01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/1. SO01.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "10. SO10.pdf",
+      "code": "SO10",
+      "title": "กฎกระทรวง กําหนดมาตรฐานในการบริหารและการจัดการดานความปลอดภัย อาชีวอนามัย และสภาพแวดลอมในการทํางานเกี่ยวกับความรอน แสงสวาง และเสียง พ.ศ. 2549 อาศัยอํานาจต",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/10. SO10.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "11. SO11.pdf",
+      "code": "SO11",
+      "title": "ประกาศกระทรวงทรัพยากรธรรมชาติและสิ่งแวดลอม เรื่อง กําหนดมาตรฐานควบคุมการปลอยทิ้งอากาศเสียจากโรงงานอุตสาหกรรม เพื่อกําหนดมาตรฐานควบคุมการปลอยทิ้งอากาศเสียจากโ",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/11. SO11.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "12. SO12.pdf",
+      "code": "SO12",
+      "title": "ประกาศกระทรวงทรัพยากรธรรมชาติและสิ่งแวดลอม เรื่อง กําหนดใหโรงงานอุตสาหกรรมเปนแหลงกําเนิดมลพิษที่จะตองถูกควบคุม การปลอยทิ้งอากาศเสียออกสูบรรยากาศ เพื่อกํา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/12. SO12.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "13. SO13.pdf",
+      "code": "SO13",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/13. SO13.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "14. SO14.pdf",
+      "code": "SO14",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง กําหนดคาปริมาณของสารเจือปนในอากาศที่ระบายออกจากโรงงาน พ.ศ. 2549 อาศัยอํานาจตามความในขอ 16 แหงกฎกระทรวงฉบับที่ 2 (พ.ศ. 2",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/14. SO14.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "15. SO15.pdf",
+      "code": "SO15",
+      "title": "ประกาศกรมสวัสดิการและคุมครองแรงงาน เรื่อง หลักเกณฑ วิธีดําเนินการตรวจวัดและวิเคราะหสภาวะการทํางานเกี่ยวกับระดับความรอน แสงสวาง หรือเสียงภายในสถานประกอบกิจก",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/15. SO15.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "16. SO16.pdf",
+      "code": "SO16",
+      "title": "ประกาศคณะกรรมการควบคุมมลพิษ เรื่อง วิธีการตรวจวัดระดับเสียงพื้นฐาน ระดับเสียงขณะไมมีการรบกวน การตรวจวัดและคํานวณระดับเสียงขณะมีการรบกวน การคํานวณคาระดับการรบก",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/16. SO16.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "17. SO17.pdf",
+      "code": "SO17",
+      "title": "\u0002\u0003\u0004\u0005 \u0006\u0007 \b \u000e \u000f\u0010\u0003\u0011\u0012\b\u0013\u0014 \u0015\u0006 \u0016 \u0017\u0005\u0018ก\u0012\u001a\u001a\u0005\u0003\u001b\b\u001cก\u0014\u0005 \u000e \u001d \u0003\u0005\u001e \u001f\u001f\u0015 \u0017!ก\u0005\u0013ก\u0017 \"#$\"%\u0012ก\u0005\u0017& !\u001e\u001b\u0004 \u001e\u0017\u0010\u0016&\u0017\u0016\u0016\u0005\u0003 \u0002\u0003\u0004\u0005\u0006\u0007 \b ก \u0003\b \u0007ก \u0003\u000e\u000f \u0002\u0010\u0011\u0010ก \u0003\u0012\u0003\u0004\u0006\u0013\u0014\u0007\u0002\u0006ก\u0013 \u0003\u0015 \u0016\u0016 \u0015\u0003\u0017 \u0010",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/17. SO17.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "18. SO18.pdf",
+      "code": "SO18",
+      "title": "พระราชบัญญัติ ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทํางาน พ.ศ. 2554 ภูมิพลอดุลยเดช ป.ร.ให้ไว้ ณ วันที่ 12 มกราคม พ.ศ. 2554 เป็นปีที่ 66 ในรัชกาล",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/18. SO18.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "19. SO19.pdf",
+      "code": "SO19",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง กําหนดมาตรฐานอุปกรณ์คุ้มครองความปลอดภัยส่วนบุคคล พ.ศ. 2554 โดยที่พระราชบัญญัติความปลอดภัย อาชีวอนามัย และสภาพแวดล้",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/19. SO19.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "2. SO02.pdf",
+      "code": "SO02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/2. SO02.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "20. SO20.pdf",
+      "code": "SO20",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง สัญลักษณ์เตือนอันตราย เครื่องหมายเกี่ยวกับความปลอดภัย อาชีวอนามัย และสภาพแวดล้อม ในการทํางาน และข้อความแสดงสิทธิและหน",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/20. SO20.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "21. SO21.pdf",
+      "code": "SO21",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการฝึกอบรมผู้บริหาร หัวหน้างาน และลูกจ้าง ด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในกา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/21. SO21.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "22. SO22.pdf",
+      "code": "SO22",
+      "title": "กฎกระทรวง กําหนดมาตรฐานในการบริหาร จัดการ และดําเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทํางานเกี่ยวกับความร้อน แสงสว่าง และเสียง พ.ศ. 2559 อาศ",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/22. SO22.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "23. SO23.pdf",
+      "code": "SO23",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง มาตรฐานระดับเสียงที่ยอมให้ลูกจ้างได้รับเฉลี่ยตลอดระยะเวลาการทํางานในแต่ละวัน โดยที่กฎกระทรวงกําหนดมาตรฐานในการบริหาร",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/23. SO23.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "24. SO24.pdf",
+      "code": "SO24",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง มาตรฐานความเข้มของแสงสว่าง โดยที่กฎกระทรวงกําหนดมาตรฐานในการบริหาร จัดการ และดําเนินการด้านความปลอดภัย อาชีวอนามัย แล",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/24. SO24.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "25. SO25.pdf",
+      "code": "SO25",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง กําหนดแบบรายงานผลการตรวจวัดและวิเคราะห์สภาวะการทํางาน เกี่ยวกับความร้อน แสงสว่าง และเสียงภายในสถานประกอบกิจการ โดยที่",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/25. SO25.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "26. SO26.pdf",
+      "code": "SO26",
+      "title": "ประกาศกระทรวงสาธารณสุข เรื่อง ก าหนดประเภทหรือชื่อของสถานที่สาธารณะ สถานที่ทางาน และยานพาหนะ ให้ส่วนหนึ่งส่วนใดหรือทั้งหมดของสถานที่และยานพาหนะ เป็นเขตปลอดบุหรี่ หรือเขตสูบบุหรี่ในเขตปลอดบุหรี่ พ.ศ. 2561 อา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/26. SO26.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "27. SO27.pdf",
+      "code": "SO27",
+      "title": "ประกาศกระทรวงสาธารณสุข เรื่อง ก าหนดค่ามาตรฐานมลพิษทางเสียงอันเกิดจากการประกอบกิจการที่เป็นอันตรายต่อสุขภาพ พ.ศ. 2561 โด",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/27. SO27.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "28. SO28.pdf",
+      "code": "SO28",
+      "title": "พระราชบัญญัติ ควบคุมโรคจากการประกอบอาชีพและโรคจากสิ่งแวดล้อม พ.ศ. 2562 พร",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/28. SO28.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "29. SO29.pdf",
+      "code": "SO29",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/29. SO29.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "3. SO03.pdf",
+      "code": "SO03",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/3. SO03.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "30. SO30.pdf",
+      "code": "SO30",
+      "title": "กฎกระทรวง ก ำหนดมำตรฐำนในกำรบริหำร จัดกำร และดำเนินกำรด้ำนควำมปลอดภัย อำชีวอนำมัย และสภำพแวดล้อมในกำรทำงำน ในสถำนที่ที่มีอันตรำยจำกกำรตกจำกที่สูงและที่ลำดชัน จำกวัสดุกระเด็น ตกหล่น และพังทลำย และจำกกำรตกลงไปในภำชนะเก็บหรือรองรับวัสดุ พ.ศ. 2564 อำ",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/30. SO30.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "31. SO31.pdf",
+      "code": "SO31",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง ก าหนดงานที่ลูกจ้างทาเกี่ยวกับสารเคมีอันตรายที่นายจ้างต้องจัดให้มีการตรวจสุขภาพของลูกจ้าง โดยที่กฎกระทรวงกาหนดมาตรฐานการตรวจสุขภาพลูกจ้างซึ่งท างานเกี่ยวกับปัจจัยเสี่ยง พ.ศ. 2563 กา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/31. SO31.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "32. SO32.pdf",
+      "code": "SO32",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง ก าหนดแบบและวิธีการส่งผลการตรวจสุขภาพของลูกจ้างที่ผิดปกติหรือที่มีอาการ หรือเจ็บป่วยเนื่องจากการทางาน การให้การรักษาพยาบาล และการป้องกันแก้ไข โดยที่กฎกระทรวงกาหนดมาตรฐานการตรวจสุขภาพลูกจ้างซึ่งท างานเกี่ยวกับปัจจัยเสี่ยง พ.ศ. 2563 กา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/32. SO32.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "33. SO33.pdf",
+      "code": "SO33",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง ก าหนดแบบสมุดสุขภาพประจ าตัวของลูกจ้างซึ่งทางานเกี่ยวกับปัจจัยเสี่ยง โดยที่กฎกระทรวงกาหนดมาตรฐานการตรวจสุขภาพลูกจ้างซึ่งท างานเกี่ยวกับปัจจัยเสี่ยง พ.ศ. 2563 กา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/33. SO33.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "34. SO34.pdf",
+      "code": "SO34",
+      "title": "ประกาศกระทรวงสาธารณสุข เรื่อง หลักเกณฑ์ วิธีการ การควบคุมคุณภาพและการจัดการ สุขลักษณะของการจ าหน่ายอาหารประเภทปรุงส าเร็จ ในสถานที่จาหน่ายอาหาร พ.ศ. 2564 โด",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/34. SO34.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "35. SO35.pdf",
+      "code": "SO35",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/35. SO35.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "36. SO36.pdf",
+      "code": "SO36",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการตรวจวัด และการวิเคราะห์สภาวะการท างานเกี่ยวกับระดับความร้อน แสงสว่าง หรือเสียง รวมทั้งระยะเวลาและประเภทกิจการที่ต้องดาเนินการ (ฉบับที่ 2) โดยที่เป็นการสมควรแก้ไขเพิ่มเติมประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการตรวจวัด และการวิเคราะห์สภาวะการทางานเกี่ยวกับระดับความร้อน แสงสว่าง หรือเสียง รวมทั้งระยะเวลาและประเภทกิจการที่ต้องดาเนินการ ลงวันที่ 8 กุมภาพันธ์ พ.ศ. 2561 เพ",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/36. SO36.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "37. SO37.pdf",
+      "code": "SO37",
+      "title": "กฎกระทรวง ก ำหนดมำตรฐำนเกี่ยวกับระบบกำรจัดกำรด้ำนควำมปลอดภัย พ.ศ. 2565 อำ",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/37. SO37.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "38. SO38.pdf",
+      "code": "SO38",
+      "title": "กฎกระทรวง การจัดให้มีเจ้าหน้าที่ความปลอดภัยในการท างาน บุคลากร หน่วยงาน หรือคณะบุคคลเพื่อด าเนินการด้านความปลอดภัย ในสถานประกอบกิจการ พ.ศ. 2565 อา",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/38. SO38.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "39. SO39.pdf",
+      "code": "SO39",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง การแจ้งการขึ้นทะเบียน การพ้นจากตาแหน่งหรือพ้นจากหน้าที่ ของเจ้าหน้าที่ความปลอดภัยในการท างาน และผู้บริหารหน่วยงานความปลอดภัย โดยที่กฎกระทรวงการจัดให้มีเจ้าหน้าที่ความปลอดภัยในการทางาน บุคลากร หน่วยงาน หรือคณะบุคคลเพื่อดาเนินการด้านความปลอดภัยในสถานประกอบกิจการ พ.ศ. 2565 ข้",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/39. SO39.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "4. SO04.pdf",
+      "code": "SO04",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/4. SO04.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "40. SO40.pdf",
+      "code": "SO40",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง แบบรายงานผลการดาเนินงานของเจ้าหน้าที่ความปลอดภัยในการทางาน ระดับเทคนิค ระดับเทคนิคขั้นสูง และระดับวิชาชีพ โดยที่กฎกระทรวงการจัดให้มีเจ้าหน้าที่ความปลอดภัยในการทางาน บุคลากร หน่วยงาน หรือคณะบุคคลเพื่อดาเนินการด้านความปลอดภัยในสถานประกอบกิจการ พ.ศ. 2565 ข้",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/40. SO40.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "41. SO41.pdf",
+      "code": "SO41",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง การฝึกอบรมหรือการพัฒนาความรู้ของเจ้าหน้าที่ความปลอดภัยในการทางานระดับเทคนิค ระดับเทคนิคขั้นสูง และระดับวิชาชีพ เกี่ยวกับความปลอดภัยในการท างานเพิ่มเติม โดยที่กฎกระทรวงการจัดให้มีเจ้าหน้าที่ความปลอดภัยในการทางาน บุคลากร หน่วยงาน หรือคณะบุคคลเพื่อดาเนินการด้านความปลอดภัยในสถานประกอบกิจการ พ.ศ. 2565 ข้",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/41. SO41.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "42. SO42.pdf",
+      "code": "SO42",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักสูตรการฝึกอบรม คุณสมบัติวิทยากร และการด าเนินการฝึกอบรมเจ้าหน้าที่ความปลอดภัย ในการท างานระดับหัวหน้างานและระดับบริหาร โดยที่กฎกระทรวงการจัดให้มีเจ้าหน้าที่ความปลอดภัยในการทางาน บุคลากร หน่วยงาน หรือคณะบุคคลเพื่อดาเนินการด้านความปลอดภัยในสถานประกอบกิจการ พ.ศ. 2565 ข้",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/42. SO42.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "43. SO43.pdf",
+      "code": "SO43",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักสูตรการฝึกอบรม คุณสมบัติวิทยากร และการด าเนินการฝึกอบรมคณะกรรมการ ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการท างานของสถานประกอบกิจการ และผู้บริหารหน่วยงานความปลอดภัย โดยที่กฎกระทรวงการจัดให้มีเจ้าหน้าที่ความปลอดภัยในการทางาน บุคลากร หน่วยงาน หรือคณะบุคคลเพื่อดาเนินการด้านความปลอดภัยในสถานประกอบกิจการ พ.ศ. 2565 ข้",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/43. SO43.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "44. SO44.pdf",
+      "code": "SO44",
+      "title": "ประกาศกรมควบคุมมลพิษ เรื่อง ดัชนีคุณภาพอากาศของประเทศไทย พ.ศ. 2566 โด",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/44. SO44.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "45. SO45.pdf",
+      "code": "SO45",
+      "title": "'1>\u000f@0\u000f1/2/?2 > \u000f@1Oล>คBO/ค1อ\u000fO1\u000f\u000f@% N1ANอ\u000f หล?\u000fN\u000f\u001f\u001f์ />$?\u000f@1 Oล>N\u000fANอ%R\u0010\u000f@1)ึ\u000fอ&1/(CO&1>ห@1 ห?/ห%O@\u000f@% Oล>ลC\u000f\u0010O@\u000f O @%ค/@/'ลอ .?0 อ@\u0012?/อ%@/",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/45. SO45.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "46. SO46.pdf",
+      "code": "SO46",
+      "title": "'#>\u000f@0\u000f#!P#\u000f\u000f@%1B!2@/\u000f##! N#AP1\u000f />$?\u000f@#!#/\u0010/? #> ? &N2?\"\u000f\u000f@##&\u000f/% #> ? &N2?\"\u000fN\u0011ล?P\" `b \u0012?P/P!\u000f Oล>#> ? &N2?\"\u000f2C\u000f2B #?PN\u000f> \u0010@\u000f\u000f@#'#>\u000f1&\u000f>\u0010\u000f@",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/46. SO46.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "47. SO47.pdf",
+      "code": "SO47",
+      "title": "\u000f\u0010\u000f1>\u00191/\u000f \u000f@1อ\u001bB\u000f@\u0017N\u001d็\u001b\u001eCO\u0012ํ@\u001b@\u000f\u000f@1\u0016O@\u001bค/@/\u001d3อ\u0016.?0 อ@\u0012?/อ\u001b@/?0 O3>2.@ O/\u00163Oอ/Q\u001b\u000f@1\u0019ํ@\u000f@\u001b . 0 . 2567 อ@0?0อํ@\u001b@\u0010\u0017@/ค/@/Q\u001b/@\u00171@ c /11คห\u001b@P\u000f O3",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/47. SO47.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "48. SO48.pdf",
+      "code": "SO48",
+      "title": "\u001d%>\u000f@0\u000f%>\u0019%/\u000fO%\u000f\u000f@\u001b N%APอ\u000f \u000f@%\u001d%>N#>\u001bอ?\u001b\u0017%@$ \u000f@%0@\u000f1@\u001e'\u000f%>\u0019\u001c\u0010อ\u000f2\"@ O/\u0016'Oอ#Q\u001b\u000f@%\u0019ํ@\u000f@\u001b O'>\u000f@%\u0010?\u0016\u0019ํ@O\u001e\u001bค/\u001cคB#\u0016CO''C\u000f\u0010O@\u000fO'>2\u0018@\u001b\u001d%>\u000fอ\u001c\u000f>\u0010\u000f@% อ@",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/48. SO48.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "49. SO49.pdf",
+      "code": "SO49",
+      "title": ")1>\u000f@0\u000f1/2/?2\">\u000f@1O3>คBO/ค1อ\u000fO1\u000f\u000f@' N1APอ\u000f \u000f@1N%?0(N%N@/B > \u000f@10@\u000f1@R/N#Pํ@\u000f/N@)1>\u000f\u000f@#1?2@\u0010@อ@\u0012?/อ'@/?0O3>ค/@/)3อ\".?0 P\"0%?P\u000f\u0010\u000f1>%1/\u000f\u000f@1\u0010?\"Q",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/49. SO49.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "5. SO05.pdf",
+      "code": "SO05",
+      "title": "Àπâ“ 5 √“™°‘®®“πÿ‡∫°…“ ‡≈à¡ ÒÚ μÕπæ‘‡»… ÒÛ¯ ß Û ∏—π«“§¡ ÚıÙˆ ª√–°“»°√–∑√«ßÕÿμ “À°√√¡ ‡√◊ËÕß ¡“μ√°“√§ÿâ¡§√Õß§«“¡ª≈Õ¥¿—¬„π°“√ª√–°Õ∫°‘®°“√‚√ßß",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/5. SO05.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "50. SO50.pdf",
+      "code": "SO50",
+      "title": "1>N&?0&\u000f1/2/?2 > \u000f@1O3>คBO/ค11\u000fO1\u000f\u000f@% /N@ O /0/3?\u000fN\u000f\u001f\u0013์\u000f@1'1>N/>%P 0/>$?\u000f@1# 21& /3?\u000f2C!1N\u0010O@/%O@#?Pค/@/'31 .?0Q%\u000f@1#O@\u000f@% 1> ? &N#ค%>ค\u0010?Q%2",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/50. SO50.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "51. SO51.pdf",
+      "code": "SO51",
+      "title": "กฎกระทรวงการอนุญาตเป็นผู้ชำนาญการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2567 --",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/51. SO51.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "52. SO52.pdf",
+      "code": "SO52",
+      "title": "1>N&?0&\u000f1/2/?2 > \u000f@1Oล>คBO/ค1อ\u000fO1\u000f\u000f@% /N@ O /0\u000f@1!1/\u00102\"@%'1>\u000fอ&\u000f>\u0010\u000f@1!@/*1>1@\u0012&?\u000f\u000f?!>ค/@/'ลอ .?0 อ@\u0012?/อ%@/?0 Oล>2.@*O/ ลOอ/Q%\u000f@1#ํ@\u000f@% * . 0",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/52. SO52.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "53. SO53.pdf",
+      "code": "SO53",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/53. SO53.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "54. SO54.pdf",
+      "code": "SO54",
+      "title": "'1>\u000f@0\u000f1/ค/&คB/P1ค N1APอ\u000f \u000fํ@ห% O&&\u000f@1O\u0010O\u000f \u000f@11?&O\u0010O\u000f \u000f@11@0\u000f@% Oล>/>$?\u000f@1O\u0010O\u000fOล>\u000f@11@0\u000f@%N*>P/N!>/ Q%\u000f1\u001f?*&(CO\u0013@P\u000fN'็%ห1Aอ/?Nห!Bอ?%ค/12\u000f2?0",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/54. SO54.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "55. SO55.pdf",
+      "code": "SO55",
+      "title": "'/>\u000f@0\u000f/>#//\u000f2@$@/\u001f2B\u0010 N/AP/\u000f \u0012AP/ห/A//@\u000f@/2ํ@ค?\u000f\u0010/\u000fP/ค\u0010@\u000f\u000f@/'/>\u000f/&/@\u0012?* * . 0 . `cdf P .#?PN'็%\u000f@/2-ค//'/?&'/B\u000f'/>\u000f@0\u000f/>#//\u000f2@$@/\u001f2B\u0010 N/AP/",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/55. SO55.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "56. SO56.pdf",
+      "code": "SO56",
+      "title": "'1>\u000f@0\u000f1>#1/\u000f2@$@1\u001f2B\u0010 N1APอ\u000f \u0012APอห1Aออ@\u000f@12ํ@ค?\u000f\u0010อ\u000fP1ค\u0010@\u000f2>P\u000fO/ ลOอ/ * . 0 . `cdf P 0#?PN'็%\u000f@12/ค/1'1?&'1B\u000f'1>\u000f@0\u000f1>#1/\u000f2@$@1\u001f2B\u0010 N1APอ\u000f \u0012",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/56. SO56.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "57. SO57.pdf",
+      "code": "SO57",
+      "title": "'%>\u000f@0ค\u001f>\u000f%%#\u000f@%2>P\u000fO/ ลOอ#OหN\u000f\u0012@!> N%APอ\u000f \u000fํ@ห% #@!%\u0012@%คB\u001f\"@ อ@\u000f@0Q%&%%$@\u000f@0P $#?P/R' . 0 . `cdg P $#?PN'็%\u000f@%2#ค/%'%?&'%B\u000f\u000f@%\u000fํ@ห% #@!%\u0012@%",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/57. SO57.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "58. SO58.pdf",
+      "code": "SO58",
+      "title": "'/>\u000f@0\u000f/-2/?2 B \u000f@/O1>คFO-ค/อ\u000fO/\u000f\u000f@% N/EPอ\u000f \u0010Oอค/@-O2 \u000f2B#$BO1>ห%O@#CP\u0010อ\u000f%@.\u0010O@\u000fO1>1G\u000f\u0010O@\u000f 2?\u000f1?\u000f1\u001f์N!Eอ%อ?%!/@. O1>Nค/EPอ\u000fห-@. N\u000fCP./\u000f?&ค/@",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/58. SO58.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "59. SO59.pdf",
+      "code": "SO59",
+      "title": "'1>\u000f@0\u000f1/2/?2 B \u000f@1Oล>คFO/ค1อ\u000fO1\u000f\u000f@% N1ENอ\u000f O&&คA\u0010อ Q&1?&คA\u0010อ Q&อ%F\u000f@! Oล>Q&O#%Q&อ%F\u000f@!N'็%(GOชA%@\u000f\u000f@1 O @%ค/@/'ลอ .?0 อ@ชC/อ%@/?0 Oล>2.@พO/",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/59. SO59.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "6. SO06.PDF",
+      "code": "SO06",
+      "title": "Àπâ“ 16 √“™°‘®®“πÿ‡∫°…“ Ò ¡‘∂ÿπ“¬π ÚıÙ˜ ‡≈à¡ ÒÚÒ μÕπ∑’Ë Ûı ° °Æ°√–∑√«ß °”Àπ¥Õ—μ√“πÈ”Àπ—°∑’Ëπ“¬®â“ß„Àâ≈Ÿ°®â“ß∑”ß“π‰¥â æ.». ÚıÙ˜ Õ“»—¬Õ”π“®μ“",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/6. SO06.PDF"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "60. SO60.pdf",
+      "code": "SO60",
+      "title": "\u001d1>\u000f@0\u000f1/2/?2\u0016B\u000f@1O3>คFO/ค1อ\u000fO1\u000f\u000f@\u001b N1EPอ\u000f ห3?\u000f2G\u00171\u000f@1\u001f@\u000fอ\u001c1/ คF\u00152/\u001c?\u0017B\u0010อ\u000f/B\u00190@\u000f1 \u000f@1\u0016AN\u001bB\u001b\u000f@1\u001f@\u000fอ\u001c1/ O3>\u000f@1\u001d1>N/B\u001b \u001eGO\u0012A\u001b@\u000f\u000f@1\u0016O@\u001bค/@/\u001d3อ\u0016.",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/60. SO60.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "61. SO61.pdf",
+      "code": "SO61",
+      "title": "'1>\u000f@0\u000f1/2/?2 B \u000f@1Oล>คFO/ค1อ\u000fO1\u000f\u000f@% N1ENอ\u000f O&&O\u0010O\u000f\u000fAห% \u000f@1 Oล>O&&1@0\u000f@%21F'(ล\u000f@1'\u0011B&?!B\u000f@%\u0010อ\u000f(GOชA%@\u000f\u000f@1 O @%ค/@/'ลอ .?0 อ@ชC/อ%@/?0 Oล>2.@",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/61. SO61.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "62. SO62.pdf",
+      "code": "SO62",
+      "title": ")1>\u000f@0\u000f1/2/?2\"B\u000f@1Oล>คFO/ค1อ\u000fO1\u000f\u000f@' N1ENอ\u000f หล?\u000fN\u000f!\u001f์Oล>/B&C\u000f@1\u000f@1+@\u000fอ(1/ห1Eอ\u000f@1,? '@ค/@/1GON,BN/N#B/\u0010อ\u000f*GOชA'@\u000f\u000f@1 \"O@'ค/@/)ลอ\".?0 อ@ชC/อ'@/",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/62. SO62.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "63. SO63.pdf",
+      "code": "SO63",
+      "title": "ประกาศกระทรวงแรงงาน เรื่อง ก าหนดชนิดของโรคซึ่งเกิดขึ้นตามลักษณะหรือสภาพของงานหรือเนื่องจากการท างาน โดยที่เป็นการสมควรปรับปรุงประกาศกระทรวงแรงงาน เรื่อง กาหนดชนิดของโรคซึ่งเกิดขึ้น ตามลักษณะหรือสภาพของงานหรือเนื่องจากการท างาน อาศัยอานาจตามความในมาตรา 6 วรรคหนึ่ง และมาตรา 14 แห่งพระราชบัญญัติเงินทดแทน พ.ศ. 2537 รั",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/63. SO63.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "64. SO64.pdf",
+      "code": "SO64",
+      "title": "'1>\u000f@0\u000f1>#1/\u000f2@$@1\u001f2F\u0010 N1EP/\u000f \u0012EP/O3>/@\u000f@12Aค?ญ\u0010/\u000fP1ค!B !N//?%!1@0 (\u0011&?&#CP c) .0. `cd_ P 0#CPN'็%\u000f@12/ค/1QหO/C\u000f@1'1>\u000f@0QหOP1ค!B N\u0012EQ/R/1?20",
+      "confident": false,
+      "path": "กฎหมาย/2. Occupational Health/64. SO64.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "7. SO07.pdf",
+      "code": "SO07",
+      "title": "กฎกระทรวง วาดวยการจัดสวัสดิการในสถานประกอบกิจการ พ.ศ. 2548 อาศัยอํานาจตามความในมาตรา 6 และมาตรา 95 แหงพระราชบัญญัติคุมครองแรงงาน พ.ศ. 2541 อันเปนพระร",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/7. SO07.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "8. SO08.pdf",
+      "code": "SO08",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง กําหนดคาปริมาณของสารเจือปนในอากาศที่ระบายออกจากโรงงาน พ.ศ. 2549 อาศัยอํานาจตามความในขอ 16 แหงกฎกระทรวงฉบับที่ 2 (พ.ศ. 2",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/8. SO08.pdf"
+    },
+    {
+      "category": "Occupational Health",
+      "file": "9. SO09.pdf",
+      "code": "SO09",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง กําหนดคาระดับเสียงการรบกวนและระดับเสียงที่เกิดจากการประกอบกิจการโรงงาน พ.ศ. 2548 อาศัยอํานาจตามความในขอ 17 แหงกฎกระทรวง ฉบั",
+      "confident": true,
+      "path": "กฎหมาย/2. Occupational Health/9. SO09.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "1. SM01.pdf",
+      "code": "SM01",
+      "title": "กฎกระทรวง กําหนดมาตรการความปลอดภัยเกี่ยวกับหมอน้ํา หมอตมที่ใชของเหลวเปนสื่อนําความรอน และภาชนะรับแรงดันในโรงงาน พ.ศ. 2549 อาศัยอํานาจตามความในมาตรา 6 แ",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/1. SM01.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "10. SM10.pdf",
+      "code": "SM10",
+      "title": "#+>\u000f@0\u000f+)2/?2\u001c>\u000f@+O->คBO)ค+/\u000fO+\u000f\u000f@! N+AP/\u000f ห-?\u000f2C\u001d+\u000f@+%@\u000f/\"+)$CO\"?\u000fค?\"#ั้!\u0010?P! $COQหO2?\u0015\u0015@\u001bO\u000fN$CO\"?\u000fค?\"#ั้!\u0010?P! $CO*@\u001cN\u000f@>/?2\u001cB ห+A/$COค/\"คB",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/10. SM10.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "11. SM11.pdf",
+      "code": "SM11",
+      "title": "'1>\u000f@0\u000f1/2/?2 > \u000f@1Oล>คBO/ค1อ\u000fO1\u000f\u000f@% N1ANอ\u000f \u000fํ@ห% 1C'.@พ\u000f@1QชO2?\u000f\u000f@\u001f/AอQ%\u000f@12ANอ2@11>ห/N@\u000f(CO'\u0011>&?!>\u000f@%N\u000f?N0/\u000f?&'ั้%\u0010?N% P 0#?N\u000f\u0010\u000f1>#1/\u000f\u000fํ@ห",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/11. SM11.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "12. SM12.pdf",
+      "code": "SM12",
+      "title": "'1>\u000f@0\u000f1/2/?2 > \u000f@1Oล>คBO/ค1อ\u000fO1\u000f\u000f@% N1APอ\u000f O&&O\u0010O\u000f\u000f@1QชO\u000f@%ห1Aอ0\u000fNล>\u000f\u000f@1QชO\u000f@%ห/Oอ%Qํ@ ห/Oอ!O/#?PQชO\u0010อ\u000fNหล/N'็%2APอ%ํ@ค/@/1Oอ% ห1Aอ.@ช%>1?&",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/12. SM12.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "13. SM13.pdf",
+      "code": "SM13",
+      "title": "'1>\u000f@0\u000f1/2/?2 > \u000f@1Oล>คBO/ค1อ\u000fO1\u000f\u000f@% N1ANอ\u000f O&&# 2อ&ค/@/'ลอ .?0Q%\u000f@1QชOห/Oอ!O/#?NQชO\u0010อ\u000fNหล/N'็%2ANอ%ํ@ค/@/1Oอ% P 0#?N\u000fฎ\u000f1>#1/\u000f\u000fํ@ห% /@!1ฐ@%Q",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/13. SM13.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "14. SM14.pdf",
+      "code": "SM14",
+      "title": "\u001d%>\u000f@0\u000f%#2/?2\u0016>\u000f@%O'>คBO#ค%อ\u000fO%\u000f\u000f@\u001b N%APอ\u000f ห'?\u000f2C\u0017%\u000f@%\u001f@\u000fอ\u001c%#'C\u000f\u0010O@\u000f\u0013@P\u000f\u0010>\u0019ํ@ห\u001bO@\u0019?PN\u001d็\u001b\u001eCO\u0010?\u001c%\u0018$\u000f P\u0016$\u0019?P\u000f\u0010\u000f%>\u0019%/\u000f\u000fํ@ห\u001b\u0016#@\u0017%\u0012@\u001bQ\u001b\u000f@%\u001c%>ห@% \u0010",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/14. SM14.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "15. SM15.pdf",
+      "code": "SM15",
+      "title": "'1>\u000f@0\u000f1>#1/\u000fอB!2@ห\u000f11/ N1ANอ\u000f \u000fํ@ห% /@!1\u0010@%(ล>!.?\u001f\u0011์อB!2@ห\u000f11/ Nค1% - 2?ญญ@\u001f/Aอ#?NQ\u0012O\u000f?&Nค1% พ . 0 . 2568 P 0#?NN'็%\u000f@12/ค/1\u000fํ@ห% /@!1\u0010@%(ล",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/15. SM15.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "16. SM16.pdf",
+      "code": "SM16",
+      "title": "'1>\u000f@0\u000f1>#1/\u000fอB!2@ห\u000f11/ N1ANอ\u000f \u000fํ@ห% /@!1\u0010@%(ล>!.?\u001f\u0011์อB!2@ห\u000f11/ Nค1% - '้@0ค/@/'ลอ .?0Oล>2?ญล?\u000f1\u001f์O2 \u000fอ?%!1@0 - หล?\u000f\u000f@1#?N/R' พ . 0 . 2568 P",
+      "confident": false,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/16. SM16.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "2. SM02.pdf",
+      "code": "SM02",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง กําหนดคาปริมาณเขมาควันที่เจือปนในอากาศที่ระบายออกจากปลองของหมอน้ําของโรงงาน พ.ศ. 2549 อาศัยอํานาจตามความในขอ 16 แหงกฎกระ",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/2. SM02.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "3. SM03.pdf",
+      "code": "SM03",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง คุณสมบัติของน้ําสําหรับหมอน้ํา พ.ศ. 2549 อาศัยอํานาจตามความในขอ 8 แหงกฎกระทรวงกําหนดมาตรการความปลอดภัยเกี่ยวกับหมอน้ํา หม",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/3. SM03.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "4. SM04.pdf",
+      "code": "SM04",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง มาตรการความปลอดภัยเกี่ยวกับหมอน้ําและหมอตมที่ใชของเหลวเปนสื่อนําความรอน พ.ศ. 2549 อาศัยอํานาจตามความในขอ 3 ขอ 4 ขอ 6",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/4. SM04.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "5. SM05.pdf",
+      "code": "SM05",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง อุปกรณความปลอดภัยสําหรับหมอน้ําและหมอตมที่ใชของเหลวเปนสื่อนําความรอน พ.ศ. 2549 อาศัยอํานาจตามความในขอ 5 แหงกฎกระทรวงก",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/5. SM05.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "6. SM06.pdf",
+      "code": "SM06",
+      "title": "ประกาศกรมโรงงานอุตสาหกรรม เรื่อง หลักสูตรผูควบคุมประจําหมอน้ําหรือหมอตมที่ใชของเหลวเปนสื่อนําความรอน พ.ศ. 2551 ---------------------------------------",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/6. SM06.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "7. SM07.pdf",
+      "code": "SM07",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์และวิธีการอบรมหลักสูตรการปฏิบัติหน้าที่ผู้บังคับปั้นจั่น ผู้ให้สัญญาณแก่ผู้บังคับปั้นจั่น ผู้ยึดเกาะวัสดุ หร",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/7. SM07.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "8. SM08.pdf",
+      "code": "SM08",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์และวิธีการทดสอบส่วนประกอบและอุปกรณ์ของปั้นจั่น โดยที่กฎกระทรวงกําหนดมาตรฐานในการบริหารและการจัดการด้านความปล",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/8. SM08.pdf"
+    },
+    {
+      "category": "Crane,Forklift,Boiler",
+      "file": "9. SM09.pdf",
+      "code": "SM09",
+      "title": "กฎกระทรวง ก ำหนดมำตรฐำนในกำรบริหำร จัดกำร และดำเนินกำรด้ำนควำมปลอดภัย อำชีวอนำมัย และสภำพแวดล้อมในกำรทำงำนเกี่ยวกับเครื่องจักร ปั้นจั่น และหม้อนำ พ.ศ. 2564 อำ",
+      "confident": true,
+      "path": "กฎหมาย/3. Crane,Forklift,Boiler/9. SM09.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "1. RD01.pdf",
+      "code": "RD01",
+      "title": "พระราชบัญญัติ พลังงานนิวเคลียร์เพื่อสันติ พ.ศ. 2559 ภูมิพลอดุลยเดช ป.ร.ให้ไว้ ณ วันที่ 1 สิงหาคม พ.ศ. 2559 เป็นปีที่ 71 ในรัชกาลปัจจุบัน พระบาทสมเด็จพ",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/1. RD01.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "10. RD10.pdf",
+      "code": "RD10",
+      "title": "กฎกระทรวง อุปกรณ์ที่ใช้ประกอบเป็นเครื่องก ำเนิดรังสีเป็นเครื่องกำเนิดรังสี พ.ศ. 2565 อำ",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/10. RD10.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "11. RD11.pdf",
+      "code": "RD11",
+      "title": "ประกาศส านักงานปรมาณูเพื่อสันติ เรื่อง แบบค าขอแจ้งการครอบครองหรือใช้เครื่องก าเนิดรังสี ใบรับแจ้ง รายงานแสดงการเพิ่มขึ้นหรือลดลงของจ านวนเครื่องกาเนิดรังสี ค าขอแก้ไขเปลี่ยนแปลงข้อมูลการครอบครองหรือใช้เครื่องก าเนิดรังสี และแบบแจ้งเครื่องกาเนิดรังสีสูญหาย พ.ศ. 2565 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/11. RD11.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "12. RD12.pdf",
+      "code": "RD12",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 6620 (พ.ศ. 2565) อ",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/12. RD12.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "13. RD13.pdf",
+      "code": "RD13",
+      "title": "กฎกระทรวง กำหนดกำรแบ่งระดับ กำรกำหนดคุณวุฒิ และกำรอนุญำตเป็นเจ้ำหน้ำที่ควำมปลอดภัยทำงรังสี พ.ศ. 2563 ปร",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/13. RD13.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "14. RD14.pdf",
+      "code": "RD14",
+      "title": "กฎกระทรวง ความปลอดภัยทางรังสีส าหรับเครื่องก าเนิดรังสี ที่ต้องแจ้งการมีไว้ในครอบครองหรือใช้ พ.ศ. 2566 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/14. RD14.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "15. RD15.pdf",
+      "code": "RD15",
+      "title": "'1>\u000f@02O@%?\u000f\u000f@%'1/@\u001fCNพANอ2?%!> N1ANอ\u000f Nอ\u000f2@1O2 \u000f(ล\u000f@1!1/\u00102อ&ค/@/'ลอ .?0\u0010อ\u000fNค1ANอ\u000f\u000fO@N%> 1?\u000f2? พ . 0 . `cde อ@0?0อO@%@\u0010!@/ค/@/Q%\u0010Oอ b \u0010Oอ __",
+      "confident": false,
+      "path": "กฎหมาย/4. Radiation/15. RD15.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "16. RD16.pdf",
+      "code": "RD16",
+      "title": "'/>\u000f@02ํ@%?\u000f\u000f@%'/-@\u001fCN*APอ2?%!> N/APอ\u000f O(%'้อ\u000f\u000f?%อ?%!/@.\u0010@\u000f/?\u000f2?2ํ@ห/?&(CO\u0010อ/?&Q&อ%B\u000f@!N\u000f?P./\u000f?&Nค/APอ\u000f\u000fํ@N%> /?\u000f2? * . 0 . `cde อ@0?.อํ@%@\u0010",
+      "confident": false,
+      "path": "กฎหมาย/4. Radiation/16. RD16.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "17. RD17.pdf",
+      "code": "RD17",
+      "title": "\u000f\u0010\u000f#>##/\u000f \u000fํ@ห% '#>N #Nค#APอ\u000f\u000fํ@N%> #?\u000f2?#?P&Bคค%$##! @\u0010อ#?&Q&อ%B\u000f@!R O \u001e . 0 . `_`a อ@0?\"อํ@%@\u0010!@!ค/@!Q%!@!#@ _ /##ค2อ\u000f OหN\u000f\u001e#>#@\u0012&?\u000f\u000f?!>\u001e%",
+      "confident": false,
+      "path": "กฎหมาย/4. Radiation/17. RD17.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "18. RD18.pdf",
+      "code": "RD18",
+      "title": "'1>\u000f@02ํ@%?\u000f\u000f@%'1/@\u001fANพ?Pอ2?%!> N1?Pอ\u000f O&&N\u000f?P0/\u000f?&\u000f@1อ%@\u000f@!Nค1?Pอ\u000f\u000fํ@N%> 1?\u000f2? พ . 0 . `cde อ@0?0อํ@%@\u0010!@/ค/@/O%\u0010Oอ _9 OหN\u000f\u000f\u0010\u000f1>#1/\u000f\u000f@1อ%@\u000f",
+      "confident": false,
+      "path": "กฎหมาย/4. Radiation/18. RD18.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "19 RD19.pdf",
+      "code": "RD19",
+      "title": "'1>\u000f@02ํ@%?\u000f\u000f@%'1/@\u001fCNพANอ2?%!> N1ANอ\u000f O&&N\u000f?N0/\u000f?&\u000f@1อ%B\u000f@!Nค1ANอ\u000f\u000fํ@N%> 1?\u000f2? ( \u0011&?&#?N ` ) พ . 0 . `cdf อ@0?0อํ@%@\u0010!@/ค/@/O%\u0010Oอ _g OหN\u000f\u000f\u0010",
+      "confident": false,
+      "path": "กฎหมาย/4. Radiation/19 RD19.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "2. RD02.pdf",
+      "code": "RD02",
+      "title": "พระราชบัญญัติ พลังงานนิวเคลียร์เพื่อสันติ (ฉบับที่ 2) พ.ศ. 2562 สม",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/2. RD02.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "20. RD20.pdf",
+      "code": "RD20",
+      "title": "'1>\u000f@02A%?\u000f\u000f@%'1/@\u001fGNพENอ2?%!B N1ENอ\u000f O&&คA\u0010อO\u0010O\u000f\u000f@1ค1อ&ค1อ\u000fห1EอO\u0012ONค1ENอ\u000f\u000fAN%B 1?\u000f2C O&1?&O\u0010O\u000f 1@0\u000f@%O2 \u000f\u000f@1NพBN/\u0010DO%ห1Eอ ล ล\u000f\u0010อ\u000f\u0010A%/%Nค1EN",
+      "confident": false,
+      "path": "กฎหมาย/4. Radiation/20. RD20.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "3. RD03.pdf",
+      "code": "RD03",
+      "title": "ประกาศส านักงานปรมาณูเพื่อสันติ เรื่อง การเป็นเจ้าหน้าที่ความปลอดภัยทางรังสี พ.ศ. 2563 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/3. RD03.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "4. RD04.pdf",
+      "code": "RD04",
+      "title": "กฎกระทรวง การแจ้งการครอบครองหรือใช้เครื่องก าเนิดรังสีที่ไม่ต้องขอรับใบอนุญาตตามมาตรา 26/2 พ.ศ. 2564 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/4. RD04.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "5. RD05.pdf",
+      "code": "RD05",
+      "title": "ประกาศส านักงานปรมาณูเพื่อสันติ เรื่อง การเป็นเจ้าหน้าที่ความปลอดภัยทางรังสี (ฉบับที่ 2) พ.ศ. 2564 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/5. RD05.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "6. RD06.pdf",
+      "code": "RD06",
+      "title": "กฎกระทรวง การอนุญาตเกี่ยวกับเครื่องกาเนิดรังสี พ.ศ. 2564 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/6. RD06.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "7. RD07.pdf",
+      "code": "RD07",
+      "title": "กฎกระทรวง ก ำหนดมำตรฐำนกำรท ำงำนเกี่ยวกับรังสี พ.ศ. 2564 อำ",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/7. RD07.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "8. RD08.pdf",
+      "code": "RD08",
+      "title": "กฎกระทรวง การจัดให้มีเจ้าหน้าที่ความปลอดภัยทางรังสี พ.ศ. 2564 อา",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/8. RD08.pdf"
+    },
+    {
+      "category": "Radiation",
+      "file": "9. RD09.pdf",
+      "code": "RD09",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง แบบจัดท าข้อมูลเกี่ยวกับปริมาณรังสีสะสมและแบบแจ้งปริมาณรังสีสะสมที่เกินก าหนด ของลูกจ้างซึ่งปฏิบัติงานเกี่ยวกับรังสี โดยที่กฎกระทรวงก าหนดมาตรฐานการทางานเกี่ยวกับรังสี พ.ศ. 2564 ข้",
+      "confident": true,
+      "path": "กฎหมาย/4. Radiation/9. RD09.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "06. FP06.pdf",
+      "code": "FP06",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง การปองกันและระงับอัคคีภัยในโรงงาน พ.ศ. 2552 โดยที่เปนการสมควรใหกําหนดประเภทหรือชนิดของโรงงานที่จะตองมีมาตรการคุมครอง ความ",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/06. FP06.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "07. FP07.pdf",
+      "code": "FP07",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 4220 (พ.ศ. 2553) ออกตามความในพระราชบัญญัติมาตรฐานผลิตภัณฑอุตสาหกรรม พ.ศ. 2511 เรื่อง กําหนดมาตรฐานผลิตภัณฑอุตสาหกรรม โ",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/07. FP07.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "08. FP08.pdf",
+      "code": "FP08",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 4379 (พ.ศ. 2554) ออกตามความในพระราชบัญญัติมาตรฐานผลิตภัณฑ์อุตสาหกรรม พ.ศ. 2511 เรื่อง กําหนดมาตรฐานผลิตภัณฑ์อุตสาหกรรม ก",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/08. FP08.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "09. FP09.pdf",
+      "code": "FP09",
+      "title": "กฎกระทรวง ก าหนดมาตรฐานในการบริหาร จัดการ และดาเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทางานเกี่ยวกับการป้องกันและระงับอัคคีภัย พ.ศ. 2555 อา",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/09. FP09.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "1. FP01.pdf",
+      "code": "FP01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/5. Fire Protection/1. FP01.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "10. FP10.pdf",
+      "code": "FP10",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง กําหนดแบบรายงานผลการฝึกซ้อมดับเพลิงและฝึกซ้อมอพยพหนีไฟ โดยที่กฎกระทรวงกําหนดมาตรฐานในการบริหาร จัดการ และดําเนินการด้",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/10. FP10.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "11. FP11.pdf",
+      "code": "FP11",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง กําหนดมาตรฐานเครื่องดับเพลิงแบบเคลื่อนย้ายได้ โดยที่กฎกระทรวงกําหนดมาตรฐานในการบริหาร จัดการ และดําเนินการด้านความปลอ",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/11. FP11.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "12. FP12..pdf",
+      "code": "FP12",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง กําหนดแบบและวิธีการรายงานผลการฝึกซ้อมดับเพลิงและฝึกซ้อมอพยพหนีไฟทางสื่ออิเล็กทรอนิกส์ โดยที่กฎกระทรวงกําหนดมาตรฐานในก",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/12. FP12..pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "13. FP13..pdf",
+      "code": "FP13",
+      "title": "กฎกระทรวง ก ำหนดมำตรฐำนในกำรบริหำร จัดกำร และดำเนินกำรด้ำนควำมปลอดภัย อำชีวอนำมัย และสภำพแวดล้อมในกำรทำงำนเกี่ยวกับกำรป้องกันและระงับอัคคีภัย (ฉบับที่ 2) พ.ศ. 2561 อำ",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/13. FP13..pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "14. FP14..pdf",
+      "code": "FP14",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 6240 (พ.ศ. 2564) อ",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/14. FP14..pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "15. FP15..pdf",
+      "code": "FP15",
+      "title": "ประกาศคณะกรรมการส่งเสริมการพัฒนาฝีมือแรงงาน เรื่อง วิธีการทดสอบมาตรฐานฝีมือแรงงานแห่งชาติ และการออกหนังสือรับรองว่าเป็นผู้ผ่านการทดสอบ มาตรฐานฝีมือแรงงานแห่งชาติ สาขาอาชีพช่างไฟฟ้า อิเล็กทรอนิกส์และคอมพิวเตอร์ สาขาช่างไฟฟ้าภายในอาคาร ระดับ 2 โดยที่เป็นการสมควรปรับปรุงวิธีการทดสอบมาตรฐานฝีมือแรงงานแห่งชาติ และการออกหนังสือ รับรองว่าเป็นผู้ผ่านการทดสอบมาตรฐานฝีมือแรงงานแห่งชาติ สาขาอาชีพช่างไฟฟ้า อิเล็กทรอนิกส์ และคอมพิวเตอร์ สาขาช่างไฟฟ้าภายในอาคาร ให้มีความเหมาะสมยิ่งขึ้น อาศัยอานาจตามความในมาตรา 22 วรรคสาม แห่งพระราชบัญญัติส่งเสริมการพัฒนา ฝีมือแรงงาน พ.ศ. 2545 แล",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/15. FP15..pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "16. FP16.pdf",
+      "code": "FP16",
+      "title": "!#>\u000f@0\u000f#>##/\u000fอB!2@ห\u000f##! N#ANอ\u000f \u000fํ@ห\u001f !@!#\u001e@\u001f\"%>! ? \u001f\u001f์อB!2@ห\u000f##! O !N!อ#?N2ํ@#อ\u000fR\u001f\u001f้@2ํ@ห#? \u000f@#Q\u0012O\u000f@\u001fO \u001e\u000f\u001e@ : \u0010Oอ\u000fํ@ห\u001f O @\u001fค/@!!%อ ? \" \u001e . 0",
+      "confident": false,
+      "path": "กฎหมาย/5. Fire Protection/16. FP16.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "2. FP02.pdf",
+      "code": "FP02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/5. Fire Protection/2. FP02.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "3. FP03.pdf",
+      "code": "FP03",
+      "title": "Àπâ“ 6 √“™°‘®®“πÿ‡∫°…“ ‡≈à¡ ÒÚ μÕπæ‘‡»… ˘Ù ß Úı ‘ ßÀ“§¡ ÚıÙˆ ª√–°“»°√–∑√«ß¡À“¥‰∑¬ ‡√◊ËÕß °”Àπ¥ ‘ Ë ß∑’Ë∑”„Àâ‡°‘¥Õ—§§’¿—¬‰¥âßà“¬ Õ“»—¬Õ”π“®μ",
+      "confident": false,
+      "path": "กฎหมาย/5. Fire Protection/3. FP03.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "4. FP04.pdf",
+      "code": "FP04",
+      "title": "กฎกระทรวง กําหนดเงื่อนไขในการใช การเก็บรักษา และการมีไวในครอบครอง ซึ่งสิ่งที่ทําใหเกิดอัคคีภัยไดงาย และกิจการอันอาจทําใหเกิดอัคคีภัยไดงายและการจัดใหมีบ",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/4. FP04.pdf"
+    },
+    {
+      "category": "Fire Protection",
+      "file": "5. FP05.pdf",
+      "code": "FP05",
+      "title": "ประกาศกระทรวงมหาดไทย เรื่อง ใหผูประกอบกิจการอันอาจทําใหเกิดอัคคีภัยไดงาย มีไวซึ่งอุปกรณเครื่องชวยในการหนีไฟจากอาคารที่ประกอบกิจการ อาศัยอํานาจตามความในข",
+      "confident": true,
+      "path": "กฎหมาย/5. Fire Protection/5. FP05.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "1. EV01.pdf",
+      "code": "EV01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/1. EV01.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "10. EV10.pdf",
+      "code": "EV10",
+      "title": "พระราชบัญญัติ การสงเสริมการอนุรักษพลังงาน (ฉบับที่ 2) พ.ศ. 2550 ภูมิพลอดุลยเดช ป.ร.ใหไว ณ วันที่ 24 พฤศจิกายน พ.ศ. 2550 เปนปที่ 62 ในรัชกาลปจ",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/10. EV10.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "11. EV11.pdf",
+      "code": "EV11",
+      "title": "พระราชบัญญัติ ควบคุมน้ํามันเชื้อเพลิง (ฉบับที่ 2) พ.ศ. 2550 ภูมิพลอดุลยเดช ป.ร.ใหไว ณ วันที่ 9 ตุลาคม พ.ศ. 2550 เปนปที่ 62 ในรัชกาลปจจุบัน พระบ",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/11. EV11.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "12. EV12.pdf",
+      "code": "EV12",
+      "title": "ประกาศกรมธุรกิจพลังงาน เรื่อง หลักเกณฑ มาตรฐาน การออกแบบ สราง ตรวจสอบและทดสอบ การทําเครื่องหมายหรือขอความ ภาชนะบรรจุกาซ เครื่องสูบอัดกาซ ระบบทอกาซ อุปกรณ",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/12. EV12.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "13. EV13.pdf",
+      "code": "EV13",
+      "title": "ประกาศกรมธุรกิจพลังงาน เรื่อง หลักเกณฑ มาตรฐาน การกอสรางและการติดตั้งสถานีควบคุม ภาชนะบรรจุกาซ เครื่องสูบอัดกาซ ระบบทอกาซ และอุปกรณกาซ พ.ศ. 2550 อาศ",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/13. EV13.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "14. EV14.pdf",
+      "code": "EV14",
+      "title": "ประกาศกรมธุรกิจพลังงาน เรื่อง วิธีการและขอกําหนดในการตรวจสอบการเลิกการใชกาซ ณ สถานที่ใชกาซธรรมชาติ พ.ศ. 2550 อาศัยอํานาจตามความในขอ 33 แหงประกาศกระทรว",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/14. EV14.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "15. EV15.pdf",
+      "code": "EV15",
+      "title": "ประกาศกรมธุรกิจพลังงาน เรื่อง การกําหนดบริเวณอันตราย อุปกรณไฟฟา เครื่องใชไฟฟา มาตรฐานขั้นต่ําระบบไฟฟา การตรวจสอบและการออกหนังสือรับรองใหผูตรวจสอบ พ.ศ.",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/15. EV15.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "16. EV16.pdf",
+      "code": "EV16",
+      "title": "ระเบียบกรมโรงงานอุตสาหกรรม เรื่อง หลักเกณฑและวิธีการขึ้นทะเบียนเปนคนงานควบคุมกาซ คนงานสงกาซ และคนงานบรรจุกาซประจําโรงงาน พ.ศ. 2551 ตามประกาศกระทรวงอุตส",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/16. EV16.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "17. EV17.pdf",
+      "code": "EV17",
+      "title": "กฎกระทรวง กําหนดมาตรฐาน หลักเกณฑ และวิธีการจัดการพลังงาน ในโรงงานควบคุมและอาคารควบคุม พ.ศ. 2552 อาศัยอํานาจตามความในมาตรา 6 วรรคสอง มาตรา 9 (1) และมาตรา 2",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/17. EV17.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "18. EV18.pdf",
+      "code": "EV18",
+      "title": "กฎกระทรวง กําหนดคุณสมบัติ หนาที่ และจํานวนของผูรับผิดชอบดานพลังงาน พ.ศ. 2552 อาศัยอํานาจตามความในมาตรา 6 วรรคสอง มาตรา 9 (2) และมาตรา 21 (2) แหงพระรา",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/18. EV18.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "19. EV19.pdf",
+      "code": "EV19",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง กําหนดมาตราการคุมครองความปลอดภัยในการประกอบกิจการโรงงาน ที่เกี่ยวกับการผลิต การเก็บ การบรรจุ การใช และการขนสงกาซ (ฉบับที่ 2",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/19. EV19.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "2. EV02.pdf",
+      "code": "EV02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/2. EV02.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "20. EV20.pdf",
+      "code": "EV20",
+      "title": "ประกาศกรมพัฒนาพลังงานทดแทนและอนุรักษพลังงาน เรื่อง แบบการรับรองผลงานดานการอนุรักษพลังงานของผูรับผิดชอบดานพลังงาน พ.ศ. 2552 อาศัยอํานาจตามความในขอ 2 วรร",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/20. EV20.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "21. EV21.pdf",
+      "code": "EV21",
+      "title": "ประกาศกรมพัฒนาพลังงานทดแทนและอนุรักษพลังงาน เรื่อง แบบการแตงตั้งผูรับผิดชอบดานพลังงาน พ.ศ. 2552 อาศัยอํานาจตามความในขอ 11 แหงกฎกระทรวงกําหนดคุณสมบัติ ห",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/21. EV21.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "22. EV22.pdf",
+      "code": "EV22",
+      "title": "ประกาศกระทรวงพลังงาน เรื่อง หลักเกณฑและวิธีการดําเนินการจัดการพลังงาน ในโรงงานควบคุมและอาคารควบคุม พ.ศ. 2552 อาศัยอํานาจตามความในขอ 6 ขอ 7 วรรคหนึ่ง ขอ 8",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/22. EV22.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "23. EV23.pdf",
+      "code": "EV23",
+      "title": "ประกาศอธิบดีกรมพัฒนาพลังงานทดแทนและอนุรักษพลังงาน เรื่อง กําหนดคุณสมบัติ หลักเกณฑ วิธีการ เงื่อนไข วัสดุ อุปกรณ หรือเครื่องจักร ที่มีผลตอการประหยัดพลังงาน (ฉบับที่ 1) พ.ศ. 2555 เพ",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/23. EV23.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "24. EV24.pdf",
+      "code": "EV24",
+      "title": "กฎกระทรวง กําหนดให้มีคนงานซึ่งมีความรู้เฉพาะเพื่อปฏิบัติหน้าที่ เกี่ยวกับการใช้ เก็บ ส่ง และบรรจุก๊าซประจําโรงงาน (ฉบับที่ 2) พ.ศ. 2555 อาศัยอํานาจตามความใ",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/24. EV24.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "25. EV25.pdf",
+      "code": "EV25",
+      "title": "กฎกระทรวง กําหนดหลักเกณฑ์ วิธีการ และเงื่อนไขเกี่ยวกับการแจ้ง การอนุญาต และอัตราค่าธรรมเนียมเกี่ยวกับการประกอบกิจการน้ํามันเชื้อเพลิง พ.ศ. 2556 อาศัยอํานาจตา",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/25. EV25.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "26. EV26.pdf",
+      "code": "EV26",
+      "title": "ประกาศกรมธุรกิจพลังงาน เรื่อง กําหนดสถานที่แจ้งการประกอบกิจการควบคุมประเภทที่ 2 สถานที่ยื่น แบบคําขอ และแบบใบอนุญาตของการประกอบกิจการควบคุมประเภทที่ 3 พ.ศ. 2",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/26. EV26.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "27. EV27.pdf",
+      "code": "EV27",
+      "title": "ประกาศกระทรวงพลังงาน เรื่อง หลักเกณฑ์และวิธีการในการจัดให้มีการประกันภัยความรับผิดตามกฎหมายแก่ผู้ได้รับความเสียหาย จากภัยอันเกิดจากการประกอบกิจการควบคุมประเภทที",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/27. EV27.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "28. EV28.pdf",
+      "code": "EV28",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/28. EV28.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "29. EV29.pdf",
+      "code": "EV29",
+      "title": "กฎกระทรวง คุณสมบัติและการฝึกอบรมผู้ปฏิบัติงานเกี่ยวกับการควบคุมน้ํามันเชื้อเพลิง พ.ศ. 2558 อาศัยอํานาจตามความในมาตรา 5 วรรคหนึ่ง และมาตรา 7 วรรคหนึ่ง (4) (",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/29. EV29.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "3. EV03.pdf",
+      "code": "EV03",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/3. EV03.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "30. EV30.pdf",
+      "code": "EV30",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 4800 (พ.ศ. 2559) ออกตามความในพระราชบัญญัติมาตรฐานผลิตภัณฑ์อุตสาหกรรม พ.ศ. 2511 เรื่อง กําหนดมาตรฐานผลิตภัณฑ์อุตสาหกรรม ร",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/30. EV30.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "31. EV31.pdf",
+      "code": "EV31",
+      "title": "ประกาศกรมธุรกิจพลังงาน เรื่อง กําหนดหลักเกณฑ์ แบบคําขอ แบบใบรับรอง แบบบัตรประจําตัว และหลักสูตรการฝึกอบรม ของผู้ฝึกอบรม วิทยากร และผู้ปฏิบัติงาน พ.ศ. 2559 อา",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/31. EV31.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "32. EV32.pdf",
+      "code": "EV32",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/32. EV32.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "33. EV33.pdf",
+      "code": "EV33",
+      "title": "'#0\u000f20\u000f#!$B#\u000f>\u0010\u001e%1\u000f\u000f2% N#APอ\u000f \u000f2#%\u000f#0N&?\"%Q\u000eO\u000f2%#0&&#1&O\u0010O\u000fO%0อ%B\u000f2!QหO'#0\u000fอ&\u000f>\u0010\u000f2#!2!\u000f\u0010ห!2\" /N2 O /\"\u000f2#ค/&คB!%QO2!1%N\u000eAQอN\u001e%>\u000fP \"/>$?\u000f2##2\u000f",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/33. EV33.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "34. EV34.pdf",
+      "code": "EV34",
+      "title": "#0N&?\"&\u000f#!$B#\u000f>\u0010\u001e%1\u000f\u000f2% /N2 O /\"O%/#2\u000f'\u0011>&1!>Q%\u000f2##1&O\u0010O\u000fO%0\u000f2#อ%B\u000f2!QหO'#0\u000fอ&\u000f>\u0010\u000f2# !2!\u000f\u0010ห!2\"/N2 O /\"\u000f2#ค/&คB!%Qํ2!1%N\u0012AQอN\u001e%>\u000fP \"/>$?\u000f2##2",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/34. EV34.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "35. EV35.pdf",
+      "code": "EV35",
+      "title": "'#>\u000f@0\u000f#!$B#\u000f>\u0010\u001e%?\u000f\u000f@% N#APอ\u000f ห%?\u000fN\u000f\u001f\u0013์O%>/>$?\u000f@#!Nออ@\"BQ&อ%B\u000f@!!@!\u001e#>#@\u0012\u000f$1\u0010?\u000f@/N@ O /\"\u000f@#\u000fํ@ห% QหO(CO#?&Q&อ%B\u000f@! \u0012ํ@#>คN@$##!N%?\"!\u000f@#!Nออ@",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/35. EV35.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "36. EV36.pdf",
+      "code": "EV36",
+      "title": "\u000f\u0010\u000f/>#//\u000f 2\"@%#?PQ\u0012O\u000fP@\u0013$//-\u0012@!> * . 0 . `cdf อ@0?.อํ@%@\u0010!@-ค/@-Q%-@!/@ c ///คห%@P\u000f Oล>-@!/@ e ( _ ) ( ` ) ( a ) ( c ) Oล> ( e ) OหN\u000f*/>/@\u0012&",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/36. EV36.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "37 EV37.pdf",
+      "code": "EV37",
+      "title": "#1>\u000f@0\u000f1/ B 1\u000f>\u0010พล?\u000f\u000f@! N1APอ\u000f \u000fํ@ห! QหOห!N/0\u000f@!1@\u0012\u000f@1N#็!0C!0์\"1>\u000f@1 B 1\u000f>\u0010พล?\u000f\u000f@!อ>NลO\u000f\u001f1อ!>\u000f2์ พ . 0 . `cdf อ@0?0อํ@!@\u0010!@/ค/@/Q!/@!1@ a`",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/37 EV37.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "38. EV38.pdf",
+      "code": "EV38",
+      "title": "#>N&?\"&\u000f#!$B#\u000f>\u0010\u001eล?\u000f\u000f@% /N@ O /\"O%/#@\u000f'\u0011>&?!>Q%\u000f@##?&O\u0010O\u000fOล>\u000f@#อ%B\u000f@!QหO'#>\u000fอ&\u000f>\u0010\u000f@#!@!\u000f\u0010ห!@\"/N@ O /\"\u000f@#ค/&คB! %Qํ@!?%N\u0012AQอN\u001eล>\u000fP \"/>$?\u000f@##@",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/38. EV38.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "39. EV39.pdf",
+      "code": "EV39",
+      "title": "'1>\u000f@0\u000f1/$B1\u000f>\u0010พ3?\u000f\u000f@% N1APอ\u000f \u0012Nอ\u000f#@\u000fอ>N3O\u000f#1อ%>\u000f2์2ํ@ห1?&\u000f@1!> !Nอ\u000f1/$B1\u000f>\u0010พ3?\u000f\u000f@% พ . 0 . `cdf P 0#?P\u000f1/$B1\u000f>\u0010พ3?\u000f\u000f@% R O พ?\u001e%@1>&&1?&O\u0010O\u000f",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/39. EV39.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "4. EV04.pdf",
+      "code": "EV04",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/4. EV04.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "5. EV05.pdf",
+      "code": "EV05",
+      "title": "Àπâ“ 33 √“™°‘®®“πÿ‡∫°…“ Û ∏—π«“§¡ ÚıÙ˜ ‡≈à¡ ÒÚÒ μÕπæ‘‡»… ¯ı ° °Æ°√–∑√«ß «à“¥â«¬À≈—°‡°≥±å «‘∏’°“√ ·≈–√–¬–‡«≈“„π°“√ à ß¢âÕ¡Ÿ≈ ·≈–°“√∫—π∑÷°¢âÕ",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/5. EV05.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "6. EV06.pdf",
+      "code": "EV06",
+      "title": "Àπâ“ 37 √“™°‘®®“πÿ‡∫°…“ Û ∏—π«“§¡ ÚıÙ˜ ‡≈à¡ ÒÚÒ μÕπæ‘‡»… ¯ı ° °Æ°√–∑√«ß «à“¥â«¬À≈—°‡°≥±å «‘∏’°“√ ·≈–√–¬–‡«≈“„π°“√°”Àπ¥‡ªÑ“À¡“¬ ·≈–·ºπÕπÿ√—°",
+      "confident": false,
+      "path": "กฎหมาย/6. Energy/6. EV06.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "7. EV07.pdf",
+      "code": "EV07",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง กําหนดมาตรการคุมครองความปลอดภัยในการประกอบกิจการโรงงาน ที่เกี่ยวกับการผลิต การเก็บ การบรรจุ การใช และการขนสงกาซ พ.ศ. 2548",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/7. EV07.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "8. EV08.pdf",
+      "code": "EV08",
+      "title": "กฎกระทรวง กําหนดใหมีคนงานซึ่งมีความรูเฉพาะเพื่อปฏิบัติหนาที่ เกี่ยวกับการใช เก็บ สง และบรรจุกาซประจําโรงงาน พ.ศ. 2549 อาศัยอํานาจตามความในมาตรา 6 และมา",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/8. EV08.pdf"
+    },
+    {
+      "category": "Energy",
+      "file": "9. EV09.pdf",
+      "code": "EV09",
+      "title": "ประกาศกระทรวงพลังงาน เรื่อง หลักเกณฑและมาตรฐานความปลอดภัยของสถานที่ใชกาซธรรมชาติ ที่กรมธุรกิจพลังงานรับผิดชอบ พ.ศ. 2550 อาศัยอํานาจตามความในมาตรา 5 วรรคสา",
+      "confident": true,
+      "path": "กฎหมาย/6. Energy/9. EV09.pdf"
+    },
+    {
+      "category": "Confined Space",
+      "file": "1. CS01.pdf",
+      "code": "CS01",
+      "title": "ประกาศกรมสวัสดิการและคุมครองแรงงาน เรื่อง กําหนดมาตรฐานอุปกรณคุมครองความปลอดภัยสวนบุคคล อุปกรณชวยเหลือและชวยชีวิตสําหรับการทํางานในที่อับอากาศ โดยที่ขอ",
+      "confident": true,
+      "path": "กฎหมาย/7. Confined Space/1. CS01.pdf"
+    },
+    {
+      "category": "Confined Space",
+      "file": "2. CS02.pdf",
+      "code": "CS02",
+      "title": "กฎกระทรวง ก ำหนดมำตรฐำนในกำรบริหำร จัดกำร และดำเนินกำรด้ำนควำมปลอดภัย อำชีวอนำมัย และสภำพแวดล้อมในกำรทำงำนเกี่ยวกับที่อับอำกำศ พ.ศ. 2562 อำ",
+      "confident": true,
+      "path": "กฎหมาย/7. Confined Space/2. CS02.pdf"
+    },
+    {
+      "category": "Confined Space",
+      "file": "3. CS03.pdf",
+      "code": "CS03",
+      "title": "ประกาศคณะกรรมการก าหนดมาตรฐานด้านการตรวจสอบและรับรอง ฉบับที่ 1 (พ.ศ. 2561) อ",
+      "confident": true,
+      "path": "กฎหมาย/7. Confined Space/3. CS03.pdf"
+    },
+    {
+      "category": "Confined Space",
+      "file": "4. CS04.pdf",
+      "code": "CS04",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการ และหลักสูตรการฝึกอบรมความปลอดภัยในการท างานในที่อับอากาศ โดยที่กฎกระทรวงกาหนดมาตรฐานในการบริหาร จัดการ และดาเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการท างานเกี่ยวกับที่อับอากาศ พ.ศ. 2562 ข้",
+      "confident": true,
+      "path": "กฎหมาย/7. Confined Space/4. CS04.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "1. CC01.pdf",
+      "code": "CC01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/1. CC01.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "10. CC10.pdf",
+      "code": "CC10",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง บัญชีรายชื่อสารเคมีอันตราย อาศัยอํานาจตามความในข้อ 1 แห่งกฎกระทรวงกําหนดมาตรฐานในการบริหาร จัดการ และ ดําเนินการด้านค",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/10. CC10.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "11. CC11.pdf",
+      "code": "CC11",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง แบบบัญชีรายชื่อสารเคมีอันตรายและรายละเอียดข้อมูลความปลอดภัยของสารเคมีอันตราย อาศัยอํานาจตามความในข้อ 2 วรรคแรก แห่งกฎ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/11. CC11.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "12. CC12.pdf",
+      "code": "CC12",
+      "title": "ข้อบังคับคณะกรรมการการนิคมอุตสาหกรรมแห่งประเทศไทย ว่าด้วยหลักเกณฑ์ วิธีการ และเงื่อนไขในการประกอบกิจการในนิคมอุตสาหกรรม (ฉบับที่ 4) พ.ศ. 2559 โดยที่เป็นการ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/12. CC12.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "13. CC13.pdf",
+      "code": "CC13",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการตรวจวัด และการวิเคราะห์ผลการตรวจวัดระดับความเข้มข้นของสารเคมีอันตราย โดยที่กฎกระทรวงกําหนดมาตรฐานในก",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/13. CC13.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "14. CC14.pdf",
+      "code": "CC14",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง บัญชีรายชื่อวัตถุอันตราย (ฉบับที่ 3) พ.ศ. 2559 อาศัยอํานาจตามความในมาตรา 5 วรรคสอง และมาตรา 18 วรรคสอง แห่งพระราชบัญญัติ วัต",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/14. CC14.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "15. CC15.pdf",
+      "code": "CC15",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง ขีดจํากัดความเข้มข้นของสารเคมีอันตราย อาศัยอํานาจตามความในข้อ 28 แห่งกฎกระทรวงกําหนดมาตรฐานในการบริหาร จัดการ และดําเ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/15. CC15.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "16. CC16.pdf",
+      "code": "CC16",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง บัญชีรายชื่อวัตถุอันตราย (ฉบับที่ 4) พ.ศ. 2560 อาศัยอํานาจตามความในมาตรา 5 วรรคสอง และมาตรา 18 วรรคสอง แห่งพระราชบัญญัติ วัต",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/16. CC16.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "17. CC17.pdf",
+      "code": "CC17",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง บัญชีรายชื่อวัตถุอันตราย (ฉบับที่ 5) พ.ศ. 2562 อา",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/17. CC17.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "18. CC18.pdf",
+      "code": "CC18",
+      "title": "ประกาศกรมโรงงานอุตสาหกรรม เรื่อง การยื่นค าขอและการออกใบส าคัญเกี่ยวกับวัตถุอันตรายที่กรมโรงงานอุตสาหกรรมเป็นผู้รับผิดชอบ ในสถานการณ์การแพร่ระบาดของโรคติดเชื้อไวรัสโคโรนา 2019 ตามที่ได้เกิดสถานการณ์การระบาดของโรคติดเชื้อไวรัสโคโรนา 2019 หรือโรคโควิด 19 (Coronavirus Disease 2019 (COVID - 19)) และได้มีการแพร่ระบาดไปอย่างรวดเร็วทั่วประเทศ ประกอบกับโรคติดเชื้อไวรัสโคโรนา 2019 ดังกล่าวได้ถูกประกาศเป็นโรคติดต่ออันตรายตาม พระราชบัญญัติโรคติดต่อ พ.ศ. 2558 นอ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/18. CC18.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "19. CC19.pdf",
+      "code": "CC19",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/19. CC19.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "2. CC02.pdf",
+      "code": "CC02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/2. CC02.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "20. CC20.pdf",
+      "code": "CC20",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/20. CC20.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "21. CC21.pdf",
+      "code": "CC21",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/21. CC21.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "22. CC22.pdf",
+      "code": "CC22",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง การให้แจ้งข้อเท็จจริงของผู้ผลิต ผู้น าเข้า ผู้ส่งออก หรือผู้มีไว้ในครอบครอง ซึ่งวัตถุอันตรายที่กรมโรงงานอุตสาหกรรมมีอ านาจหน้าที่รับผิดชอบ (ฉบับที่ 2) พ.ศ. 2563 อา",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/22. CC22.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "23. CC23.pdf",
+      "code": "CC23",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/23. CC23.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "24. CC24.pdf",
+      "code": "CC24",
+      "title": "ประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการตรวจวัด และการวิเคราะห์ผลการตรวจวัดระดับความเข้มข้น ของสารเคมีอันตราย (ฉบับที่ 2) โดยที่เป็นการสมควรแก้ไขเพิ่มเติมประกาศกรมสวัสดิการและคุ้มครองแรงงาน เรื่อง หลักเกณฑ์ วิธีการตรวจวัด และการวิเคราะห์ผลการตรวจวัดระดับความเข้มข้นของสารเคมีอันตราย ลงวันที่ 23 พฤศจิกายน พ.ศ. 2559 เพ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/24. CC24.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "25. CC25.pdf",
+      "code": "CC25",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง มาตรการความปลอดภัยเกี่ยวกับการจัดการสารเคมีในโรงงานอุตสาหกรรม พ.ศ. 2565 ด้",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/25. CC25.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "26. CC26.pdf",
+      "code": "CC26",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง มาตรการความปลอดภัยเกี่ยวกับการจัดการสารเคมีในโรงงานอุตสาหกรรม (ฉบับที่ 2) พ.ศ. 2566 อา",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/26. CC26.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "3. CC03.pdf",
+      "code": "CC03",
+      "title": "Àπâ“ 19 √“™°‘®®“πÿ‡∫°…“ ‡≈à¡ ÒÚÒ μÕπæ‘‡»… ÒÒ¯ ß Ò¯ μÿ≈“§¡ ÚıÙ˜ ª√–°“»°√–∑√«ßÕÿμ “À°√√¡ ‡√◊ËÕß °“√„Àâ·®âß¢âÕ‡∑Á®®√‘ß¢ÕßºŸâº≈‘μ ºŸâπ”‡¢â“ ºŸâ",
+      "confident": false,
+      "path": "กฎหมาย/8. Chemical/3. CC03.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "4. CC04.pdf",
+      "code": "CC04",
+      "title": "ประกาศกรมโรงงานอุตสาหกรรม เรื่อง คูมือการเก็บรักษาสารเคมีและวัตถุอันตราย พ.ศ. 2550 เพื่อประโยชนแกการปองกันอันตรายที่อาจเกิดแกบุคคล สัตว พืช ทรัพยสิน แ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/4. CC04.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "5. CC05.pdf",
+      "code": "CC05",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง การกําหนดใหสถานประกอบการวัตถุอันตรายมีบุคลากรเฉพาะ รับผิดชอบความปลอดภัยการเก็บรักษาวัตถุอันตรายที่กรมโรงงานอุตสาหกรรมรับผิดชอบ พ",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/5. CC05.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "6. CC06.pdf",
+      "code": "CC06",
+      "title": "ประกาศกระทรวงอุตสาหกรรม เรื่อง การเก็บรักษาวัตถุอันตรายที่กรมโรงงานอุตสาหกรรมรับผิดชอบ พ.ศ. 255 1 อาศัยอํานาจตามความในมาตรา 5 วรรคสาม มาตรา 20 (1) แหงพระร",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/6. CC06.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "7. CC07.pdf",
+      "code": "CC07",
+      "title": "ประกาศกรมควบคุมมลพิษ เรื่อง กําหนดคาเฝาระวังสําหรับสารอินทรียระเหยงายในบรรยากาศโดยทั่วไปในเวลา 24 ชั่วโมง โดยที่เปนการสมควรกําหนดคาเฝาระวังสําหรับสารอินท",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/7. CC07.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "8. CC08.pdf",
+      "code": "CC08",
+      "title": "ประกาศกระทรวงอุตสาหกรรม ฉบับที่ 4439 (พ.ศ. 2555) ออกตามความในพระราชบัญญัติมาตรฐานผลิตภัณฑ์อุตสาหกรรม พ.ศ. 2511 เรื่อง กําหนดมาตรฐานผลิตภัณฑ์อุตสาหกรรม ก",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/8. CC08.pdf"
+    },
+    {
+      "category": "Chemical",
+      "file": "9. CC09.pdf",
+      "code": "CC09",
+      "title": "กฎกระทรวง กําหนดมาตรฐานในการบริหาร จัดการ และดําเนินการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทํางานเกี่ยวกับสารเคมีอันตราย พ.ศ. 2556 อาศัยอํานาจตามค",
+      "confident": true,
+      "path": "กฎหมาย/8. Chemical/9. CC09.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "1. WW01.pdf",
+      "code": "WW01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/1. WW01.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "10. WW10.pdf",
+      "code": "WW10",
+      "title": "'/>\u000f@0\u000f@/%>ค-/B!2@ห\u000f//-OหN\u000f'/>N#0R#. #?P 029/ `cde N/AP/\u000f \u000fํ@ห% -@!/\u0012@%#?P/R'Q%\u000f@//>&@.%Qํ@N2?.ล\u000f2CN/>&&&ํ@&? %Qํ@N2?.2N/%\u000fล@\u000fQ%%>ค-/B!2@ห\u000f/",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/10. WW10.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "11. WW11.pdf",
+      "code": "WW11",
+      "title": "'1>\u000f@0\u000f1>#1/\u000f#1?พ0@\u000f1$11/\u0012@!>Oล>2>N\u000fO/ ลOอ/ N1ANอ\u000f \u000fํ@ห% '1>N.#\u0010อ\u000fP1\u000f\u000f@%อB!2@ห\u000f11/ %>ค/อB!2@ห\u000f11/ Oล>N\u0010!'1>\u000fอ&\u000f@1อB!2@ห\u000f11/ N'็%OหลN\u000f\u000fํ@N%>",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/11. WW11.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "2. WW02.pdf",
+      "code": "WW02",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/2. WW02.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "3. WW03.pdf",
+      "code": "WW03",
+      "title": "กฎกระทรวง กําหนดหลักเกณฑ์ วิธีการ และแบบการเก็บสถิติและข้อมูล การจัดทําบันทึกรายละเอียด และรายงานสรุปผลการทํางานของระบบบําบัดน้ําเสีย พ.ศ. 2555 อาศัยอํานาจตา",
+      "confident": true,
+      "path": "กฎหมาย/9. Water Pollution/3. WW03.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "4. WW04.pdf",
+      "code": "WW04",
+      "title": "SD-EV-05 Rev.02",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/4. WW04.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "5. WW05.pdf",
+      "code": "WW05",
+      "title": "ประกาศกระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม เรื่อง กําหนดมาตรฐานควบคุมการระบายน้ําทิ้งจากโรงงานอุตสาหกรรม นิคมอุตสาหกรรม และเขตประกอบการอุตสาหกรรม โดยที่เป็นการ",
+      "confident": true,
+      "path": "กฎหมาย/9. Water Pollution/5. WW05.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "6. WW06.pdf",
+      "code": "WW06",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/6. WW06.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "7. WW07.pdf",
+      "code": "WW07",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/9. Water Pollution/7. WW07.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "8. WW08.pdf",
+      "code": "WW08",
+      "title": "ประกาศการนิคมอุตสาหกรรมแห่งประเทศไทย ที่ 76 / 2560 เรื่อง กําหนดมาตรฐานทั่วไปในการระบายน้ําเสียลงสู่ระบบบําบัดน้ําเสียส่วนกลางในนิคมอุตสาหกรรม โดยที่เป็นการสมคว",
+      "confident": true,
+      "path": "กฎหมาย/9. Water Pollution/8. WW08.pdf"
+    },
+    {
+      "category": "Water Pollution",
+      "file": "9. WW09.pdf",
+      "code": "WW09",
+      "title": "ประกาศกระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม เรื่อง กําหนดประเภทของโรงงานอุตสาหกรรม นิคมอุตสาหกรรม และเขตประกอบการอุตสาหกรรม เป็นแหล่งกําเนิดมลพิษที่จะต้องถูกควบ",
+      "confident": true,
+      "path": "กฎหมาย/9. Water Pollution/9. WW09.pdf"
+    },
+    {
+      "category": "รออัพเดทกฎหมาย",
+      "file": "law01lawcontentenergy101.pdf",
+      "code": "aw01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/รออัพเดทกฎหมาย/law01lawcontentenergy101.pdf"
+    },
+    {
+      "category": "รออัพเดทกฎหมาย",
+      "file": "law01lawcontentind023.pdf",
+      "code": "aw01",
+      "title": "",
+      "confident": false,
+      "path": "กฎหมาย/รออัพเดทกฎหมาย/law01lawcontentind023.pdf"
+    },
+    {
+      "category": "รออัพเดทกฎหมาย",
+      "file": "mol-1280.pdf",
+      "code": "",
+      "title": "ประกาศกระทรวงแรงงาน เรื่อง ก าหนดชนิดของโรคซึ่งเกิดขึ้นตามลักษณะหรือสภาพของงานหรือเนื่องจากการท างาน โดยที่เป็นการสมควรปรับปรุงประกาศกระทรวงแรงงาน เรื่อง กาหนดชนิดของโรคซึ่งเกิดขึ้น ตามลักษณะหรือสภาพของงานหรือเนื่องจากการท างาน อาศัยอานาจตามความในมาตรา 6 วรรคหนึ่ง และมาตรา 14 แห่งพระราชบัญญัติเงินทดแทน พ.ศ. 2537 รั",
+      "confident": true,
+      "path": "กฎหมาย/รออัพเดทกฎหมาย/mol-1280.pdf"
+    },
+    {
+      "category": "รออัพเดทกฎหมาย",
+      "file": "moph-0681.pdf",
+      "code": "",
+      "title": "'1>\u000f@0\u000f1>#1/\u000f2@$@1\u001f2F\u0010 N1EP/\u000f \u0012EP/O3>/@\u000f@12Aค?ญ\u0010/\u000fP1ค!B !N//?%!1@0 (\u0011&?&#CP c) .0. `cd_ P 0#CPN'็%\u000f@12/ค/1QหO/C\u000f@1'1>\u000f@0QหOP1ค!B N\u0012EQ/R/1?20",
+      "confident": false,
+      "path": "กฎหมาย/รออัพเดทกฎหมาย/moph-0681.pdf"
+    }
+  ]
+}
