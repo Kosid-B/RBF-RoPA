@@ -67,10 +67,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'ไม่มีข้อมูลที่ต้องการแก้ไข' }, { status: 400 })
   }
 
-  // เก็บเฉพาะช่องที่ค่าเปลี่ยนจริง เพื่อไม่ให้ทะเบียนมีรายการแก้ไขที่ไม่ได้เปลี่ยนอะไร
+  /**
+   * เทียบกับค่าที่มีผลอยู่จริง มิใช่ค่าในไฟล์ต้นฉบับ
+   * เพราะหากเคยแก้ไปแล้ว ค่าที่ผู้ใช้เห็นบนหน้าจอคือค่าที่แก้ไว้
+   * การเทียบกับไฟล์ต้นฉบับจะทำให้บันทึกซ้ำโดยไม่มีอะไรเปลี่ยน
+   */
+  const prev = (await getRopaEdits())[act.id]
+  const effective = (k: EditableField) => prev?.values[k] ?? originalNow[k] ?? ''
+
   const changed: Partial<Record<EditableField, string>> = {}
   for (const [k, v] of Object.entries(patch) as [EditableField, string][]) {
-    if (v !== (originalNow[k] ?? '')) changed[k] = v
+    if (v !== effective(k)) changed[k] = v
   }
   if (!Object.keys(changed).length) {
     return NextResponse.json({ ok: false, error: 'ค่าที่กรอกไม่ต่างจากเดิม' }, { status: 400 })
