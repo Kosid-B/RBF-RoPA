@@ -4,6 +4,7 @@ import {
   saveRopaEdit, getRopaEdits, EDITABLE_FIELDS, type EditableField,
 } from '@/lib/ropa-edit-store'
 import { audit, maskIp } from '@/lib/audit'
+import { can } from '@/lib/rbac'
 import ropa from '@/data/ropa-data.json'
 
 export const dynamic = 'force-dynamic'
@@ -37,12 +38,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'ไม่พบกิจกรรมนี้ในทะเบียน' }, { status: 404 })
   }
 
+  // ตรวจสิทธิ์จากแบบจำลอง RBAC แหล่งเดียว มิใช่เขียนเงื่อนไขซ้ำในแต่ละปลายทาง
+  if (!can('employee_code', 'ropa.edit.own_dept')) {
+    return NextResponse.json({ ok: false, error: 'ช่องทางนี้ไม่มีสิทธิ์แก้ไขทะเบียน' }, { status: 403 })
+  }
+
   /**
-   * จำกัดให้แก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง
+   * ขอบเขตของสิทธิ์คือแผนกตนเอง ตามที่กำหนดไว้ในแบบจำลอง RBAC
    * เนื่องจากรหัสพนักงานเป็นตัวเลขที่คาดเดาได้ หากเปิดให้แก้ได้ทั้งทะเบียน
    * ผู้ที่เดารหัสได้เพียงรหัสเดียวจะแก้ไขทะเบียนของทั้งบริษัทได้
    */
-  if (!me.dept || me.dept !== act.dept) {
+  if (!me.dept || me.dept === 'รอระบุแผนก') {
+    return NextResponse.json(
+      { ok: false, error: 'ทะเบียนพนักงานยังไม่ได้ระบุแผนกของท่าน จึงยังกำหนดขอบเขตการแก้ไขไม่ได้ กรุณาติดต่อฝ่ายบุคคลหรือ DPO' },
+      { status: 403 })
+  }
+  if (me.dept !== act.dept) {
     return NextResponse.json(
       { ok: false, error: `แก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง กิจกรรมนี้เป็นของแผนก ${act.dept}` },
       { status: 403 })

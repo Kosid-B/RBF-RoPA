@@ -51,6 +51,7 @@ const nav = [
     items: [
       { href: '/compliance-check', label: 'ตรวจการปฏิบัติตาม กม.', tag: 'AI' },
       { href: '/audit',          label: 'Audit Trail',       tag: 'ม.37' },
+      { href: '/access-control', label: 'สิทธิ์การเข้าถึง',   tag: '4(6)' },
       { href: '/reports',        label: 'รายงาน',            tag: null },
       { href: '/help',           label: 'คู่มือการใช้งาน',   tag: null },
     ],
