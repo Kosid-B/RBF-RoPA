@@ -38,8 +38,9 @@ function extractTitle(text) {
 
   const from = t.slice(m.index)
   // ตัดที่ปี พ.ศ. ตัวแรก ซึ่งเป็นจุดจบชื่อกฎหมายตามรูปแบบราชกิจจานุเบกษา
-  const end = from.search(/พ\.ศ\.\s*๒[๐-๙]{3}|พ\.ศ\.\s*25\d{2}/)
-  const title = end > 0 ? from.slice(0, end + 12) : from.slice(0, 160)
+  // ตัดให้จบที่ปี พ.ศ. พอดี เพราะข้อความหลังจากนั้นเป็นคำปรารภ ไม่ใช่ชื่อกฎหมาย
+  const y = from.match(/พ\s*\.\s*ศ\s*\.\s*(๒[๐-๙]{3}|25\d{2})/)
+  const title = y ? from.slice(0, (y.index ?? 0) + y[0].length) : from.slice(0, 160)
   return { title: tidy(title), confident: true }
 }
 

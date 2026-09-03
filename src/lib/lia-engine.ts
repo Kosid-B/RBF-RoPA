@@ -57,11 +57,12 @@ const tool: Anthropic.Tool = {
       purposeFinding: { type: 'string', description: 'อธิบายความสอดคล้องหรือไม่สอดคล้อง อ้าง ม.21 การใช้นอกวัตถุประสงค์ และ ม.22 เก็บเท่าที่จำเป็น' },
       recommendedBasis: { type: 'string', enum: [...BASES], description: 'ฐานที่ควรใช้จริงสำหรับวัตถุประสงค์นี้' },
       basisReason: { type: 'string', description: 'เหตุผลที่เลือกฐานนี้ และเหตุผลที่ไม่ใช้ฐานอื่นที่ใกล้เคียง' },
-      lawCitation: {
-        type: 'string',
-        description: 'ชื่อกฎหมายที่บังคับให้ทำกิจกรรมนี้ ใช้เมื่อฐานที่เสนอคือ ม.24(6) เท่านั้น ' +
-          'ต้องคัดลอกชื่อจากรายการกฎหมายในคลังของบริษัทที่ให้ไว้เท่านั้น ห้ามเขียนชื่อกฎหมายขึ้นเอง ' +
-          'หากไม่มีฉบับใดในรายการที่บังคับกิจกรรมนี้ ให้ตอบว่า ไม่พบกฎหมายที่บังคับในคลังของบริษัท',
+      lawCodes: {
+        type: 'array',
+        items: { type: 'string' },
+        description: 'รหัสกฎหมายในคลังของบริษัทที่บังคับให้ทำกิจกรรมนี้ เช่น SO18 ' +
+          'ใช้เมื่อฐานที่เสนอคือ ม.24(6) เท่านั้น ให้ระบุเฉพาะรหัสที่ปรากฏในรายการที่แนบมา ' +
+          'ห้ามสร้างรหัสขึ้นเอง หากไม่มีฉบับใดในรายการที่บังคับกิจกรรมนี้ ให้ส่งรายการว่าง',
       },
       liaRequired: { type: 'boolean', description: 'ต้องจัดทำ LIA หรือไม่ — จำเป็นเมื่อฐานที่ควรใช้คือ ม.24(5) เท่านั้น' },
       sensitiveFlag: { type: 'boolean', description: 'มีข้อมูลอ่อนไหวตาม ม.26 ซึ่งฐาน ม.24 เพียงลำพังใช้ไม่ได้' },
@@ -88,7 +89,7 @@ const tool: Anthropic.Tool = {
     required: [
       'purposeAlignment', 'purposeFinding', 'recommendedBasis', 'basisReason',
       'liaRequired', 'sensitiveFlag', 'purposeCategory', 'purposeTest', 'lessIntrusiveOption', 'necessityTest', 'balancingTest',
-      'balancingOutcome', 'safeguards', 'objectionChannel', 'dataMinimisation', 'warnings', 'summary', 'lawCitation',
+      'balancingOutcome', 'safeguards', 'objectionChannel', 'dataMinimisation', 'warnings', 'summary', 'lawCodes',
     ],
   },
 }
@@ -110,7 +111,7 @@ const SYSTEM_PROMPT = `คุณเป็นผู้ช่วยเจ้าห
 
 หลักการตัดสิน:
 1. ถ้ามีกฎหมายเฉพาะบังคับให้ทำ ให้ใช้ ม.24(6) ไม่ใช่ ม.24(5)
-   เมื่อเลือก ม.24(6) ต้องระบุชื่อกฎหมายในช่อง lawCitation โดยคัดลอกจากรายการกฎหมายในคลังของบริษัทที่แนบมาเท่านั้น
+   เมื่อเลือก ม.24(6) ต้องระบุรหัสกฎหมายในช่อง lawCodes โดยเลือกจากรายการกฎหมายในคลังของบริษัทที่แนบมาเท่านั้น
    ห้ามเขียนชื่อกฎหมายขึ้นเองแม้จะมั่นใจ เพราะทะเบียนนี้เป็นหลักฐานที่ต้องตรวจสอบย้อนกลับได้
    ถ้าไม่มีฉบับใดในรายการที่บังคับกิจกรรมนี้จริง ให้เลือกฐานอื่นที่เหมาะสมแทน
    และห้ามอ้างพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคลเองเป็นเหตุให้ประมวลผล
@@ -303,15 +304,27 @@ ${statedPurpose}
    * ตรวจว่าชื่อกฎหมายที่อ้างมีอยู่ในคลังจริง
    * หากโมเดลสร้างชื่อขึ้นเอง ต้องดักไว้ก่อนบันทึกลงทะเบียนที่ใช้เป็นหลักฐาน
    */
-  const rawCitation = String(raw.lawCitation ?? '').trim()
-  const citationInLibrary = candidates.some(l => rawCitation && l.title.includes(rawCitation.slice(0, 30)))
-  const lawCitation = rawCitation && !citationInLibrary && basis === 'ม.24(6)'
-    ? ''
-    : rawCitation
-  if (basis === 'ม.24(6)' && rawCitation && !citationInLibrary) {
+  /**
+   * เทียบด้วยรหัสกฎหมาย มิใช่ชื่อ
+   * เพราะชื่อที่อ่านจาก PDF มีอักขระคลาดเคลื่อนจากฟอนต์ราชกิจจานุเบกษา
+   * การเทียบชื่อจึงไม่ผ่านแม้ระบบจะอ้างกฎหมายฉบับที่ถูกต้อง
+   */
+  const codes = (Array.isArray(raw.lawCodes) ? raw.lawCodes.map(String) : [])
+    .map(c => c.replace(/[^A-Za-z0-9]/g, '').toUpperCase())
+  const matched = candidates.filter(l => codes.includes(l.code.toUpperCase()))
+  const unknown = codes.filter(c => !candidates.some(l => l.code.toUpperCase() === c))
+
+  // เก็บชื่อจากคลังของบริษัทเอง มิใช่ชื่อที่โมเดลพิมพ์ จึงตรวจย้อนกลับไปยังไฟล์ต้นฉบับได้เสมอ
+  const lawCitation = matched.map(l => `[${l.code}] ${l.title}`).join(' · ')
+
+  if (unknown.length) {
     warnings.unshift(
-      'ระบบเสนอฐานหน้าที่ตามกฎหมาย แต่ชื่อกฎหมายที่อ้างไม่ตรงกับฉบับใดในคลังของบริษัท ' +
-      'จึงไม่บันทึกชื่อกฎหมายนั้นไว้ DPO ต้องระบุกฎหมายที่บังคับจริงก่อนใช้ฐานนี้')
+      `ระบบอ้างรหัสกฎหมาย ${unknown.join(', ')} ที่ไม่มีในคลังของบริษัท จึงไม่บันทึกไว้ DPO ต้องตรวจสอบ`)
+  }
+  if (basis === 'ม.24(6)' && !matched.length) {
+    warnings.unshift(
+      'ระบบเสนอฐานหน้าที่ตามกฎหมาย แต่ไม่พบกฎหมายในคลังของบริษัทที่บังคับกิจกรรมนี้ ' +
+      'DPO ต้องระบุกฎหมายที่บังคับจริงก่อนใช้ฐานนี้ หรือพิจารณาใช้ฐานอื่น')
   }
 
   const assessment: LiaAssessment = {
