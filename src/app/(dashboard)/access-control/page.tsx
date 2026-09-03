@@ -6,7 +6,7 @@ import {
 
 export const metadata: Metadata = { title: 'สิทธิ์การเข้าถึง | PDPA Manager' }
 
-const ORDER: Principal[] = ['admin', 'dpo', 'dept_head', 'viewer', 'employee_code']
+const ORDER: Principal[] = ['admin', 'dpo', 'dept_head', 'viewer', 'employee_code', 'employee_code_dept']
 
 /**
  * เอกสารแสดงสิทธิ์การเข้าถึง สร้างจากแบบจำลอง RBAC ในโค้ดโดยตรง
@@ -25,6 +25,8 @@ export default function AccessControlPage() {
       <p className="text-sm mt-1 mb-5" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
         ตารางนี้สร้างจากกติกาที่ระบบบังคับใช้จริงในโค้ด จึงตรงกับพฤติกรรมของระบบเสมอ
         ใช้ประกอบการทบทวนสิทธิ์ตามรอบ และเป็นหลักฐานว่าองค์กรให้สิทธิ์เท่าที่จำเป็น
+        ช่องทางรหัสพนักงานแยกเป็นสองระดับ ผู้ที่ยังไม่ระบุหน่วยงานดูทะเบียนได้อย่างเดียว
+        เมื่อระบุหน่วยงานแล้วจึงได้สิทธิ์แก้ไขทะเบียนของหน่วยงานตนเอง
       </p>
 
       <div className="mb-6" style={{ border: '1px solid var(--border)' }}>
@@ -47,7 +49,7 @@ export default function AccessControlPage() {
       </div>
 
       <div style={{ border: '1px solid var(--border)', overflowX: 'auto' }}>
-        <table className="w-full text-[11.5px]" style={{ borderCollapse: 'collapse', minWidth: '760px' }}>
+        <table className="w-full text-[11.5px]" style={{ borderCollapse: 'collapse', minWidth: '880px' }}>
           <thead>
             <tr>
               <th className="text-left px-3 py-2.5 text-[9px] font-bold uppercase tracking-wider"
@@ -56,8 +58,10 @@ export default function AccessControlPage() {
               </th>
               {ORDER.map(p => (
                 <th key={p} className="px-2 py-2.5 text-[9px] font-bold uppercase tracking-wider text-center"
-                  style={{ color: 'var(--text-faint)', borderBottom: '1px solid var(--border-mid)', background: 'var(--bg-subtle)', width: '96px' }}>
-                  {p === 'employee_code' ? 'รหัสพนักงาน' : ROLE_LABEL[p]}
+                  style={{ color: 'var(--text-faint)', borderBottom: '1px solid var(--border-mid)', background: 'var(--bg-subtle)', width: '92px', lineHeight: 1.35 }}>
+                  {p === 'employee_code' ? 'รหัสพนักงาน ยังไม่ระบุหน่วยงาน'
+                    : p === 'employee_code_dept' ? 'รหัสพนักงาน ระบุหน่วยงานแล้ว'
+                    : ROLE_LABEL[p]}
                 </th>
               ))}
             </tr>

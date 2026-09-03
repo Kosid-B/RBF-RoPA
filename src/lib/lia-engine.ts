@@ -163,8 +163,14 @@ export async function assessActivity(
   purpose: string | undefined,
   actor: string,
   ip?: string,
+  /**
+   * ค่าที่เพิ่งถูกแก้ไขและยังไม่อยู่ในไฟล์ต้นฉบับ
+   * ต้องประเมินจากค่าที่แก้แล้ว มิฉะนั้นจะได้ฐานกฎหมายของข้อเท็จจริงเดิมที่เลิกใช้ไปแล้ว
+   */
+  overrides?: Partial<Activity>,
 ): Promise<AssessResult> {
-  const act = findActivity(id)
+  const base = findActivity(id)
+  const act = base ? { ...base, ...(overrides ?? {}) } : null
   if (!act) return { ok: false, status: 404, error: 'ไม่พบกิจกรรมนี้ในทะเบียน RoPA' }
 
   // วัตถุประสงค์ที่ผู้ใช้กำหนด เป็นตัวตั้งของการประเมิน ถ้าไม่ระบุให้ใช้ที่บันทึกไว้ใน RoPA

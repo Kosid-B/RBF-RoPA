@@ -12,12 +12,27 @@ const FIELD_LABEL: Record<string, string> = {
   storageLocation: 'สถานที่จัดเก็บ',
 }
 
+interface BasisProposal {
+  currentBasis: string; recommendedBasis: string; reason: string
+  liaRequired: boolean; sensitiveFlag: boolean
+  warnings: string[]; summary: string; at: string; model: string
+}
 interface Edit {
   id: string; dept: string; activity: string
   values: Record<string, string>
   original: Record<string, string>
   byDept: string; at: string
   reviewed: boolean; reviewedBy: string; reviewedAt: string | null
+  basis?: BasisProposal
+  basisDecision: 'pending' | 'approved' | 'rejected'
+  basisDecidedBy: string; basisDecidedAt: string | null
+  approvedBasis: string
+}
+
+const BASIS_LABEL: Record<string, string> = {
+  pending: 'รอ DPO พิจารณาฐานกฎหมาย',
+  approved: 'อนุมัติฐานที่เสนอแล้ว',
+  rejected: 'ไม่อนุมัติ คงฐานเดิมไว้',
 }
 
 export default function RopaEditsPage() {
@@ -37,8 +52,9 @@ export default function RopaEditsPage() {
 
   const shown = useMemo(() => rows.filter(r => !onlyNew || !r.reviewed), [rows, onlyNew])
   const pending = rows.filter(r => !r.reviewed).length
+  const basisPending = rows.filter(r => r.basis && r.basisDecision === 'pending').length
 
-  async function act(id: string, action: 'review' | 'revert') {
+  async function act(id: string, action: 'review' | 'revert' | 'approve_basis' | 'reject_basis') {
     setBusy(true); setError('')
     const r = await fetch('/api/ropa/edits', {
       method: 'PATCH',
@@ -49,7 +65,8 @@ export default function RopaEditsPage() {
     setBusy(false)
     if (!r.ok) { setError(d.error ?? 'ดำเนินการไม่สำเร็จ'); return }
     setRows(p => action === 'revert' ? p.filter(x => x.id !== id) : p.map(x => (x.id === id ? d.record : x)))
-    setOpen(null)
+    // การตัดสินฐานกฎหมายไม่ควรปิดรายการ เพราะ DPO ยังต้องสอบทานการแก้ไขข้อเท็จจริงต่อ
+    if (action !== 'approve_basis' && action !== 'reject_basis') setOpen(null)
   }
 
   if (loading) return <div className="p-6 text-sm" style={{ color: 'var(--text-muted)' }}>กำลังโหลด…</div>
@@ -71,6 +88,7 @@ export default function RopaEditsPage() {
       <div className="flex items-center gap-3 mb-4">
         <span className="text-[13px]" style={{ color: 'var(--text)' }}>
           รอสอบทาน <b style={{ color: pending ? 'var(--accent)' : 'var(--text)' }}>{pending}</b> รายการ
+          {' '}· รอพิจารณาฐานกฎหมาย <b style={{ color: basisPending ? '#6b21a8' : 'var(--text)' }}>{basisPending}</b> รายการ
           {' '}จากทั้งหมด {rows.length} รายการ
         </span>
         <label className="flex items-center gap-1.5 text-[11.5px] ml-auto" style={{ color: 'var(--text-muted)', cursor: 'pointer' }}>
@@ -105,8 +123,11 @@ export default function RopaEditsPage() {
                   <span className="text-[10px] font-mono shrink-0" style={{ color: 'var(--text-faint)' }}>{e.id}</span>
                 </div>
                 <p className="text-[10.5px] mt-1" style={{ color: 'var(--text-faint)', lineHeight: 1.6 }}>
-                  แผนก {e.dept} · แก้ {fields.length} ช่อง · {new Date(e.at).toLocaleString('th-TH')}
+                  หน่วยงาน {e.dept} · แก้ {fields.length} ช่อง · {new Date(e.at).toLocaleString('th-TH')}
                   {e.reviewed && <span style={{ color: '#166534', fontWeight: 700 }}> · สอบทานแล้ว</span>}
+                  {e.basis && e.basisDecision === 'pending' && (
+                    <span style={{ color: '#6b21a8', fontWeight: 700 }}> · รอพิจารณาฐานกฎหมาย</span>
+                  )}
                 </p>
               </button>
 
@@ -129,6 +150,73 @@ export default function RopaEditsPage() {
                       </div>
                     </div>
                   ))}
+
+                  {e.basis && (
+                    <div className="mb-4" style={{ border: '1px solid #6b21a8' }}>
+                      <p className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider"
+                        style={{ color: '#6b21a8', background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
+                        ข้อเสนอฐานการประมวลผลจากระบบ · รอการอนุมัติตาม ม.41
+                      </p>
+                      <div className="px-3 py-3">
+                        <p className="text-[14px] font-bold mb-1" style={{ color: 'var(--text)' }}>
+                          {e.basis.currentBasis || 'ไม่ได้ระบุ'} → {e.basis.recommendedBasis}
+                          {e.basis.currentBasis === e.basis.recommendedBasis && (
+                            <span className="text-[11px] font-normal ml-2" style={{ color: 'var(--text-muted)' }}>
+                              (ฐานเดิมยังเหมาะสม)
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-[11.5px] mb-2" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
+                          {e.basis.reason}
+                        </p>
+                        <p className="text-[11.5px] mb-2" style={{ color: 'var(--text)', lineHeight: 1.7 }}>
+                          {e.basis.summary}
+                        </p>
+                        <div className="flex flex-wrap gap-2 mb-2">
+                          {e.basis.liaRequired && (
+                            <span className="text-[10px] font-bold px-2 py-0.5"
+                              style={{ border: '1px solid #92400e', color: '#92400e' }}>ต้องจัดทำ LIA</span>
+                          )}
+                          {e.basis.sensitiveFlag && (
+                            <span className="text-[10px] font-bold px-2 py-0.5"
+                              style={{ border: '1px solid var(--accent)', color: 'var(--accent)' }}>ข้อมูลอ่อนไหว ม.26</span>
+                          )}
+                        </div>
+                        {e.basis.warnings.length > 0 && (
+                          <ul className="text-[11px] mb-2" style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
+                            {e.basis.warnings.map((w, i) => <li key={i}>· {w}</li>)}
+                          </ul>
+                        )}
+
+                        {e.basisDecision === 'pending' ? (
+                          <div className="flex flex-wrap gap-2 mt-2">
+                            <button onClick={() => act(e.id, 'approve_basis')} disabled={busy}
+                              className="px-3.5 py-2 text-[11.5px] font-bold disabled:opacity-40"
+                              style={{ background: '#6b21a8', color: '#fff' }}>
+                              อนุมัติฐาน {e.basis.recommendedBasis}
+                            </button>
+                            <button onClick={() => act(e.id, 'reject_basis')} disabled={busy}
+                              className="px-3.5 py-2 text-[11.5px] font-bold disabled:opacity-40"
+                              style={{ border: '1px solid var(--border-mid)', color: 'var(--text-muted)' }}>
+                              ไม่อนุมัติ คงฐานเดิม
+                            </button>
+                          </div>
+                        ) : (
+                          <p className="text-[11px] mt-1" style={{
+                            color: e.basisDecision === 'approved' ? '#166534' : 'var(--text-muted)', lineHeight: 1.7,
+                          }}>
+                            <b>{BASIS_LABEL[e.basisDecision]}</b>
+                            {e.basisDecidedAt && ` โดย ${e.basisDecidedBy} · ${new Date(e.basisDecidedAt).toLocaleString('th-TH')}`}
+                          </p>
+                        )}
+
+                        <p className="text-[10px] mt-2.5" style={{ color: 'var(--text-faint)', lineHeight: 1.6 }}>
+                          วิเคราะห์โดย {e.basis.model} เมื่อ {new Date(e.basis.at).toLocaleString('th-TH')} ·
+                          ฐานที่เสนอยังไม่มีผลกับทะเบียนจนกว่าจะอนุมัติ
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center gap-2 mt-3">
                     {!e.reviewed && (
@@ -157,8 +245,10 @@ export default function RopaEditsPage() {
       </div>
 
       <div className="sw-alert sw-alert-info text-[11px] mt-5">
-        พนักงานยืนยันตัวตนด้วยรหัสพนักงานเพียงอย่างเดียว จึงจำกัดให้แก้ได้เฉพาะกิจกรรมของแผนกตนเอง
-        และแก้ฐานกฎหมายกับการจัดประเภทข้อมูลอ่อนไหวไม่ได้ ·
+        พนักงานยืนยันตัวตนด้วยรหัสพนักงานเพียงอย่างเดียว จึงจำกัดให้แก้ได้เฉพาะกิจกรรมของหน่วยงานตนเอง
+        และแก้ฐานกฎหมายเองไม่ได้ ·
+        เมื่อมีการแก้ไข ระบบจะวิเคราะห์ฐานการประมวลผลจากข้อเท็จจริงใหม่แล้วเสนอให้ DPO พิจารณา
+        ฐานที่เสนอมีผลกับทะเบียนเฉพาะเมื่ออนุมัติแล้วเท่านั้น ·
         ระบบเก็บค่าเดิมไว้เสมอจึงย้อนกลับได้ทุกรายการ ·
         การแก้ไขทุกครั้งบันทึกใน Audit Trail พร้อมแผนกของผู้แก้
       </div>

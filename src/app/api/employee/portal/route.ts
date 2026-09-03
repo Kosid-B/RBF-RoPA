@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { verifyToken, employeeByHash } from '@/lib/employee-store'
 import { getRopaEdits, applyEdits } from '@/lib/ropa-edit-store'
+import { employeePrincipal, can, ROLE_LABEL, MATRIX } from '@/lib/rbac'
 import ropa from '@/data/ropa-data.json'
 
 export const dynamic = 'force-dynamic'
@@ -51,8 +52,8 @@ export async function POST(req: Request) {
     lawDoc: r.lawDoc || '',
     sensitive: !!r.sensitive,
     sensitiveType: r.sensitiveType || '',
-    // แก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง
-    editable: !!me?.dept && me.dept === r.dept,
+    // แก้ไขได้เฉพาะเมื่อระบุหน่วยงานแล้ว และเป็นกิจกรรมของหน่วยงานตนเอง
+    editable: can(employeePrincipal(me?.dept), 'ropa.edit.own_dept') && me?.dept === r.dept,
     edited: !!edits[r.id],
   })).sort((a, b) => a.dept.localeCompare(b.dept, 'th'))
 
@@ -89,9 +90,18 @@ export async function POST(req: Request) {
       }))
     : []
 
+  const principal = employeePrincipal(me?.dept)
+
   return NextResponse.json({
     ok: true, notice, activities,
     me: { dept: me?.dept ?? '', name: me?.name ?? '' },
     myDept: myDeptActivities,
+    // ฝั่งหน้าจอใช้ค่าเหล่านี้แสดงผล ส่วนการบังคับสิทธิ์จริงอยู่ที่ฝั่งบริการเสมอ
+    access: {
+      principal,
+      label: ROLE_LABEL[principal],
+      canEdit: can(principal, 'ropa.edit.own_dept'),
+      capabilities: MATRIX[principal],
+    },
   })
 }

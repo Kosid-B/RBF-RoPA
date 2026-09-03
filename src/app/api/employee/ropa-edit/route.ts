@@ -4,9 +4,12 @@ import {
   saveRopaEdit, getRopaEdits, EDITABLE_FIELDS, type EditableField,
 } from '@/lib/ropa-edit-store'
 import { audit, maskIp } from '@/lib/audit'
-import { can } from '@/lib/rbac'
+import { can, employeePrincipal, ROLE_LABEL } from '@/lib/rbac'
+import { setBasisProposal } from '@/lib/ropa-edit-store'
+import { assessActivity } from '@/lib/lia-engine'
 import ropa from '@/data/ropa-data.json'
 
+export const maxDuration = 60
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
@@ -38,21 +41,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'ไม่พบกิจกรรมนี้ในทะเบียน' }, { status: 404 })
   }
 
-  // ตรวจสิทธิ์จากแบบจำลอง RBAC แหล่งเดียว มิใช่เขียนเงื่อนไขซ้ำในแต่ละปลายทาง
-  if (!can('employee_code', 'ropa.edit.own_dept')) {
-    return NextResponse.json({ ok: false, error: 'ช่องทางนี้ไม่มีสิทธิ์แก้ไขทะเบียน' }, { status: 403 })
+  /**
+   * ระดับสิทธิ์ขึ้นกับว่าทะเบียนพนักงานระบุหน่วยงานไว้แล้วหรือยัง
+   * ยังไม่ระบุ = ดูได้อย่างเดียว · ระบุแล้ว = แก้ไขของหน่วยงานตนเองได้
+   * ตัดสินจากแบบจำลอง RBAC แหล่งเดียว มิใช่เขียนเงื่อนไขซ้ำในแต่ละปลายทาง
+   */
+  const principal = employeePrincipal(me.dept)
+  if (!can(principal, 'ropa.edit.own_dept')) {
+    return NextResponse.json({
+      ok: false,
+      principal,
+      error: 'ทะเบียนพนักงานยังไม่ได้ระบุหน่วยงานของท่าน สิทธิ์ปัจจุบันคือดูทะเบียนได้อย่างเดียว ' +
+        'กรุณาติดต่อฝ่ายบุคคลหรือ DPO เพื่อระบุหน่วยงาน จึงจะแก้ไขได้',
+    }, { status: 403 })
   }
 
-  /**
-   * ขอบเขตของสิทธิ์คือแผนกตนเอง ตามที่กำหนดไว้ในแบบจำลอง RBAC
-   * เนื่องจากรหัสพนักงานเป็นตัวเลขที่คาดเดาได้ หากเปิดให้แก้ได้ทั้งทะเบียน
-   * ผู้ที่เดารหัสได้เพียงรหัสเดียวจะแก้ไขทะเบียนของทั้งบริษัทได้
-   */
-  if (!me.dept || me.dept === 'รอระบุแผนก') {
-    return NextResponse.json(
-      { ok: false, error: 'ทะเบียนพนักงานยังไม่ได้ระบุแผนกของท่าน จึงยังกำหนดขอบเขตการแก้ไขไม่ได้ กรุณาติดต่อฝ่ายบุคคลหรือ DPO' },
-      { status: 403 })
-  }
+  // ขอบเขตของสิทธิ์คือหน่วยงานตนเอง
   if (me.dept !== act.dept) {
     return NextResponse.json(
       { ok: false, error: `แก้ไขได้เฉพาะกิจกรรมของแผนกตนเอง กิจกรรมนี้เป็นของแผนก ${act.dept}` },
@@ -103,14 +107,50 @@ export async function POST(req: Request) {
     actor: `พนักงานแผนก ${me.dept}`,
     action: 'ropa.edit',
     target: act.id,
-    detail: `แก้ไข ${Object.keys(changed).join(', ')}`,
+    detail: `${ROLE_LABEL[principal]} · แก้ไข ${Object.keys(changed).join(', ')}`,
     ip,
   })
+
+  /**
+   * วิเคราะห์ฐานการประมวลผลจากข้อเท็จจริงที่แก้ไขใหม่
+   * เพราะการเปลี่ยนวัตถุประสงค์หรือผู้รับข้อมูล อาจทำให้ฐานเดิมใช้ไม่ได้อีกต่อไป
+   * ผลที่ได้เป็นข้อเสนอ ยังไม่มีผลกับทะเบียนจนกว่า DPO จะอนุมัติตาม ม.41
+   */
+  let basisNotice = ''
+  try {
+    const merged = { ...rec.values }
+    const assessed = await assessActivity(
+      act.id, merged.purpose, `พนักงานหน่วยงาน ${me.dept}`, ip, merged)
+
+    if (assessed.ok) {
+      const a = assessed.assessment
+      await setBasisProposal(act.id, {
+        currentBasis: a.currentBasis,
+        recommendedBasis: a.recommendedBasis,
+        reason: a.basisReason,
+        liaRequired: a.liaRequired,
+        sensitiveFlag: a.sensitiveFlag,
+        warnings: a.warnings,
+        summary: a.summary,
+        at: a.at,
+        model: a.model,
+      })
+      basisNotice = a.currentBasis && a.currentBasis !== a.recommendedBasis
+        ? `ระบบวิเคราะห์แล้วเสนอให้เปลี่ยนฐานการประมวลผลจาก ${a.currentBasis} เป็น ${a.recommendedBasis} และแจ้ง DPO พิจารณาแล้ว`
+        : `ระบบวิเคราะห์แล้วเห็นว่าฐาน ${a.recommendedBasis} ยังเหมาะสม และแจ้ง DPO รับทราบแล้ว`
+    } else {
+      basisNotice = 'บันทึกการแก้ไขแล้ว แต่ระบบวิเคราะห์ฐานกฎหมายไม่สำเร็จ DPO จะพิจารณาเอง'
+    }
+  } catch (e) {
+    // การวิเคราะห์ล้มเหลวต้องไม่ทำให้การแก้ไขที่บันทึกไปแล้วเสียไป
+    console.error('[ropa-edit] basis', (e as Error).message)
+    basisNotice = 'บันทึกการแก้ไขแล้ว แต่ระบบวิเคราะห์ฐานกฎหมายไม่สำเร็จ DPO จะพิจารณาเอง'
+  }
 
   return NextResponse.json({
     ok: true,
     edit: rec,
-    notice: 'บันทึกแล้ว การแก้ไขมีผลทันทีและถูกบันทึกไว้ให้ DPO สอบทานย้อนหลัง',
+    notice: `บันทึกแล้ว การแก้ไขมีผลทันที · ${basisNotice}`,
   })
 }
 

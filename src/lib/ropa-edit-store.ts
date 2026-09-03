@@ -31,6 +31,25 @@ export const FIELD_LABEL: Record<EditableField, string> = {
   storageLocation:  'สถานที่จัดเก็บ',
 }
 
+/**
+ * ข้อเสนอฐานการประมวลผลที่ระบบวิเคราะห์หลังการแก้ไข
+ * เก็บแยกจากค่าที่พนักงานกรอก เพราะเป็นคนละแหล่งที่มาและมีน้ำหนักต่างกัน
+ * ฐานกฎหมายมีผลต่อสิทธิของเจ้าของข้อมูล จึงต้องผ่านการอนุมัติของ DPO ตาม ม.41 ก่อนมีผล
+ */
+export interface BasisProposal {
+  currentBasis: string
+  recommendedBasis: string
+  reason: string
+  liaRequired: boolean
+  sensitiveFlag: boolean
+  warnings: string[]
+  summary: string
+  at: string
+  model: string
+}
+
+export type BasisDecision = 'pending' | 'approved' | 'rejected'
+
 export interface RopaEdit {
   id: string
   dept: string
@@ -46,6 +65,13 @@ export interface RopaEdit {
   reviewed: boolean
   reviewedBy: string
   reviewedAt: string | null
+  /** ข้อเสนอฐานกฎหมายจากระบบ ยังไม่มีผลจนกว่า DPO จะอนุมัติ */
+  basis?: BasisProposal
+  basisDecision: BasisDecision
+  basisDecidedBy: string
+  basisDecidedAt: string | null
+  /** ฐานที่ DPO อนุมัติแล้ว ใช้ทับ lawSection ในทะเบียน */
+  approvedBasis: string
 }
 
 export async function getRopaEdits(): Promise<Record<string, RopaEdit>> {
@@ -93,6 +119,43 @@ export async function saveRopaEdit(
     reviewed: false,
     reviewedBy: '',
     reviewedAt: null,
+    // การแก้ไขข้อเท็จจริงอาจทำให้ฐานเดิมไม่ถูกต้อง จึงตั้งสถานะรอพิจารณาใหม่ทุกครั้ง
+    basis: cur?.basis,
+    basisDecision: 'pending',
+    basisDecidedBy: '',
+    basisDecidedAt: null,
+    approvedBasis: cur?.approvedBasis ?? '',
+  }
+  await redis.hset(KEY, { [id]: JSON.stringify(rec) })
+  return rec
+}
+
+/** บันทึกข้อเสนอฐานกฎหมายที่ระบบวิเคราะห์ได้ */
+export async function setBasisProposal(id: string, basis: BasisProposal): Promise<RopaEdit | null> {
+  const redis = getRedisClient()
+  if (!redis) return null
+  const cur = (await getRopaEdits())[id]
+  if (!cur) return null
+  const rec: RopaEdit = { ...cur, basis, basisDecision: 'pending', basisDecidedBy: '', basisDecidedAt: null }
+  await redis.hset(KEY, { [id]: JSON.stringify(rec) })
+  return rec
+}
+
+/** DPO อนุมัติหรือไม่อนุมัติฐานที่ระบบเสนอ */
+export async function decideBasis(
+  id: string, decision: 'approved' | 'rejected', by: string,
+): Promise<RopaEdit | null> {
+  const redis = getRedisClient()
+  if (!redis) return null
+  const cur = (await getRopaEdits())[id]
+  if (!cur?.basis) return null
+  const rec: RopaEdit = {
+    ...cur,
+    basisDecision: decision,
+    basisDecidedBy: by,
+    basisDecidedAt: new Date().toISOString(),
+    // อนุมัติแล้วจึงมีผลกับทะเบียน ไม่อนุมัติให้คงฐานเดิมไว้
+    approvedBasis: decision === 'approved' ? cur.basis.recommendedBasis : '',
   }
   await redis.hset(KEY, { [id]: JSON.stringify(rec) })
   return rec
@@ -121,6 +184,11 @@ export async function revertRopaEdit(id: string): Promise<boolean> {
 export function applyEdits<T extends { id: string }>(rows: T[], edits: Record<string, RopaEdit>): T[] {
   return rows.map(r => {
     const e = edits[r.id]
-    return e ? { ...r, ...e.values } : r
+    if (!e) return r
+    // ฐานกฎหมายมีผลเฉพาะเมื่อ DPO อนุมัติแล้วเท่านั้น
+    const basis = e.basisDecision === 'approved' && e.approvedBasis
+      ? { lawSection: e.approvedBasis }
+      : {}
+    return { ...r, ...e.values, ...basis }
   })
 }

@@ -60,6 +60,7 @@ export default function EmployeeClient() {
   const [editing, setEditing] = useState<string | null>(null)
   const [form, setForm] = useState<Record<string, string>>({})
   const [savedMsg, setSavedMsg] = useState('')
+  const [access, setAccess] = useState<{ label: string; canEdit: boolean } | null>(null)
   const [q, setQ] = useState('')
   const [deptFilter, setDeptFilter] = useState('')
 
@@ -89,7 +90,10 @@ export default function EmployeeClient() {
         body: JSON.stringify({ token: d.token }),
       })
       const pd = await p.json()
-      if (p.ok && pd.ok) { setNotice(pd.notice); setActs(pd.activities); setMyDept(pd.myDept ?? []) }
+      if (p.ok && pd.ok) {
+        setNotice(pd.notice); setActs(pd.activities)
+        setMyDept(pd.myDept ?? []); setAccess(pd.access ?? null)
+      }
     } catch (e) {
       setError((e as Error).message)
     } finally {
@@ -196,7 +200,7 @@ export default function EmployeeClient() {
       <div className="flex items-baseline justify-between flex-wrap gap-2 mb-5">
         <div>
           <p className="text-[10px] font-bold tracking-[0.14em] uppercase" style={{ color: 'var(--text-faint)' }}>
-            บริการพนักงาน · ยืนยันตัวตนแล้ว
+            บริการพนักงาน · {access?.label ?? 'ยืนยันตัวตนแล้ว'}
           </p>
           <h1 className="text-xl font-bold mt-1" style={{ color: 'var(--text)', letterSpacing: '-0.03em' }}>
             {me?.name} · {me?.dept}
@@ -349,16 +353,16 @@ export default function EmployeeClient() {
       {/* ── แก้ไขทะเบียนของแผนก ── */}
       {tab === 'edit' && (
         <div>
-          {!me?.dept || me.dept === 'รอระบุแผนก' ? (
+          {!access?.canEdit ? (
             <div className="sw-alert sw-alert-warn text-[12px]" style={{ lineHeight: 1.75 }}>
-              ท่านมีสิทธิ์แก้ไขทะเบียนบันทึกรายการประมวลผล แต่ทะเบียนพนักงานยังไม่ได้ระบุแผนกของท่าน
-              ระบบจึงยังกำหนดขอบเขตไม่ได้ว่าท่านแก้ไขกิจกรรมใดได้บ้าง
-              กรุณาติดต่อฝ่ายบุคคลหรือ DPO เพื่อระบุแผนกในทะเบียนพนักงาน แล้วเข้าใช้งานใหม่อีกครั้ง
+              สิทธิ์ปัจจุบันของท่านคือ <b>ดูทะเบียนได้อย่างเดียว</b> เนื่องจากทะเบียนพนักงานยังไม่ได้ระบุหน่วยงานของท่าน
+              ระบบจึงยังกำหนดขอบเขตไม่ได้ว่าท่านรับผิดชอบกิจกรรมใด
+              เมื่อฝ่ายบุคคลหรือ DPO ระบุหน่วยงานในทะเบียนแล้ว ท่านจะแก้ไขทะเบียนของหน่วยงานตนเองได้ทันที
             </div>
           ) : (
             <>
               <p className="text-sm mb-3" style={{ color: 'var(--text-muted)', lineHeight: 1.75 }}>
-                ท่านแก้ไขบันทึกรายการประมวลผลของแผนก <b style={{ color: 'var(--text)' }}>{me.dept}</b> ได้
+                ท่านแก้ไขบันทึกรายการประมวลผลของหน่วยงาน <b style={{ color: 'var(--text)' }}>{me?.dept}</b> ได้
                 {' '}{myDept.length} กิจกรรม การแก้ไขมีผลทันทีและถูกบันทึกไว้ให้ DPO สอบทานย้อนหลัง
               </p>
               <div className="sw-alert sw-alert-info text-[11.5px] mb-4" style={{ lineHeight: 1.75 }}>
